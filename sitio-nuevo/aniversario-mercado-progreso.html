@@ -1,0 +1,193 @@
+<style>
+  .elementor-section:has(#am),
+  .elementor-widget-wrap:has(> .elementor-widget-html #am),
+  .elementor-widget-html:has(#am) > .elementor-widget-container { padding: 0; margin: 0; }
+  .ast-container > .elementor:has(#am) { flex: 1 1 100%; min-width: 0; }
+
+  #am {
+    --azul: #002751;
+    --gris-20: #dadad9;
+    --gris-75: #606060;
+    --rojo: #e63312;
+    --inclinacion: -15deg;
+    color: var(--azul);
+    font: 400 16px/1.6 "Encode Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    max-width: 1120px; margin-inline: auto;
+    padding: clamp(32px, 5vw, 64px) clamp(16px, 4vw, 32px) 50px;
+  }
+  #am *, #am *::before, #am *::after { box-sizing: border-box; }
+  #am :is(h2, p, ul, dl, dd, figure) { margin: 0; padding: 0; }
+  #am ul { list-style: none; }
+  #am img { display: block; max-width: 100%; height: auto; border-radius: 0; }
+  #am h2 { color: inherit; font-family: inherit; text-transform: none; }
+  #am a { color: var(--azul); text-decoration: underline; text-decoration-color: var(--rojo); text-underline-offset: .2em; overflow-wrap: anywhere; }
+  #am a:focus-visible { outline: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--rojo); }
+
+  #am .am-barra {
+    display: inline-block; flex: none; width: .2em; height: .78em;
+    background: var(--rojo); transform: skewX(var(--inclinacion));
+  }
+  #am .am-titulo {
+    display: flex; align-items: baseline; gap: 0 .6rem;
+    margin-bottom: clamp(14px, 2vw, 20px);
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
+  }
+  #am .am-titulo .am-barra { align-self: center; margin-right: .2em; }
+
+  #am .am-grilla { display: grid; gap: clamp(40px, 6vw, 72px); }
+  #am .am-texto {
+    display: grid; gap: 1rem; max-width: 760px; margin-inline: auto;
+    font-size: 1.05rem; text-align: justify; text-align-last: left;
+    -webkit-hyphens: auto; hyphens: auto;
+  }
+  #am .am-lead { font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 600; line-height: 1.45; }
+
+  #am .am-vidrio {
+    border-radius: 8px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .56));
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+            backdrop-filter: blur(16px) saturate(160%);
+    box-shadow:
+      0 1px 1px rgba(0, 39, 81, .04),
+      0 14px 30px -16px rgba(0, 39, 81, .3),
+      inset 0 1px 0 rgba(255, 255, 255, .9);
+  }
+
+  #am .am-fiesta {
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(24px, 4vw, 48px); align-items: center;
+    padding: clamp(18px, 3vw, 32px);
+  }
+  #am .am-datos { display: grid; gap: 1rem; }
+  #am .am-datos dt { font-size: .78rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--gris-75); }
+  #am .am-datos dd { font-size: 1.05rem; }
+  #am .am-foto { overflow: hidden; border-radius: 6px; background: var(--gris-20); }
+  #am .am-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+  #am .am-intro { margin-bottom: 1.25rem; font-size: 1.05rem; }
+  #am .am-emprendimientos {
+    display: grid; gap: .6rem 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  }
+  #am .am-emprendimientos li { display: flex; align-items: baseline; gap: .6rem; font-weight: 600; }
+  #am .am-emprendimientos .am-barra { align-self: flex-start; height: .9em; margin-top: .35em; }
+
+  #am .am-gastronomia { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #am .am-gastronomia figure { display: grid; gap: .5rem; padding: 12px; text-align: center; }
+  #am .am-gastronomia img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+  #am .am-gastronomia figcaption { font-weight: 600; }
+
+  @media (max-width: 860px) {
+    #am .am-fiesta { grid-template-columns: minmax(0, 1fr); }
+    #am .am-foto { order: -1; }
+  }
+  @media (max-width: 560px) {
+    #am .am-gastronomia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    #am .am-vidrio { background: rgba(255, 255, 255, .95); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    #am .am-vidrio { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+</style>
+
+<div id="am">
+  <div class="am-grilla">
+    <div class="am-texto">
+      <p class="am-lead">El aniversario del Mercado Progreso se celebró el domingo 1° de febrero de 2026: el espacio cultural de Barrio Candioti cumplió 101 años y lo festejó como mejor sabe, siendo un punto de encuentro para la cultura, la música, el diseño y la gastronomía del barrio y de toda la ciudad.</p>
+      <p>Fue una noche al aire libre, con entrada libre y gratuita, para bailar, recorrer y compartir en comunidad. Hubo shows en vivo de Tito Furcata y Skamas, el set musical de DJ Raga, propuestas de locales gastronómicos del barrio y una gran Feria de Emprendimientos Culturales con proyectos de diseño, arte y creación local.</p>
+      <p>El aniversario del Mercado Progreso recuerda su inauguración, el 31 de enero de 1925, cuando abrió como mercado de abasto con más de cien puestos de carne, verduras, fiambres y pescado. Hoy, tras su puesta en valor, su patio y sus galerías reciben música, teatro, cine, diseño y ferias durante todo el año.</p>
+      <p>Con más de un siglo de historia, este edificio recuperado se consolida como un corazón cultural santafesino, donde conviven la memoria, la creación y la vida comunitaria. <a href="/capitalcultural/mercadoprogreso/">Conocé el Mercado Progreso</a> y su historia.</p>
+    </div>
+
+    <section class="am-fiesta am-vidrio" aria-labelledby="am-fiesta-titulo">
+      <div>
+        <h2 class="am-titulo" id="am-fiesta-titulo"><i class="am-barra"></i>La fiesta del aniversario del Mercado Progreso</h2>
+        <dl class="am-datos">
+          <div><dt>Fecha</dt><dd>Domingo 1° de febrero de 2026, de 20 a 23 h</dd></div>
+          <div><dt>Lugar</dt><dd>Mercado Progreso, Balcarce 1635, Barrio Candioti · <a href="https://www.google.com/maps/search/?api=1&amp;query=Mercado%20Progreso%2C%20Balcarce%201635%2C%20Santa%20Fe" target="_blank" rel="noopener">Ver en el mapa</a></dd></div>
+          <div><dt>Música en vivo</dt><dd>Tito Furcata · Skamas · DJ Raga</dd></div>
+          <div><dt>Entrada</dt><dd>Libre y gratuita</dd></div>
+        </dl>
+      </div>
+      <figure class="am-foto">
+        <img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/04/04.Mercado_Progreso_-_Ph.Federico_Cairoli_low-1024x682.jpg" alt="Aniversario del Mercado Progreso: el patio central, con la estructura de hierro del antiguo techo y las naves de ladrillo a los costados" loading="lazy" width="1024" height="682">
+      </figure>
+    </section>
+
+    <section aria-labelledby="am-emprendimientos-titulo">
+      <h2 class="am-titulo" id="am-emprendimientos-titulo"><i class="am-barra"></i>Emprendimientos culturales</h2>
+      <p class="am-intro">Participaron de la Feria de Emprendimientos Culturales:</p>
+      <ul class="am-emprendimientos">
+        <li><i class="am-barra"></i>404</li>
+        <li><i class="am-barra"></i>Al rayo del sol</li>
+        <li><i class="am-barra"></i>El conejo de la luna</li>
+        <li><i class="am-barra"></i>Epifanía</li>
+        <li><i class="am-barra"></i>Giusseppina</li>
+        <li><i class="am-barra"></i>Lu Artt</li>
+        <li><i class="am-barra"></i>Lucía de Frutos</li>
+        <li><i class="am-barra"></i>Luciana Sabio, Artista Creativa</li>
+        <li><i class="am-barra"></i>Martina Cúneo</li>
+        <li><i class="am-barra"></i>Mercuria</li>
+        <li><i class="am-barra"></i>Mostra</li>
+        <li><i class="am-barra"></i>Pastiche</li>
+        <li><i class="am-barra"></i>Pau! Cerámica</li>
+        <li><i class="am-barra"></i>Proyecto Tinta</li>
+        <li><i class="am-barra"></i>Rayos</li>
+        <li><i class="am-barra"></i>Repiquetérea Art</li>
+        <li><i class="am-barra"></i>Rita Porcelana</li>
+        <li><i class="am-barra"></i>Rugido Rosa</li>
+        <li><i class="am-barra"></i>Silvestre</li>
+        <li><i class="am-barra"></i>Té con Limón</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="am-gastronomia-titulo">
+      <h2 class="am-titulo" id="am-gastronomia-titulo"><i class="am-barra"></i>Propuestas gastronómicas</h2>
+      <ul class="am-gastronomia">
+        <li><figure class="am-vidrio"><img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/01/gastro_diva-300x300.png" alt="" loading="lazy" width="300" height="300"><figcaption>Diva</figcaption></figure></li>
+        <li><figure class="am-vidrio"><img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/01/gastro_cookingcrew-300x300.png" alt="" loading="lazy" width="300" height="300"><figcaption>Cooking Crew</figcaption></figure></li>
+        <li><figure class="am-vidrio"><img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/01/gastro_brandon-300x300.png" alt="" loading="lazy" width="300" height="300"><figcaption>Brandon</figcaption></figure></li>
+        <li><figure class="am-vidrio"><img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/01/gastro_babylon-300x300.png" alt="" loading="lazy" width="300" height="300"><figcaption>Babylon Cerveza</figcaption></figure></li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Aniversario del Mercado Progreso: 101 años",
+  "url": "https://www.santafeciudad.gov.ar/capitalcultural/mercadoprogreso/anivermercado/",
+  "description": "Celebración de los 101 años del Mercado Progreso con música en vivo, feria de emprendimientos culturales y gastronomía del barrio.",
+  "image": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/04/04.Mercado_Progreso_-_Ph.Federico_Cairoli_low.jpg",
+  "startDate": "2026-02-01T20:00-03:00",
+  "endDate": "2026-02-01T23:00-03:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "isAccessibleForFree": true,
+  "performer": [
+    { "@type": "MusicGroup", "name": "Tito Furcata" },
+    { "@type": "MusicGroup", "name": "Skamas" },
+    { "@type": "Person", "name": "DJ Raga" }
+  ],
+  "location": {
+    "@type": "EventVenue",
+    "name": "Mercado Progreso",
+    "url": "https://www.santafeciudad.gov.ar/capitalcultural/mercadoprogreso/",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Balcarce 1635",
+      "addressLocality": "Santa Fe",
+      "addressRegion": "Santa Fe",
+      "postalCode": "3000",
+      "addressCountry": "AR"
+    }
+  },
+  "organizer": { "@type": "GovernmentOrganization", "name": "Municipalidad de Santa Fe", "url": "https://www.santafeciudad.gov.ar/" }
+}
+</script>

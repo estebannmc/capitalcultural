@@ -51,7 +51,8 @@ Decisiones tomadas:
 | `sitio-nuevo/centro-cultural-municipal.html` | **Centro Cultural Municipal**: texto, los dos espacios (Biblioteca Muttis y Fotogalería) y el shortcode `[ccmunicipal]` con 50 px abajo. Widget HTML entero |
 | `sitio-nuevo/biblioteca-muttis.html` | **Biblioteca Profesor Enrique Muttis**: texto, botón al catálogo, datos de visita, servicios, cómo asociarse, colección e historia, con datos estructurados `Library` de schema.org. Widget HTML entero |
 | `sitio-nuevo/anfiteatro.html` | **Anfiteatro Municipal Juan de Garay**: texto, los dos accesos (Teatro en el Anfi y Capacitaciones 4x4), datos de visita con la foto aérea, las seis características del espacio y autoridades, con datos estructurados `PerformingArtsTheater`. Widget HTML entero |
-| `sitio-nuevo/mercado-progreso.html` | **Mercado Progreso**: presentación, las nueve propuestas, la programación con el shortcode `[mercadoprogreso]`, datos de visita con la foto del patio, historia y autoridades, con datos estructurados `EventVenue`. Widget HTML entero |
+| `sitio-nuevo/mercado-progreso.html` | **Mercado Progreso**: presentación, las cuatro propuestas, la programación con el shortcode `[mercadoprogreso]`, datos de visita con la foto del patio, historia y autoridades, con datos estructurados `EventVenue`. Widget HTML entero |
+| `sitio-nuevo/aniversario-mercado-progreso.html` | **Aniversario del Mercado Progreso** (101 años, 01/02/2026): texto, datos de la fiesta con la foto del patio, los 20 emprendimientos y los cuatro locales gastronómicos con logo, con datos estructurados `Event`. Widget HTML entero |
 | `sitio-nuevo/fichas-memorias-feministas.html` | El código de las 13 fichas de baldosas, con *Copiar código* y vista previa. Abrilo en el navegador |
 | `sitio-nuevo/festival-disena-comun.html` | **Festival Diseña, bloque común**: Encode Sans variable (única tipografía), estilos `.fd`, menú de la sección e íconos. Primer widget HTML de las cuatro páginas |
 | `sitio-nuevo/festival-disena-inicio.html` | **Festival Diseña, inicio**: hero con la foto en tamaño 1536, cifras, ciclo en cinco pasos, galería en mosaico con visor y video que carga YouTube al tocar play |
@@ -95,16 +96,25 @@ Decisiones tomadas:
 - **La foto** es la del patio central de Federico Cairoli que ya estaba en Medios (`2021/04/04.Mercado_Progreso_-_Ph.Federico_Cairoli_low.jpg`, ID 12320, 1280 × 853), en su tamaño de 1024. No lleva crédito en la página, igual que las anteriores; si se quiere, va como `<figcaption>`.
 - **Las fotos de Marcelo Pucci del centenario** (IDs 27980 y 27607) tienen la ñ de *Años* descompuesta en el nombre del archivo: la URL con la ñ normal da 404. Si se usan, copiar la URL desde Medios, no escribirla a mano.
 - **No hay horario de atención** en la página publicada, así que no se inventó. Si lo hay, va como un `<div><dt>Horario</dt><dd>…</dd></div>` más en *Visitá el Mercado Progreso*.
-- **Las nueve propuestas** van en una grilla de 3 × 3: primero las vigentes y al final las de 2025 (*Aniversario* y *Teatro en el Mercado 2025*). Cuando haya *Teatro en el Mercado 2027*, la de 2025 se puede sacar.
+- **Quedan cuatro propuestas**, en una grilla de 2 × 2 (una columna en celular): *Cine extranjero en la Red de Casas*, *Cine bajo las estrellas*, *Capacitaciones 4x4* y *Aniversario del Mercado Progreso*. Se sacaron *Teatro en el Mercado* 2025 y 2026, *Música en el Mercado*, *Espectáculos infantiles* y *Trotamundos*; sus páginas siguen publicadas, sólo no tienen botón.
 - **Se sacó «Coordinador Teatro Municipal»** de las autoridades: no corresponde al Mercado.
 - **Presentación e historia van separadas**, como en la Biblioteca Muttis: arriba qué es el Mercado hoy y abajo, antes de las autoridades, *Historia del Mercado Progreso*. Se sacaron *estratégicamente* y *actualmente*, y los nombres de los ciclos van en minúscula salvo el primer término (*Cine bajo las estrellas*).
 - **La historia sale de la nota de El Litoral por el centenario** (31/01/2025, *El Mercado Progreso cumple 100 años: su historia y un misterio…*), que a su vez cita el libro *Inventario. 200 obras del patrimonio arquitectónico de Santa Fe*: la Ordenanza 2087 de 1922, la concesión a Luis Coll, la inauguración del 31/01/1925, las medidas, los puestos y el abandono. No se encontró arquitecto ni constructora.
 - **Dos datos para confirmar.** La nota fecha la obra de Barletta en 2010 en el texto y en 2011 en una foto; se dejó 2011, como decía la página. La obra del escenario de 9 × 5 m figura «10 años más tarde, en la gestión de Emilio Jatón», sin año, así que va como «una década después».
 - **La dirección es Balcarce 1635**, confirmada. La página vieja decía 1625; se corrigió en los datos de visita, el enlace al mapa, el JSON-LD y la meta descripción de Yoast.
 
-### SEO cargado: Centro Cultural, Biblioteca Muttis, Anfiteatro y Mercado Progreso
+### Aniversario del Mercado Progreso: lo que queda a mano
 
-Cargado en la caja de Yoast el 02/11/2026 y verificado en las páginas publicadas. En las tres primeras sólo se tocó Yoast; el Mercado Progreso se cargó junto con la página nueva.
+- **Publicada el 02/11/2026**, como un solo widget HTML con `aniversario-mercado-progreso.html` (página 26135, `/mercadoprogreso/anivermercado/`). Se borraron el texto, los dos títulos y las cuatro columnas de imágenes de Elementor.
+- **El texto pasó a pasado**: la fiesta fue el domingo 1° de febrero de 2026, de 20 a 23 h, y la página decía «cumple» y «festeja». Se agregó un párrafo sobre la inauguración de 1925 (de la historia del Mercado) para llegar a las ~300 palabras que pide Yoast, y un enlace a la página del Mercado.
+- **Los emprendimientos** van como lista de 20 nombres, y **la gastronomía** como cuatro tarjetas con el logo en tamaño 300 (IDs 27818 a 27821) y el nombre debajo: Diva, Cooking Crew, Brandon y Babylon Cerveza. Los logos llevan `alt` vacío porque el nombre ya está escrito.
+- **La foto** es la del patio de Federico Cairoli (ID 12320), la misma que la página del Mercado: no hay fotos de la fiesta en Medios. Si aparecen, reemplazan a esta y a la imagen para redes.
+- **El slug `anivermercado` no se tocó**, aunque Yoast pide la frase clave en él: cambiarlo rompe el botón y los enlaces que ya circularon.
+- **Datos estructurados `Event`** con fecha, músicos, lugar y entrada gratuita.
+
+### SEO cargado: Centro Cultural, Biblioteca Muttis, Anfiteatro, Mercado Progreso y su Aniversario
+
+Cargado en la caja de Yoast el 02/11/2026 y verificado en las páginas publicadas. En las tres primeras sólo se tocó Yoast; el Mercado Progreso y el Aniversario se cargaron junto con la página nueva.
 
 | Página | Frase clave | Título SEO | Imagen para redes |
 |---|---|---|---|
@@ -112,6 +122,7 @@ Cargado en la caja de Yoast el 02/11/2026 y verificado en las páginas publicada
 | Biblioteca Muttis | `Biblioteca Muttis` | `Biblioteca Municipal Profesor Enrique Muttis \| Santa Fe` | La fachada, `2024/09/BMuttis.jpg` (ID 24150) |
 | Anfiteatro | `Anfiteatro Juan de Garay` | `Anfiteatro Municipal Juan de Garay \| Santa Fe` | La aérea recortada (ID 33415) |
 | Mercado Progreso | `Mercado Progreso` | `Mercado Progreso, espacio cultural en Candioti \| Santa Fe` | El patio central, de Federico Cairoli (ID 12320) |
+| Aniversario del Mercado Progreso | `Aniversario del Mercado Progreso` | `Aniversario del Mercado Progreso: 101 años \| Santa Fe` | El patio central, de Federico Cairoli (ID 12320); antes era el logo de Diva |
 
 Meta descripciones:
 
@@ -119,6 +130,7 @@ Meta descripciones:
 - **Biblioteca Muttis:** `Biblioteca pública municipal en Primera Junta 2451, Santa Fe. Consulta en sala, préstamo de libros a domicilio y prensa diaria. Horarios y cómo asociarse.`
 - **Anfiteatro:** `Anfiteatro público en el Parque del Sur, Av. Presidente Illia 1100, Santa Fe. 1787 butacas, escenario renovado y sala bajo tablas para 70 personas.`
 - **Mercado Progreso:** `El Mercado Progreso es el espacio cultural municipal de Barrio Candioti, en Balcarce 1635, Santa Fe: teatro, música, cine y títeres.`
+- **Aniversario del Mercado Progreso:** `Aniversario del Mercado Progreso: 101 años festejados el 1° de febrero de 2026 con música en vivo, feria de diseño y gastronomía.`
 
 ### Festival Diseña: cómo se carga y lo que queda a mano
 
