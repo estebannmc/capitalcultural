@@ -68,7 +68,8 @@ Decisiones tomadas:
   - Meta descripción: `Biblioteca pública municipal en Primera Junta 2451, Santa Fe. Consulta en sala, préstamo de libros a domicilio y prensa diaria. Horarios y cómo asociarse.`
   - Imagen para redes (pestaña *Social*): `2024/09/BMuttis.jpg`, la fachada.
 - **La URL vieja `/capitalcultural/bibliotecamuttis/` da 404**, y con ella las páginas hijas (*Café y literatura*, *Cursos y talleres*…). Conviene redirigirla a `/centroculturalmunicipal/bibliotecamuttis/` con *Redirection* para no perder los enlaces que ya tenía.
-- **Los datos de contacto vienen de la ficha de la Red de Bibliotecas** y no tienen correo. La Fotogalería publica otro horario (lunes a viernes de 8 a 20): confirmar cuál es el de la biblioteca antes de publicar. El horario también está en el JSON-LD del final del código, así que hay que cambiarlo en los dos lugares.
+- **Horario y requisitos confirmados por Pablo Sarnari** (02/11/2026): lunes a viernes de 7 a 13 y de 14 a 20; para asociarse, DNI e impuesto o servicio, sin fotos. El horario también está en el JSON-LD del final del código: si cambia, va en los dos lugares.
+- **Sin teléfono.** El 457-4158 de la ficha de la Red de Bibliotecas es de Capital Activa. La biblioteca pidió una línea propia (expediente 11529, 11/03/2026); cuando llegue, sumarla en *Visitá la biblioteca* y como `telephone` en el JSON-LD.
 - **La dirección es Primera Junta 2451**, confirmada. Wikipedia y la Red de Bibliotecas todavía dicen Cortada Falucho 2450: el edificio da a las dos calles.
 - **La historia del edificio** sale de la nota de UNO Santa Fe del 11/09/2020 sobre el acondicionamiento de la sala de las bóvedas, y la de Muttis, de Wikipedia. No se encontró año de construcción ni arquitecto del Banco Municipal.
 
