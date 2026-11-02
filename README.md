@@ -111,6 +111,7 @@ Decisiones tomadas:
 - **La foto** es la del patio de Federico Cairoli (ID 12320), la misma que la página del Mercado: no hay fotos de la fiesta en Medios. Si aparecen, reemplazan a esta y a la imagen para redes.
 - **El slug `anivermercado` no se tocó**, aunque Yoast pide la frase clave en él: cambiarlo rompe el botón y los enlaces que ya circularon.
 - **Datos estructurados `Event`** con fecha, músicos, lugar y entrada gratuita.
+- **La barra roja inclinada va sólo en la card *La celebración de los 101 años***: los otros títulos y la lista de emprendimientos van sin barra. Para que Yoast tenga la frase clave en un subtítulo, el de la lista es *Emprendimientos del aniversario del Mercado Progreso* (puntaje 95).
 
 ### SEO cargado: Centro Cultural, Biblioteca Muttis, Anfiteatro, Mercado Progreso y su Aniversario
 
