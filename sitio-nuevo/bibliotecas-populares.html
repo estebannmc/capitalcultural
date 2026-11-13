@@ -1,0 +1,626 @@
+<style>
+  .elementor-section:has(#bp),
+  .elementor-widget-wrap:has(> .elementor-widget-html #bp),
+  .elementor-widget-html:has(#bp) > .elementor-widget-container { padding: 0; margin: 0; }
+  .ast-container > .elementor:has(#bp) { flex: 1 1 100%; min-width: 0; }
+
+  #bp {
+    --azul: #002751;
+    --gris-10: #eeeeed;
+    --gris-20: #dadad9;
+    --gris-75: #606060;
+    --rojo: #e63312;
+    --inclinacion: -15deg;
+    color: var(--azul);
+    font: 400 16px/1.6 "Encode Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    max-width: 1120px; margin-inline: auto;
+    padding: clamp(16px, 2vw, 24px) clamp(16px, 4vw, 32px) 50px;
+  }
+  #bp *, #bp *::before, #bp *::after { box-sizing: border-box; }
+  #bp :is(h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; padding: 0; }
+  #bp :is(ul, ol) { list-style: none; }
+  #bp :is(h2, h3) { color: inherit; font-family: inherit; text-transform: none; }
+  #bp a:not(.cb-btn) { color: var(--azul); text-decoration: underline; text-decoration-color: var(--rojo); text-underline-offset: .2em; overflow-wrap: anywhere; }
+  #bp a:focus-visible, #bp button:focus-visible { outline: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--rojo); }
+
+  #bp .bp-grilla { display: grid; gap: clamp(40px, 6vw, 72px); }
+  #bp .bp-texto {
+    display: grid; gap: 1rem; max-width: 760px; margin-inline: auto;
+    font-size: 1.05rem; text-align: justify; text-align-last: left;
+    -webkit-hyphens: auto; hyphens: auto;
+  }
+  #bp .bp-lead { font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 600; line-height: 1.45; text-align: left; }
+
+  #bp .bp-barra {
+    display: inline-block; flex: none; width: .2em; height: .78em;
+    background: var(--rojo); transform: skewX(var(--inclinacion));
+  }
+  #bp .bp-titulo {
+    display: flex; align-items: baseline; gap: 0 .6rem;
+    margin-bottom: clamp(18px, 3vw, 28px);
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
+  }
+  #bp .bp-titulo .bp-barra { align-self: center; margin-right: .2em; }
+  #bp .bp-intro { max-width: 760px; margin: -.5rem 0 clamp(18px, 3vw, 24px); color: var(--gris-75); }
+  #bp .bp-etiqueta { font-size: .78rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--gris-75); }
+
+  #bp .bp-vidrio {
+    border-radius: 8px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .56));
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+            backdrop-filter: blur(16px) saturate(160%);
+    box-shadow:
+      0 1px 1px rgba(0, 39, 81, .04),
+      0 14px 30px -16px rgba(0, 39, 81, .3),
+      inset 0 1px 0 rgba(255, 255, 255, .9);
+  }
+
+  /* Tarjetas */
+  #bp .bp-tarjetas { display: grid; gap: clamp(14px, 2vw, 20px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #bp .bp-tarjeta { display: flex; flex-direction: column; gap: .9rem; height: 100%; padding: clamp(18px, 2.2vw, 24px); scroll-margin-top: 120px; }
+  #bp .bp-tarjeta:target { box-shadow: 0 0 0 3px var(--rojo), 0 14px 30px -16px rgba(0, 39, 81, .3); }
+  #bp .bp-tarjeta h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.3; }
+  #bp .bp-datos { display: grid; gap: .55rem; font-size: .95rem; line-height: 1.45; }
+  #bp .bp-datos div { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: .6rem; align-items: start; }
+  #bp .bp-datos dt { display: grid; place-items: center; height: 1.45em; color: var(--rojo); }
+  #bp .bp-datos dt svg { width: 18px; height: 18px; }
+  #bp .bp-datos .bp-nota { color: var(--gris-75); }
+  #bp a.bp-sumala {
+    justify-content: center; gap: .4rem; border: 2px dashed rgba(0, 39, 81, .25); border-radius: 8px;
+    text-decoration: none; transition: border-color .2s, background-color .2s;
+  }
+  #bp li:has(> .bp-sumala) { grid-column: span 2; } /* 13 + esta = filas completas en 3 columnas */
+  #bp .bp-sumala strong { font-size: 1.25rem; line-height: 1.25; }
+  #bp .bp-sumala span:last-child { color: var(--gris-75); font-size: .95rem; }
+  @media (hover: hover) { #bp a.bp-sumala:hover { border-color: var(--rojo); background: rgba(255, 255, 255, .5); } }
+
+  /* Destacada: la Biblioteca Muttis, a ancho completo */
+  #bp .bp-destacada {
+    display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center;
+    gap: clamp(20px, 4vw, 48px); padding: clamp(18px, 3vw, 32px); margin-bottom: clamp(28px, 4vw, 40px);
+    scroll-margin-top: 120px;
+  }
+  #bp .bp-destacada:target { box-shadow: 0 0 0 3px var(--rojo), 0 14px 30px -16px rgba(0, 39, 81, .3); }
+  #bp .bp-destacada__cuerpo { display: grid; gap: .9rem; }
+  #bp .bp-destacada h3 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); font-weight: 700; line-height: 1.25; }
+  #bp .bp-destacada img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; background: var(--gris-20); }
+  #bp .bp-mas { justify-self: start; font-weight: 600; }
+
+  #bp .bp-subtitulo { margin-bottom: .9rem; }
+
+  /* Mapa */
+  #bp .bp-mapa { display: grid; gap: .6rem; }
+  #bp .bp-mapa__lienzo {
+    position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 9;
+    border-radius: 8px; background: #f4f4f3;
+    box-shadow: 0 1px 1px rgba(0, 39, 81, .04), 0 14px 30px -16px rgba(0, 39, 81, .3);
+  }
+  #bp .bp-mapa__aviso { position: absolute; inset: 0; display: grid; place-content: center; padding: 1rem; text-align: center; color: var(--gris-75); }
+  #bp .bp-mapa__leyenda { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: .88rem; color: var(--gris-75); }
+  #bp .bp-mapa__leyenda span { display: inline-flex; align-items: center; gap: .45rem; }
+  #bp .bp-punto {
+    display: block; width: 18px; height: 18px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 50%;
+    background: var(--rojo); box-shadow: 0 0 0 3px #fff, 0 3px 10px rgba(0, 0, 0, .35); cursor: pointer;
+  }
+  #bp .bp-punto--muttis { background: var(--azul); }
+  #bp .bp-mapa__leyenda .bp-punto { width: 12px; height: 12px; box-shadow: 0 0 0 2px #fff, 0 1px 4px rgba(0, 0, 0, .3); cursor: default; }
+  #bp .maplibregl-popup-content { padding: .7rem .9rem; border-radius: 6px; font: 400 .9rem/1.4 "Encode Sans", system-ui, sans-serif; color: var(--azul); box-shadow: 0 10px 24px rgba(0, 39, 81, .22); }
+  #bp .maplibregl-popup-content strong { display: block; margin-bottom: .15rem; }
+  #bp .maplibregl-popup-close-button { min-height: 0; padding: 0 .4rem; border: 0; background: transparent; color: var(--gris-75); font-size: 1.1rem; box-shadow: none; }
+  #bp .maplibregl-ctrl-group { overflow: hidden; border: 1px solid var(--gris-20); border-radius: 6px; background: #fff; box-shadow: 0 6px 18px rgba(0, 39, 81, .16); }
+  #bp .maplibregl-ctrl-group button, #bp .maplibregl-ctrl-group button:focus {
+    display: block; width: 36px; height: 36px; min-height: 0; margin: 0; padding: 0;
+    border: 0; border-radius: 0; background-color: transparent; box-shadow: none;
+  }
+  #bp .maplibregl-ctrl-group button + button { border-top: 1px solid var(--gris-20); }
+  #bp .maplibregl-ctrl-attrib { background: rgba(255, 255, 255, .85); color: var(--gris-75); font-family: inherit; font-size: .72rem; }
+  #bp .maplibregl-ctrl-attrib a { color: var(--azul); text-decoration: none; }
+  #bp .maplibregl-ctrl-attrib-button, #bp .maplibregl-ctrl-attrib-button:hover, #bp .maplibregl-ctrl-attrib-button:focus {
+    min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 6px; background-color: transparent; box-shadow: none;
+  }
+  #bp .maplibregl-cooperative-gesture-screen { background: rgba(4, 22, 44, .72); color: #fff; font-family: inherit; font-size: .95rem; font-weight: 600; }
+
+  /* Cómo sumarse */
+  #bp .bp-sumarse { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 48px); align-items: start; padding: clamp(18px, 3vw, 32px); }
+  #bp .bp-sumarse .bp-titulo { margin-bottom: 1rem; }
+  #bp .bp-requisitos { display: grid; gap: .55rem; counter-reset: req; }
+  #bp .bp-requisitos li { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); gap: .5rem; counter-increment: req; }
+  #bp .bp-requisitos li::before { content: counter(req); font-weight: 700; color: var(--rojo); font-variant-numeric: tabular-nums; }
+  #bp .bp-tramite { display: grid; gap: 1rem; align-content: start; }
+  #bp .bp-tramite .cb-btn { justify-self: start; }
+  #bp .bp-sumarse .bp-intro { margin: 0 0 1rem; }
+  #bp .bp-tramite .bp-intro { margin: 0; }
+
+  @media (max-width: 960px) {
+    #bp .bp-tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #bp li:has(> .bp-sumala) { grid-column: auto; }
+    #bp .bp-mapa__lienzo { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 860px) {
+    #bp .bp-destacada, #bp .bp-sumarse { grid-template-columns: minmax(0, 1fr); }
+    #bp .bp-destacada figure { order: -1; }
+  }
+  @media (max-width: 600px) {
+    #bp .bp-tarjetas { grid-template-columns: minmax(0, 1fr); }
+    #bp .bp-mapa__lienzo { aspect-ratio: 1 / 1; }
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    #bp .bp-vidrio { background: rgba(255, 255, 255, .95); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    #bp .bp-vidrio { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+</style>
+
+<div id="bp">
+  <div class="bp-grilla">
+    <div class="bp-texto">
+      <p class="bp-lead">La Red de Bibliotecas Populares Santafesinas reúne a las bibliotecas populares de la ciudad de Santa Fe para fortalecerlas, vincularlas entre sí y llevar adelante, junto con la Municipalidad, campañas de promoción de la lectura.</p>
+      <p>Fue creada en 2014 por el Concejo Municipal, con la Ordenanza N.º 12.073, para promover el desarrollo y el sostenimiento de las bibliotecas populares y diseñar estrategias comunes con el gobierno local. Las bibliotecas populares garantizan derechos culturales: son espacios comunitarios, abiertos y participativos, donde cualquier vecina o vecino puede leer, consultar y asociarse.</p>
+    </div>
+
+    <section aria-labelledby="bp-mapa-titulo">
+      <h2 class="bp-titulo" id="bp-mapa-titulo"><i class="bp-barra"></i>Mapa de la Red</h2>
+      <p class="bp-intro">Las trece bibliotecas populares de la Red y la Biblioteca Muttis, en la ciudad. Tocá un punto para ver cuál es.</p>
+      <div class="bp-mapa">
+        <div class="bp-mapa__lienzo" data-bp-mapa></div>
+        <p class="bp-mapa__leyenda"><span><i class="bp-punto" aria-hidden="true"></i>Biblioteca popular</span><span><i class="bp-punto bp-punto--muttis" aria-hidden="true"></i>Biblioteca Muttis</span></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="bp-integrantes-titulo">
+      <h2 class="bp-titulo" id="bp-integrantes-titulo"><i class="bp-barra"></i>Integrantes de la Red</h2>
+
+      <article class="bp-destacada bp-vidrio" id="biblioteca-muttis" data-lat="-31.64855" data-lng="-60.70560">
+        <div class="bp-destacada__cuerpo">
+          <p class="bp-etiqueta">Espacio de articulación y encuentro</p>
+          <h3>Biblioteca Municipal Profesor Enrique Muttis</h3>
+          <p>La biblioteca pública de la Municipalidad, en el Centro Cultural Municipal, es el lugar donde se encuentra la Red: consulta en sala, préstamo de libros a domicilio para socios y prensa diaria.</p>
+          <dl class="bp-datos">
+            <div><dt aria-label="Dirección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></dt><dd><a href="https://www.openstreetmap.org/?mlat=-31.64855&amp;mlon=-60.70560#map=18/-31.64855/-60.70560" target="_blank" rel="noopener">Primera Junta 2451</a></dd></div>
+            <div><dt aria-label="Horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></dt><dd>Lunes a viernes de 7:30 a 19:30 horas<br>Sábados de 9:30 a 12:30 horas</dd></div>
+            <div><dt aria-label="Teléfono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></dt><dd><a href="tel:+543424574158">(0342) 457-4158</a></dd></div>
+            <div><dt aria-label="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></dt><dd><a href="mailto:bibliotecamuttis@santafeciudad.gov.ar">bibliotecamuttis@santafeciudad.gov.ar</a></dd></div>
+          </dl>
+          <a class="bp-mas" href="/capitalcultural/centroculturalmunicipal/bibliotecamuttis/">Conocé la Biblioteca Muttis</a>
+        </div>
+        <figure>
+          <img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2025/04/MPucci_SC_BibliotecaMunicipal_CharlaCementerio_04072024_067-1024x683.jpg" alt="Tomos de una enciclopedia en un estante de la Biblioteca Muttis" loading="lazy" width="1024" height="683">
+        </figure>
+      </article>
+
+      <h3 class="bp-etiqueta bp-subtitulo">Bibliotecas populares</h3>
+      <ul class="bp-tarjetas" data-bp-lista>
+        <li><article class="bp-tarjeta bp-vidrio" id="biblioteca-sarmiento" data-lat="-31.6426633" data-lng="-60.7055068">
+          <h3>Biblioteca Pedagógica y Popular Domingo Faustino Sarmiento</h3>
+          <dl class="bp-datos">
+            <div><dt aria-label="Dirección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></dt><dd><a href="https://www.openstreetmap.org/?mlat=-31.6426633&amp;mlon=-60.7055068#map=18/-31.6426633/-60.7055068" target="_blank" rel="noopener">San Martín 2839</a></dd></div>
+            <div><dt aria-label="Horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></dt><dd>Lunes a viernes de 7:30 a 19:45 horas</dd></div>
+            <div><dt aria-label="Teléfono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></dt><dd><a href="tel:+543424572974">(0342) 457-2974</a></dd></div>
+            <div><dt aria-label="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></dt><dd><a href="mailto:bibpop@santafe-conicet.gov.ar">bibpop@santafe-conicet.gov.ar</a></dd></div>
+            <div><dt aria-label="Sitio web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></dt><dd><a href="http://www.bibpedagogica-stafe.org.ar/" target="_blank" rel="noopener">bibpedagogica-stafe.org.ar</a></dd></div>
+          </dl>
+        </article></li>
+        <li><article class="bp-tarjeta bp-vidrio" id="biblioteca-bica" data-lat="-31.6017878" data-lng="-60.6938644">
+          <h3>Biblioteca Popular Bica</h3>
+          <dl class="bp-datos">
+            <div><dt aria-label="Dirección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></dt><dd><a href="https://www.openstreetmap.org/?mlat=-31.6017878&amp;mlon=-60.6938644#map=18/-31.6017878/-60.6938644" target="_blank" rel="noopener">Alberti 2631</a></dd></div>
+            <div><dt aria-label="Horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></dt><dd>Lunes a viernes de 9:30 a 18:30 horas</dd></div>
+            <div><dt aria-label="Teléfono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></dt><dd><a href="tel:+543424694343">(0342) 469-4343</a></dd></div>
+            <div><dt aria-label="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></dt><dd><a href="mailto:bibliotecabica@gmail.com">bibliotecabica@gmail.com</a></dd></div>
+          </dl>
+        </article></li>
+        <li><article class="bp-tarjeta bp-vidrio" id="biblioteca-centro-espanol" data-lat="-31.6500193" data-lng="-60.7077017">
+          <h3>Centro Español y Biblioteca Popular</h3>
+          <dl class="bp-datos">
+            <div><dt aria-label="Dirección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></dt><dd><a href="https://www.openstreetmap.org/?mlat=-31.6500193&amp;mlon=-60.7077017#map=18/-31.6500193/-60.7077017" target="_blank" rel="noopener">San Martín 2219</a></dd></div>
+            <div><dt aria-label="Horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></dt><dd>Lunes a viernes de 14 a 17 horas<br>Sábados de 9 a 14 horas</dd></div>
+            <div><dt aria-label="Teléfono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></dt><dd><a href="tel:+543424531848">(0342) 453-1848</a></dd></div>
+            <div><dt aria-label="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></dt><dd><a href="mailto:centro.espaniolbp@gmail.com">centro.espaniolbp@gmail.com</a></dd></div>
+            <div><dt aria-label="Sitio web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></dt><dd><a href="https://centroespaniolbpsa.wixsite.com/centroespbiblioteca" target="_blank" rel="noopener">centroespaniolbpsa.wixsite.com</a></dd></div>
+          </dl>
+        </article></li>
+        <li><article class="bp-tarjeta bp-vidrio" id="biblioteca-mitre" data-lat="-31.6578677" data-lng="-60.7154870">
+          <h3>Biblioteca Popular Bartolomé Mitre</h3>
+          <dl class="bp-datos">
+            <div><dt aria-label="Dirección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></dt><dd><a href="https://www.openstreetmap.org/?mlat=-31.6578677&amp;mlon=-60.7154870#map=18/-31.6578677/-60.7154870" target="_blank" rel="noopener">4 de Enero 1433</a></dd></div>
+            <div><dt aria-label="Horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></dt><dd>Lunes, miércoles y viernes de 9:30 a 14 horas</dd></div>
+            <div><dt aria-label="Teléfono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></dt><dd><a href="tel:+543424582329">(0342) 458-2329</a></dd></div>
+            <div><dt aria-label="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></dt><dd><a href="mailto:bibliomitre0455@yahoo.com.ar">bibliomitre0455@yahoo.com.ar</a></dd></div>
+          </dl>
+        </article></li>
+        <li><article class="bp-tarjeta bp-vidrio" id="biblioteca-hogar-del-maestro" data-lat="-31.6566888" data-lng="-60.7096657">
+          <h3>Biblioteca Popular Hogar del Maestro</h3>
+          <dl class="bp-datos">
+            <div><dt aria-label="Dirección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></dt><dd><a href="https://www.openstreetmap.org/?mlat=-31.6566888&amp;mlon=-60.7096657#map=18/-31.6566888/-60.7096657" target="_blank" rel="noopener">San Martín 1621</a></dd></div>
+            <div><dt aria-label="Horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></dt><dd>Lunes a viernes de 17:30 a 20 horas</dd></div>
+            <div><dt aria-label="Teléfono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></dt><dd><a href="tel:+543424582389">(0342) 458-2389</a></dd></div>
+            <div><dt aria-label="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></dt><dd><a href="mailto:bibmaestro@gmail.com">bibmaestro@gmail.com</a></dd></div>
+            <div><dt aria-label="Sitio web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></dt><dd><a href="http://bibmaestro.org.ar/" target="_blank" rel="noopener">bibmaestro.org.ar</a></dd></div>
+          </dl>
+        </article></li>
+        <li><article class="bp-tarjeta bp-vidrio" id="biblioteca-mariano-moreno" data-lat="-31.6387328" data-lng="-60.6959576">
+          <h3>Biblioteca Popular Mariano Moreno</h3>
+          <dl class="bp-datos">
+            <div><dt aria-label="Dirección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></dt><dd><a href="https://www.openstreetmap.org/?mlat=-31.6387328&amp;mlon=-60.6959576#map=18/-31.6387328/-60.6959576" target="_blank" rel="noopener">Marcial Candioti 3341</a></dd></div>
+            <div><dt aria-label="Horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></dt><dd>Lunes a viernes de 8 a 12 y de 15:30 a 19:30 horas</dd></div>
+            <div><dt aria-label="Teléfono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></dt><dd><a href="tel:+543424528341">(0342) 452-8341</a></dd></div>
+            <div><dt aria-label="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></dt><dd><a href="mailto:biblioteca_moreno@hotmail.com">biblioteca_moreno@hotmail.com</a></dd></div>
+          </dl>
+        </article></li>
+        <li><article class="bp-tarjeta bp-vidrio" id="biblioteca-mateo-booz" data-lat="-31.6253877" data-lng="-60.7047906">
+          <h3>Biblioteca Popular Mateo Booz</h3>
+          <dl class="bp-datos">
+            <div><dt aria-label="Dirección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></dt><dd><a href="https://www.openstreetmap.org/?mlat=-31.6253877&amp;mlon=-60.7047906#map=18/-31.6253877/-60.7047906" target="_blank" rel="noopener">Pedro Ferré 2928</a></dd></div>
+            <div><dt aria-label="Horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></dt><dd>Lunes a viernes de 10 a 13 y de 17 a 20 horas</dd></div>
+            <div><dt aria-label="Teléfono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></dt><dd><a href="tel:+543425239268">(0342) 523-9268</a></dd></div>
+            <div><dt aria-label="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></dt><dd><a href="mailto:bibliotecambooz@gmail.com">bibliotecambooz@gmail.com</a></dd></div>
+          </dl>
+        </article></li>
+        <li><article class="bp-tarjeta bp-vidrio" id="biblioteca-osvaldo-bayer" data-lat="-31.6029060" data-lng="-60.6755643">
+          <h3>Biblioteca Popular Osvaldo Bayer</h3>
+          <dl class="bp-datos">
+            <div><dt aria-label="Dirección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></dt><dd><a href="https://www.openstreetmap.org/?mlat=-31.6029060&amp;mlon=-60.6755643#map=18/-31.6029060/-60.6755643" target="_blank" rel="noopener">Javier de la Rosa 1063</a></dd></div>
+            <div><dt aria-label="Horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></dt><dd>Lunes a viernes de 9 a 12 y de 15 a 18 horas</dd></div>
+            <div><dt aria-label="Teléfono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></dt><dd><a href="tel:+543424193194">(0342) 419-3194</a></dd></div>
+          </dl>
+        </article></li>
+        <li><article class="bp-tarjeta bp-vidrio" id="biblioteca-santafesina" data-lat="-31.6374836" data-lng="-60.6589042">
+          <h3>Biblioteca Popular Santafesina</h3>
+          <dl class="bp-datos">
+            <div><dt aria-label="Dirección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></dt><dd><a href="https://www.openstreetmap.org/?mlat=-31.6374836&amp;mlon=-60.6589042#map=17/-31.6374836/-60.6589042" target="_blank" rel="noopener">Luis Leloir 110</a>, planta alta</dd></div>
+            <div><dt aria-label="Horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></dt><dd>Lunes a viernes de 8:30 a 13 horas</dd></div>
+            <div><dt aria-label="Teléfono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></dt><dd><a href="tel:+543424510037">(0342) 451-0037</a></dd></div>
+            <div><dt aria-label="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></dt><dd><a href="mailto:bibliotecapopularsantafesina@hotmail.com">bibliotecapopularsantafesina@hotmail.com</a></dd></div>
+          </dl>
+        </article></li>
+        <li><article class="bp-tarjeta bp-vidrio" id="biblioteca-amilcar-renna" data-lat="-31.5934843" data-lng="-60.7104881">
+          <h3>Biblioteca Popular Amílcar Renna</h3>
+          <dl class="bp-datos">
+            <div><dt aria-label="Dirección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></dt><dd><a href="https://www.openstreetmap.org/?mlat=-31.5934843&amp;mlon=-60.7104881#map=18/-31.5934843/-60.7104881" target="_blank" rel="noopener">Roque Sáenz Peña 7680</a></dd></div>
+            <div><dt aria-label="Horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></dt><dd>Lunes a sábados de 10 a 12 y de 16 a 18 horas</dd></div>
+            <div><dt aria-label="Teléfono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></dt><dd><a href="tel:+543424899552">(0342) 489-9552</a></dd></div>
+            <div><dt aria-label="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></dt><dd><a href="mailto:biblioamilcarrenna@gmail.com">biblioamilcarrenna@gmail.com</a></dd></div>
+          </dl>
+        </article></li>
+        <li><article class="bp-tarjeta bp-vidrio" id="biblioteca-juglares-sin-frontera" data-lat="-31.6236867" data-lng="-60.6046129">
+          <h3>Biblioteca Popular Juglares Sin Frontera</h3>
+          <dl class="bp-datos">
+            <div><dt aria-label="Dirección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></dt><dd><a href="https://www.openstreetmap.org/?mlat=-31.6236867&amp;mlon=-60.6046129#map=16/-31.6236867/-60.6046129" target="_blank" rel="noopener">Las Talas s/n</a>, Colastiné Norte</dd></div>
+            <div><dt aria-label="Horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></dt><dd class="bp-nota">Consultá el horario por teléfono</dd></div>
+            <div><dt aria-label="Teléfono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></dt><dd><a href="tel:+543424981071">(0342) 498-1071</a></dd></div>
+            <div><dt aria-label="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></dt><dd><a href="mailto:junglaressinfrintera@gmail.com">junglaressinfrintera@gmail.com</a></dd></div>
+          </dl>
+        </article></li>
+        <li><article class="bp-tarjeta bp-vidrio" id="biblioteca-pizzurno" data-lat="-31.6212661" data-lng="-60.6865620">
+          <h3>Biblioteca Popular Pablo A. Pizzurno</h3>
+          <dl class="bp-datos">
+            <div><dt aria-label="Dirección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></dt><dd><a href="https://www.openstreetmap.org/?mlat=-31.6212661&amp;mlon=-60.6865620#map=18/-31.6212661/-60.6865620" target="_blank" rel="noopener">General Paz 5330</a>, primer piso</dd></div>
+            <div><dt aria-label="Horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></dt><dd>Lunes a viernes de 13 a 18 horas</dd></div>
+            <div><dt aria-label="Teléfono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></dt><dd><a href="tel:+543424193194">(0342) 419-3194</a></dd></div>
+            <div><dt aria-label="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></dt><dd><a href="mailto:bpizzurnosfe@hotmail.com">bpizzurnosfe@hotmail.com</a></dd></div>
+          </dl>
+        </article></li>
+        <li><article class="bp-tarjeta bp-vidrio" id="biblioteca-de-las-orillas" data-lat="-31.6334224" data-lng="-60.6933028">
+          <h3>Biblioteca Popular de las Orillas</h3>
+          <dl class="bp-datos">
+            <div><dt aria-label="Dirección"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></dt><dd><a href="https://www.openstreetmap.org/?mlat=-31.6334224&amp;mlon=-60.6933028#map=18/-31.6334224/-60.6933028" target="_blank" rel="noopener">Necochea 3929</a></dd></div>
+            <div><dt aria-label="Horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></dt><dd>Lunes, jueves y viernes de 8 a 12 horas<br>Martes y miércoles de 16 a 19 horas</dd></div>
+            <div><dt aria-label="Teléfono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></dt><dd><a href="tel:+543424857290">(0342) 485-7290</a></dd></div>
+            <div><dt aria-label="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></dt><dd><a href="mailto:lilianamestoy@hotmail.com">lilianamestoy@hotmail.com</a></dd></div>
+          </dl>
+        </article></li>
+        <li><a class="bp-tarjeta bp-sumala" href="#bp-sumarse-titulo">
+          <span class="bp-etiqueta">¿Tu biblioteca no está?</span>
+          <strong>Sumala a la Red</strong>
+          <span>Mirá los requisitos y cómo inscribirla, sin usuario de la Oficina Virtual.</span>
+        </a></li>
+      </ul>
+    </section>
+
+    <section class="bp-sumarse bp-vidrio" aria-labelledby="bp-sumarse-titulo">
+      <div>
+        <h2 class="bp-titulo" id="bp-sumarse-titulo"><i class="bp-barra"></i>Cómo sumarse a la Red</h2>
+        <p class="bp-intro">Pueden integrarla las bibliotecas populares de la ciudad que cumplan con estos requisitos:</p>
+        <ol class="bp-requisitos">
+          <li>Tener personería jurídica.</li>
+          <li>Estar reconocida por la CONABIP, según la Ley Nacional 23.351.</li>
+          <li>Estar reconocida por la COBIPSA, según la Ley Provincial 10.572.</li>
+          <li>Contar con una sala de lectura de al menos 25 m².</li>
+          <li>Tener al menos 100 socias y socios.</li>
+        </ol>
+      </div>
+      <div class="bp-tramite">
+        <p>La inscripción se hace por la Oficina Virtual de la Municipalidad y no hace falta tener usuario.</p>
+        <a class="cb-btn" href="https://oficinavirtual.santafeciudad.gov.ar/web/fichaAsunto.do?op=25" target="_blank" rel="noopener"><span>Inscribí tu biblioteca</span></a>
+        <p class="bp-intro">Las actividades de la Red también están abiertas a las demás bibliotecas populares de la ciudad.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  var lienzo = document.querySelector('#bp [data-bp-mapa]')
+  if (!lienzo || lienzo.dataset.bpInit === '1') return
+  lienzo.dataset.bpInit = '1'
+
+  var MAPLIBRE = {
+    js: 'https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js',
+    jsSri: 'sha384-5+cfbwT0iiub6VsQAdn6yz16nr6sDiQoHx6tm4O8OVYXHYOxcffFmCJBL0dgdvGp',
+    css: 'https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css',
+    cssSri: 'sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK'
+  }
+  var ESTILO = 'https://tiles.openfreemap.org/styles/positron'
+  var P = {
+    fondo: '#f4f4f3', manzana: '#ededeb', verde: '#e4ebe7', agua: '#cfe8f7',
+    edificio: '#e2e2df', edificioBorde: '#d5d5d2', calle: '#ffffff', borde: '#d3d3d0',
+    limite: 'rgba(0,39,81,.25)', texto: '#606060', textoAgua: '#3d7aa6', halo: '#ffffff'
+  }
+  var TEXTOS = {
+    'AttributionControl.ToggleAttribution': 'Mostrar créditos del mapa',
+    'NavigationControl.ZoomIn': 'Acercar',
+    'NavigationControl.ZoomOut': 'Alejar',
+    'Popup.Close': 'Cerrar',
+    'CooperativeGesturesHandler.WindowsHelpText': 'Usá Ctrl + la rueda del mouse para acercar el mapa',
+    'CooperativeGesturesHandler.MacHelpText': 'Usá ⌘ + la rueda del mouse para acercar el mapa',
+    'CooperativeGesturesHandler.MobileHelpText': 'Usá dos dedos para mover el mapa'
+  }
+
+  // Los puntos salen de las tarjetas, así hay un solo lugar donde cambiar una dirección.
+  var puntos = [].map.call(document.querySelectorAll('#bp [data-lat]'), function (t) {
+    return {
+      id: t.id, lng: parseFloat(t.dataset.lng), lat: parseFloat(t.dataset.lat),
+      nombre: t.querySelector('h3').textContent, direccion: t.querySelector('.bp-datos dd').textContent,
+      muttis: t.id === 'biblioteca-muttis'
+    }
+  })
+
+  // Comparte la carga con otros mapas de MapLibre si están en la misma página.
+  function cargarMapLibre () {
+    if (window.maplibregl) return Promise.resolve(window.maplibregl)
+    if (window.PP_MAPLIBRE) return window.PP_MAPLIBRE
+    var hoja = document.createElement('link')
+    hoja.rel = 'stylesheet'; hoja.href = MAPLIBRE.css; hoja.integrity = MAPLIBRE.cssSri; hoja.crossOrigin = 'anonymous'
+    document.head.appendChild(hoja)
+    var carga = window.PP_MAPLIBRE = new Promise(function (ok, mal) {
+      var s = document.createElement('script')
+      s.src = MAPLIBRE.js; s.integrity = MAPLIBRE.jsSri; s.crossOrigin = 'anonymous'; s.async = true
+      s.onload = function () { window.maplibregl ? ok(window.maplibregl) : mal(new Error('MapLibre no quedó disponible')) }
+      s.onerror = function () { mal(new Error('No se pudo cargar MapLibre')) }
+      document.head.appendChild(s)
+    })
+    carga.catch(function () { window.PP_MAPLIBRE = null })
+    return carga
+  }
+
+  function tematizar (estilo) {
+    estilo.layers = estilo.layers.filter(function (l) { return l.type !== 'raster' && l.type !== 'hillshade' && !/shield/.test(l.id) })
+    estilo.layers.forEach(function (l) {
+      var id = l.id, p = l.paint = l.paint || {}
+      if (l.type === 'background') p['background-color'] = P.fondo
+      else if (l.type === 'fill') {
+        p['fill-color'] = /water/.test(id) ? P.agua : /building/.test(id) ? P.edificio
+          : /park|wood|grass|landcover/.test(id) ? P.verde : /pier|aeroway/.test(id) ? P.fondo : P.manzana
+        if (/building/.test(id)) p['fill-outline-color'] = P.edificioBorde
+      } else if (l.type === 'line') {
+        p['line-color'] = /water/.test(id) ? P.agua : /boundary/.test(id) ? P.limite
+          : /casing/.test(id) ? P.borde : /dashline|pier/.test(id) ? P.fondo : P.calle
+      } else if (l.type === 'symbol') {
+        var agua = /water/.test(id)
+        p['text-color'] = agua ? P.textoAgua : P.texto
+        p['text-halo-color'] = agua ? P.agua : P.halo
+        p['text-halo-width'] = 1.2
+        p['text-halo-blur'] = 0
+      }
+    })
+    return estilo
+  }
+
+  function montar () {
+    var estilo = fetch(ESTILO).then(function (r) { if (!r.ok) throw new Error('Estilo HTTP ' + r.status); return r.json() }).then(tematizar)
+    Promise.all([cargarMapLibre(), estilo]).then(function (r) {
+      var ml = r[0]
+      var limites = new ml.LngLatBounds()
+      puntos.forEach(function (p) { limites.extend([p.lng, p.lat]) })
+      var mapa = new ml.Map({
+        container: lienzo, style: r[1], bounds: limites, fitBoundsOptions: { padding: 40 },
+        cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, touchPitch: false,
+        attributionControl: { compact: true }, locale: TEXTOS
+      })
+      mapa.touchZoomRotate.disableRotation()
+      mapa.keyboard.disableRotation()
+      mapa.addControl(new ml.NavigationControl({ showCompass: false }), 'top-right')
+      puntos.forEach(function (p) {
+        var b = document.createElement('button')
+        b.type = 'button'
+        b.className = 'bp-punto' + (p.muttis ? ' bp-punto--muttis' : '')
+        b.setAttribute('aria-label', p.nombre)
+        var globo = document.createElement('div')
+        var fuerte = document.createElement('strong'); fuerte.textContent = p.nombre
+        var dir = document.createElement('span'); dir.textContent = p.direccion
+        var ir = document.createElement('a'); ir.href = '#' + p.id; ir.textContent = 'Ver datos de contacto'
+        globo.append(fuerte, dir, document.createElement('br'), ir)
+        new ml.Marker({ element: b, anchor: 'center' }).setLngLat([p.lng, p.lat])
+          .setPopup(new ml.Popup({ offset: 14, maxWidth: '260px' }).setDOMContent(globo)).addTo(mapa)
+      })
+      mapa.once('idle', function () {
+        var c = lienzo.querySelector('.maplibregl-ctrl-attrib.maplibregl-compact')
+        if (c) c.classList.remove('maplibregl-compact-show')
+      })
+    }).catch(function (err) {
+      lienzo.innerHTML = '<p class="bp-mapa__aviso">No pudimos cargar el mapa. Las direcciones de cada biblioteca están abajo, con su enlace a OpenStreetMap.</p>'
+      if (window.console) console.error('[Bibliotecas populares]', err)
+    })
+  }
+
+  if (!('IntersectionObserver' in window)) return montar()
+  var vigia = new IntersectionObserver(function (e) {
+    if (!e.some(function (x) { return x.isIntersecting })) return
+    vigia.disconnect()
+    montar()
+  }, { rootMargin: '300px 0px' })
+  vigia.observe(lienzo)
+})()
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.santafeciudad.gov.ar/capitalcultural/bibliotecaspopularessantafesinas/#red",
+      "name": "Red de Bibliotecas Populares Santafesinas",
+      "url": "https://www.santafeciudad.gov.ar/capitalcultural/bibliotecaspopularessantafesinas/",
+      "description": "Red creada en 2014 por la Ordenanza N.º 12.073 del Concejo Municipal de Santa Fe para promover el desarrollo de las bibliotecas populares de la ciudad, vincularlas entre sí y realizar campañas de promoción de la lectura.",
+      "foundingDate": "2014",
+      "areaServed": { "@type": "City", "name": "Santa Fe de la Vera Cruz" },
+      "parentOrganization": { "@type": "GovernmentOrganization", "name": "Municipalidad de Santa Fe", "url": "https://www.santafeciudad.gov.ar/" },
+      "member": [
+        { "@id": "#biblioteca-muttis" }, { "@id": "#biblioteca-sarmiento" }, { "@id": "#biblioteca-bica" }, { "@id": "#biblioteca-centro-espanol" },
+        { "@id": "#biblioteca-mitre" }, { "@id": "#biblioteca-hogar-del-maestro" }, { "@id": "#biblioteca-mariano-moreno" }, { "@id": "#biblioteca-mateo-booz" },
+        { "@id": "#biblioteca-osvaldo-bayer" }, { "@id": "#biblioteca-santafesina" }, { "@id": "#biblioteca-amilcar-renna" }, { "@id": "#biblioteca-juglares-sin-frontera" },
+        { "@id": "#biblioteca-pizzurno" }, { "@id": "#biblioteca-de-las-orillas" }
+      ]
+    },
+    {
+      "@type": "Library", "@id": "#biblioteca-muttis",
+      "name": "Biblioteca Municipal Profesor Enrique Muttis",
+      "url": "https://www.santafeciudad.gov.ar/capitalcultural/centroculturalmunicipal/bibliotecamuttis/",
+      "telephone": "+54 342 457-4158", "email": "bibliotecamuttis@santafeciudad.gov.ar",
+      "address": { "@type": "PostalAddress", "streetAddress": "Primera Junta 2451", "addressLocality": "Santa Fe", "addressRegion": "Santa Fe", "postalCode": "3000", "addressCountry": "AR" },
+      "geo": { "@type": "GeoCoordinates", "latitude": -31.64855, "longitude": -60.70560 },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:30", "closes": "19:30" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:30", "closes": "12:30" }
+      ]
+    },
+    {
+      "@type": "Library", "@id": "#biblioteca-sarmiento",
+      "name": "Biblioteca Pedagógica y Popular Domingo Faustino Sarmiento",
+      "sameAs": "http://www.bibpedagogica-stafe.org.ar/",
+      "telephone": "+54 342 457-2974", "email": "bibpop@santafe-conicet.gov.ar",
+      "address": { "@type": "PostalAddress", "streetAddress": "San Martín 2839", "addressLocality": "Santa Fe", "addressRegion": "Santa Fe", "addressCountry": "AR" },
+      "geo": { "@type": "GeoCoordinates", "latitude": -31.6426633, "longitude": -60.7055068 },
+      "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:30", "closes": "19:45" }]
+    },
+    {
+      "@type": "Library", "@id": "#biblioteca-bica",
+      "name": "Biblioteca Popular Bica",
+      "telephone": "+54 342 469-4343", "email": "bibliotecabica@gmail.com",
+      "address": { "@type": "PostalAddress", "streetAddress": "Alberti 2631", "addressLocality": "Santa Fe", "addressRegion": "Santa Fe", "addressCountry": "AR" },
+      "geo": { "@type": "GeoCoordinates", "latitude": -31.6017878, "longitude": -60.6938644 },
+      "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:30", "closes": "18:30" }]
+    },
+    {
+      "@type": "Library", "@id": "#biblioteca-centro-espanol",
+      "name": "Centro Español y Biblioteca Popular",
+      "sameAs": "https://centroespaniolbpsa.wixsite.com/centroespbiblioteca",
+      "telephone": "+54 342 453-1848", "email": "centro.espaniolbp@gmail.com",
+      "address": { "@type": "PostalAddress", "streetAddress": "San Martín 2219", "addressLocality": "Santa Fe", "addressRegion": "Santa Fe", "addressCountry": "AR" },
+      "geo": { "@type": "GeoCoordinates", "latitude": -31.6500193, "longitude": -60.7077017 },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "14:00", "closes": "17:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00" }
+      ]
+    },
+    {
+      "@type": "Library", "@id": "#biblioteca-mitre",
+      "name": "Biblioteca Popular Bartolomé Mitre",
+      "telephone": "+54 342 458-2329", "email": "bibliomitre0455@yahoo.com.ar",
+      "address": { "@type": "PostalAddress", "streetAddress": "4 de Enero 1433", "addressLocality": "Santa Fe", "addressRegion": "Santa Fe", "addressCountry": "AR" },
+      "geo": { "@type": "GeoCoordinates", "latitude": -31.6578677, "longitude": -60.7154870 },
+      "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Wednesday", "Friday"], "opens": "09:30", "closes": "14:00" }]
+    },
+    {
+      "@type": "Library", "@id": "#biblioteca-hogar-del-maestro",
+      "name": "Biblioteca Popular Hogar del Maestro",
+      "sameAs": "http://bibmaestro.org.ar/",
+      "telephone": "+54 342 458-2389", "email": "bibmaestro@gmail.com",
+      "address": { "@type": "PostalAddress", "streetAddress": "San Martín 1621", "addressLocality": "Santa Fe", "addressRegion": "Santa Fe", "addressCountry": "AR" },
+      "geo": { "@type": "GeoCoordinates", "latitude": -31.6566888, "longitude": -60.7096657 },
+      "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "17:30", "closes": "20:00" }]
+    },
+    {
+      "@type": "Library", "@id": "#biblioteca-mariano-moreno",
+      "name": "Biblioteca Popular Mariano Moreno",
+      "telephone": "+54 342 452-8341", "email": "biblioteca_moreno@hotmail.com",
+      "address": { "@type": "PostalAddress", "streetAddress": "Marcial Candioti 3341", "addressLocality": "Santa Fe", "addressRegion": "Santa Fe", "addressCountry": "AR" },
+      "geo": { "@type": "GeoCoordinates", "latitude": -31.6387328, "longitude": -60.6959576 },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "12:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "15:30", "closes": "19:30" }
+      ]
+    },
+    {
+      "@type": "Library", "@id": "#biblioteca-mateo-booz",
+      "name": "Biblioteca Popular Mateo Booz",
+      "telephone": "+54 342 523-9268", "email": "bibliotecambooz@gmail.com",
+      "address": { "@type": "PostalAddress", "streetAddress": "Pedro Ferré 2928", "addressLocality": "Santa Fe", "addressRegion": "Santa Fe", "addressCountry": "AR" },
+      "geo": { "@type": "GeoCoordinates", "latitude": -31.6253877, "longitude": -60.7047906 },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "13:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "17:00", "closes": "20:00" }
+      ]
+    },
+    {
+      "@type": "Library", "@id": "#biblioteca-osvaldo-bayer",
+      "name": "Biblioteca Popular Osvaldo Bayer",
+      "telephone": "+54 342 419-3194",
+      "address": { "@type": "PostalAddress", "streetAddress": "Javier de la Rosa 1063", "addressLocality": "Santa Fe", "addressRegion": "Santa Fe", "addressCountry": "AR" },
+      "geo": { "@type": "GeoCoordinates", "latitude": -31.6029060, "longitude": -60.6755643 },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "12:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "15:00", "closes": "18:00" }
+      ]
+    },
+    {
+      "@type": "Library", "@id": "#biblioteca-santafesina",
+      "name": "Biblioteca Popular Santafesina",
+      "telephone": "+54 342 451-0037", "email": "bibliotecapopularsantafesina@hotmail.com",
+      "address": { "@type": "PostalAddress", "streetAddress": "Luis Leloir 110, planta alta", "addressLocality": "Santa Fe", "addressRegion": "Santa Fe", "addressCountry": "AR" },
+      "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:30", "closes": "13:00" }]
+    },
+    {
+      "@type": "Library", "@id": "#biblioteca-amilcar-renna",
+      "name": "Biblioteca Popular Amílcar Renna",
+      "telephone": "+54 342 489-9552", "email": "biblioamilcarrenna@gmail.com",
+      "address": { "@type": "PostalAddress", "streetAddress": "Roque Sáenz Peña 7680", "addressLocality": "Santa Fe", "addressRegion": "Santa Fe", "addressCountry": "AR" },
+      "geo": { "@type": "GeoCoordinates", "latitude": -31.5934843, "longitude": -60.7104881 },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:00", "closes": "12:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "16:00", "closes": "18:00" }
+      ]
+    },
+    {
+      "@type": "Library", "@id": "#biblioteca-juglares-sin-frontera",
+      "name": "Biblioteca Popular Juglares Sin Frontera",
+      "telephone": "+54 342 498-1071", "email": "junglaressinfrintera@gmail.com",
+      "address": { "@type": "PostalAddress", "streetAddress": "Las Talas s/n, Colastiné Norte", "addressLocality": "Santa Fe", "addressRegion": "Santa Fe", "addressCountry": "AR" }
+    },
+    {
+      "@type": "Library", "@id": "#biblioteca-pizzurno",
+      "name": "Biblioteca Popular Pablo A. Pizzurno",
+      "telephone": "+54 342 419-3194", "email": "bpizzurnosfe@hotmail.com",
+      "address": { "@type": "PostalAddress", "streetAddress": "General Paz 5330, primer piso", "addressLocality": "Santa Fe", "addressRegion": "Santa Fe", "addressCountry": "AR" },
+      "geo": { "@type": "GeoCoordinates", "latitude": -31.6212661, "longitude": -60.6865620 },
+      "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "13:00", "closes": "18:00" }]
+    },
+    {
+      "@type": "Library", "@id": "#biblioteca-de-las-orillas",
+      "name": "Biblioteca Popular de las Orillas",
+      "legalName": "Asociación Civil Biblioteca Popular de las Orillas",
+      "telephone": "+54 342 485-7290", "email": "lilianamestoy@hotmail.com",
+      "address": { "@type": "PostalAddress", "streetAddress": "Necochea 3929", "addressLocality": "Santa Fe", "addressRegion": "Santa Fe", "addressCountry": "AR" },
+      "geo": { "@type": "GeoCoordinates", "latitude": -31.6334224, "longitude": -60.6933028 },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Thursday", "Friday"], "opens": "08:00", "closes": "12:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday"], "opens": "16:00", "closes": "19:00" }
+      ]
+    }
+  ]
+}
+</script>

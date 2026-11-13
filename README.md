@@ -55,6 +55,7 @@ Decisiones tomadas:
 | `sitio-nuevo/museos-y-salas.html` | **Museos y Salas**: presentación, los diez espacios con foto en dos grupos (museos y salas) y las 15 publicaciones digitales en grilla de tapas, con número, año, espacio y peso del PDF. Widget HTML entero |
 | `sitio-nuevo/somos-musica.html` | **Somos Música**: presentación, inscripción con el formulario y el contacto de la Secretaría, las ocho sedes por tipo de instrumento con enlace a OpenStreetMap, galería de 19 fotos con visor y los logos de quienes acompañan, con datos estructurados `EducationalOccupationalProgram`. Widget HTML entero |
 | `sitio-nuevo/premio-literario.html` | **Premio Literario Municipal**: los ganadores 2026 (novela ganadora y dos menciones, con sus autores) y un botón al fallo, el jurado y los cuatro documentos oficiales en PDF, con datos estructurados de las tres obras y del acta. Widget HTML entero |
+| `sitio-nuevo/bibliotecas-populares.html` | **Red de Bibliotecas Populares Santafesinas**: presentación, mapa de OpenFreeMap con las 14 bibliotecas, la Biblioteca Muttis destacada a ancho completo, las 13 bibliotecas populares en tarjetas de a tres y cómo sumarse a la Red, con datos estructurados `Organization` y `Library`. Widget HTML entero |
 | `sitio-nuevo/espacios/` | **Las 10 fichas de Museos y Salas**: presentación, *Visitá…* con horarios, contacto y mapa de OpenFreeMap, y el título de propuestas. Un widget HTML por página, generado con `generar.py` desde `plantilla.html` |
 | `sitio-nuevo/img/redes/` | Imágenes para redes de 1200 × 630 de seis espacios, ya en Medios |
 | `sitio-nuevo/img/espacios/` | Siete fotos a color de los espacios de Museos y Salas, en 390 × 290 (16–40 KB cada una), ya en Medios |
@@ -152,6 +153,24 @@ Decisiones tomadas:
 | `Premio Literario Municipal` | `Premio Literario Municipal 2026, novela ganadora \| Santa Fe` | `Premio Literario Municipal 2026: ganó Estrategias para quedarse un tiempo más, de Javier Bonatti. Menciones, jurado y el fallo oficial en PDF.` (142) | La de la Sala Mercado Editorial (ID 33530) |
 
 **Publicada y con Yoast cargado el 12/11/2026**, verificado en la página publicada. Antes tenía una meta descripción genérica («la convocatoria de cada año…») y la imagen general del sitio (`capitalcultural-redes-1200x630-1.jpg`). Cuando cambie la edición, actualizar el título y la descripción con el año nuevo.
+
+### Red de Bibliotecas Populares: cómo se carga y lo que queda a mano
+
+- **Página `/bibliotecaspopularessantafesinas/`.** Se borran las secciones de Elementor y queda un widget HTML con `bibliotecas-populares.html`. El CSS anula el margen y el relleno de su sección y deja 50 px hasta el footer.
+- **Tarjetas de a tres** (dos en tablet, una en celular), con la Biblioteca Muttis arriba a ancho completo como *Espacio de articulación y encuentro*. La tarjeta punteada *¿Tu biblioteca no está?* ocupa dos columnas para cerrar la última fila; si se suma o se saca una biblioteca, revisar que las filas sigan completas.
+- **El mapa toma los puntos de las tarjetas** (`data-lat` y `data-lng` de cada `<article>`): para mover un punto se cambia ahí y en el `geo` del JSON-LD. Es el MapLibre con OpenFreeMap de las fichas, carga al acercarse a la pantalla y cada punto abre un globo con un enlace a su tarjeta.
+- **Coordenadas de Nominatim.** Dos son aproximadas: la Biblioteca Popular Santafesina (Luis Leloir 110, OpenStreetMap sólo tiene la calle, en El Pozo) y Juglares Sin Frontera (Las Talas s/n, Colastiné Norte). Esas dos no llevan `geo` en el JSON-LD.
+- **La Muttis va con los datos de su página** (Lunes a viernes de 7:30 a 19:30 y sábados de 9:30 a 12:30, (0342) 457-4158). La página vieja de la Red decía lunes a viernes de 8 a 20 y (0342) 574-1589: confirmar cuál es el correcto y dejar el mismo en las dos páginas.
+- **Webs sacadas porque no funcionan:** Bica (`bibliotecabica.org.ar`) y Amílcar Renna (`biblioamilcarrenna.com`) no resuelven, y el blog de la Mariano Moreno es privado (pide iniciar sesión en Google). Hogar del Maestro tenía `www.www.` en el enlace; se corrigió.
+- **Correos para confirmar:** el de Juglares Sin Frontera es `junglaressinfrintera@gmail.com`, tal como estaba publicado; parece una errata de *juglaressinfrontera*. El de la Biblioteca de las Orillas es una casilla personal. La Osvaldo Bayer no tiene correo, y comparte teléfono con la Pizzurno, (0342) 419-3194.
+- **Juglares Sin Frontera no tiene horario publicado**: dice «Consultá el horario por teléfono».
+- **Cambios de texto:** *Marcial Candiotti* pasó a Candioti, los horarios van con «horas», los teléfonos como (0342) 457-2974 con enlace `tel:`, y la inscripción es un botón *Inscribí tu biblioteca* en lugar de «clic acá».
+
+| Frase clave | Título SEO | Meta descripción |
+|---|---|---|
+| `bibliotecas populares Santa Fe` | `Bibliotecas populares de Santa Fe: la Red, horarios y mapa` | `Las 13 bibliotecas populares de la ciudad de Santa Fe que integran la Red: direcciones, horarios y teléfonos, en un mapa, y cómo sumar tu biblioteca.` (149) |
+
+Imagen para redes: la de la Biblioteca Muttis que usa la tarjeta destacada (`2025/04/MPucci_SC_BibliotecaMunicipal_CharlaCementerio_04072024_067.jpg`), hasta que haya una foto de la Red. **Yoast todavía no está cargado.**
 
 ### Fichas de los espacios: lo que queda a mano
 
