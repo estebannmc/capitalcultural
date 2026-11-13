@@ -156,7 +156,7 @@ Decisiones tomadas:
 
 ### Red de Bibliotecas Populares: cómo se carga y lo que queda a mano
 
-- **Página `/bibliotecaspopularessantafesinas/`.** Se borran las secciones de Elementor y queda un widget HTML con `bibliotecas-populares.html`. El CSS anula el margen y el relleno de su sección y deja 50 px hasta el footer.
+- **Página 24261, `/bibliotecaspopularessantafesinas/`.** Tiene una sola sección de Elementor con un widget HTML: `bibliotecas-populares.html`. El CSS anula el margen y el relleno de su sección y deja 50 px hasta el footer.
 - **Tarjetas de a tres** (dos en tablet, una en celular), con la Biblioteca Muttis arriba a ancho completo como *Espacio de articulación y encuentro*. La tarjeta punteada *¿Tu biblioteca no está?* ocupa dos columnas para cerrar la última fila; si se suma o se saca una biblioteca, revisar que las filas sigan completas.
 - **El mapa toma los puntos de las tarjetas** (`data-lat` y `data-lng` de cada `<article>`): para mover un punto se cambia ahí y en el `geo` del JSON-LD. Es el MapLibre con OpenFreeMap de las fichas, carga al acercarse a la pantalla y cada punto abre un globo con un enlace a su tarjeta. Las direcciones de las tarjetas, en cambio, llevan a Google Maps (`maps/search/?api=1` con el nombre y la dirección), que en el celular abre la app de mapas.
 - **Coordenadas de Nominatim.** Dos son aproximadas: la Biblioteca Popular Santafesina (Luis Leloir 110, OpenStreetMap sólo tiene la calle, en El Pozo) y Juglares Sin Frontera (Las Talas s/n, Colastiné Norte). Esas dos no llevan `geo` en el JSON-LD.
@@ -170,7 +170,9 @@ Decisiones tomadas:
 |---|---|---|
 | `bibliotecas populares Santa Fe` | `Bibliotecas populares de Santa Fe: la Red, horarios y mapa` | `Las 13 bibliotecas populares de la ciudad de Santa Fe que integran la Red: direcciones, horarios y teléfonos, en un mapa, y cómo sumar tu biblioteca.` (149) |
 
-Imagen para redes: la de la Biblioteca Muttis que usa la tarjeta destacada (`2025/04/MPucci_SC_BibliotecaMunicipal_CharlaCementerio_04072024_067.jpg`), hasta que haya una foto de la Red. **Yoast todavía no está cargado.**
+Imagen para redes: la de la Biblioteca Muttis que usa la tarjeta destacada (`2025/04/MPucci_SC_BibliotecaMunicipal_CharlaCementerio_04072024_067.jpg`, ID 25123), hasta que haya una foto de la Red.
+
+**Publicada (página 24261) y con Yoast cargado el 13/11/2026**, verificado en la página publicada: título, meta descripción, imagen para redes, los tres JSON-LD válidos, 14 tarjetas, 14 puntos en el mapa y 14 enlaces a Google Maps. Antes tenía el título por defecto («Red de Bibliotecas Populares Santafesinas - Capital Cultural») y una meta descripción sin la frase clave.
 
 ### Fichas de los espacios: lo que queda a mano
 
