@@ -1,0 +1,635 @@
+<style>
+  .elementor-section:has(#ar),
+  .elementor-widget-wrap:has(> .elementor-widget-html #ar),
+  .elementor-widget-html:has(#ar) > .elementor-widget-container { padding: 0; margin: 0; }
+  .elementor-column:has(#ar),
+  .elementor-widget-wrap:has(> .elementor-widget-html #ar) > .elementor-element { padding: 0; margin: 0; }
+  .ast-container > .elementor:has(#ar) { flex: 1 1 100%; min-width: 0; }
+
+  #ar {
+    --azul: #002751;
+    --celeste: #57b8e9;
+    --gris-20: #dadad9;
+    --gris-75: #606060;
+    --rojo: #e63312;
+    --inclinacion: -15deg;
+    --curva: cubic-bezier(.16, 1, .3, 1);
+    color: var(--azul);
+    font: 400 16px/1.6 "Encode Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    max-width: 1120px; margin-inline: auto;
+    padding: clamp(16px, 2vw, 24px) clamp(16px, 4vw, 32px) 50px;
+  }
+  #ar *, #ar *::before, #ar *::after { box-sizing: border-box; }
+  #ar :is(h2, h3, p, ul, ol, figure, dl, dd) { margin: 0; padding: 0; }
+  #ar :is(ul, ol) { list-style: none; }
+  #ar :is(h2, h3) { color: inherit; font-family: inherit; text-transform: none; }
+  #ar cite { font-style: italic; }
+  #ar img { display: block; max-width: 100%; height: auto; }
+  #ar a { color: var(--azul); }
+  #ar p a, #ar dd a { text-decoration: underline; text-decoration-color: var(--rojo); text-underline-offset: .2em; }
+  #ar :is(a, button, summary):focus-visible { outline: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--rojo); }
+
+  #ar .ar-barra {
+    display: inline-block; flex: none; width: .2em; height: .78em;
+    background: var(--rojo); transform: skewX(var(--inclinacion));
+  }
+  #ar .ar-titulo {
+    display: flex; align-items: baseline; gap: 0 .6rem;
+    margin-bottom: clamp(16px, 2.4vw, 24px);
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
+  }
+  #ar .ar-titulo .ar-barra { align-self: center; margin-right: .2em; }
+  #ar .ar-subtitulo { margin-bottom: .6rem; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+  #ar .ar-etiqueta { font-size: .78rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--gris-75); }
+  #ar .ar-bajada { max-width: 760px; margin-bottom: clamp(20px, 3vw, 32px); font-size: 1.05rem; }
+  #ar .ar-credito { margin-top: .5rem; font-size: .85rem; color: var(--gris-75); }
+
+  #ar .ar-grilla { display: grid; gap: clamp(64px, 9vw, 112px); }
+  #ar section { scroll-margin-top: 110px; }
+
+  #ar .ar-vidrio {
+    border-radius: 8px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .56));
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+            backdrop-filter: blur(16px) saturate(160%);
+    box-shadow:
+      0 1px 1px rgba(0, 39, 81, .04),
+      0 14px 30px -16px rgba(0, 39, 81, .3),
+      inset 0 1px 0 rgba(255, 255, 255, .9);
+  }
+
+  /* Presentación */
+  #ar .ar-intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  #ar .ar-intro__texto { display: grid; gap: 1rem; font-size: 1.05rem; }
+  #ar .ar-lead { font-size: clamp(1.15rem, 1.9vw, 1.35rem); font-weight: 600; line-height: 1.45; }
+  #ar .ar-foto img { width: 100%; border-radius: 8px; box-shadow: 0 18px 36px -18px rgba(0, 39, 81, .55); }
+  #ar .ar-indice { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+  #ar .ar-indice a {
+    display: inline-flex; align-items: center; min-height: 40px; padding: .35rem .9rem;
+    border: 1px solid var(--gris-20); border-radius: 6px; background: #fff;
+    font-size: .92rem; font-weight: 600; text-decoration: none; transition: border-color .2s, color .2s;
+  }
+  @media (hover: hover) { #ar .ar-indice a:hover { border-color: var(--rojo); } }
+
+  /* 100 canciones */
+  #ar .ar-pistas { columns: 3 260px; column-gap: clamp(16px, 3vw, 40px); counter-reset: none; }
+  #ar .ar-pista { break-inside: avoid; }
+  #ar .ar-pista a {
+    display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: .5rem; align-items: baseline;
+    padding: .45rem .5rem; border-radius: 6px; text-decoration: none; line-height: 1.35;
+    transition: background-color .2s;
+  }
+  #ar .ar-pista__n { font-size: .85rem; font-weight: 600; color: var(--gris-75); font-variant-numeric: tabular-nums; }
+  #ar .ar-pista__nombre { display: block; font-weight: 600; }
+  #ar .ar-pista__obra { display: block; font-size: .85rem; color: var(--gris-75); }
+  @media (hover: hover) { #ar .ar-pista a:hover { background: rgba(87, 184, 233, .14); } }
+  #ar .ar-pista a[aria-current="true"] { background: var(--azul); color: #fff; }
+  #ar .ar-pista a[aria-current="true"] :is(.ar-pista__n, .ar-pista__obra) { color: rgba(255, 255, 255, .8); }
+
+  #ar .ar-reproductor {
+    position: sticky; bottom: 12px; z-index: 2;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: .5rem 1.5rem; align-items: center;
+    margin-top: clamp(16px, 2vw, 24px); padding: .8rem 1rem .8rem 1.2rem;
+  }
+  #ar .ar-reproductor__sonando { min-width: 0; }
+  #ar .ar-reproductor__titulo { display: block; overflow: hidden; font-weight: 700; white-space: nowrap; text-overflow: ellipsis; }
+  #ar .ar-reproductor audio { display: block; width: 100%; height: 44px; }
+
+  /* Conciertos */
+  #ar .ar-conciertos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 32px); }
+  #ar .ar-concierto { display: grid; align-content: start; gap: .6rem; padding: clamp(14px, 2vw, 20px) clamp(14px, 2vw, 20px) clamp(18px, 2.6vw, 26px); }
+  #ar .ar-concierto .ar-video { margin-bottom: .4rem; }
+
+  #ar .ar-video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: #000; text-decoration: none; }
+  #ar .ar-video img, #ar .ar-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+  #ar .ar-video__play {
+    position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 1;
+    display: grid; place-items: center; width: 64px; height: 64px; border-radius: 8px;
+    background: var(--rojo); color: #fff; transition: scale .25s var(--curva);
+  }
+  #ar .ar-video__play svg { width: 28px; height: 28px; }
+  #ar .ar-video__titulo { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 36px 16px 12px; color: #fff; font-weight: 600; line-height: 1.3; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .75)); }
+  @media (hover: hover) { #ar .ar-video:hover .ar-video__play { scale: 1.08; } }
+
+  #ar details { border-top: 1px solid var(--gris-20); }
+  #ar summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    min-height: 44px; padding: .4rem 0; font-weight: 600; cursor: pointer; list-style: none;
+  }
+  #ar summary::-webkit-details-marker { display: none; }
+  #ar summary::after { content: "+"; font-size: 1.4rem; font-weight: 400; line-height: 1; color: var(--rojo); }
+  #ar details[open] summary::after { content: "–"; }
+  #ar .ar-creditos { display: grid; gap: .25rem; padding-bottom: .6rem; font-size: .92rem; line-height: 1.45; }
+  #ar .ar-creditos dt { margin-top: .45rem; font-weight: 600; }
+  #ar .ar-creditos dt:first-child { margin-top: 0; }
+  #ar .ar-creditos dd { color: var(--gris-75); }
+
+  /* Concurso */
+  #ar .ar-concurso { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+  #ar .ar-ganadoras { display: grid; gap: 1.2rem; }
+  #ar .ar-ganadoras li { padding-top: .7rem; border-top: 2px solid var(--azul); }
+  #ar .ar-ganadoras ul { display: grid; gap: .35rem; margin-top: .4rem; }
+  #ar .ar-ganadoras ul li { padding: 0; border: 0; }
+  #ar .ar-obra { display: block; font-weight: 700; line-height: 1.3; }
+  #ar .ar-autor { display: block; font-size: .92rem; color: var(--gris-75); }
+
+  /* Ariel va a la escuela */
+  #ar .ar-escuela {
+    display: grid; gap: clamp(24px, 3vw, 36px);
+    padding: clamp(24px, 4vw, 48px); border-radius: 8px; background: var(--azul); color: #fff;
+    box-shadow: 0 18px 36px -18px rgba(0, 39, 81, .7);
+  }
+  #ar .ar-escuela a { color: #fff; }
+  #ar .ar-escuela .ar-etiqueta { color: var(--celeste); }
+  #ar .ar-escuela__cabeza { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1rem clamp(24px, 4vw, 48px); align-items: start; }
+  #ar .ar-escuela__cabeza p { font-size: 1.02rem; }
+  #ar .ar-escuela__cabeza p + p { margin-top: .8rem; }
+  #ar .ar-etiqueta--barra { display: flex; align-items: center; gap: .55rem; margin-bottom: .35rem; }
+  #ar .ar-etiqueta--barra .ar-barra { width: .32em; height: 1.05em; }
+  #ar .ar-cita { font-size: clamp(1.1rem, 1.8vw, 1.25rem); font-weight: 600; line-height: 1.45; }
+  #ar .ar-docs { display: grid; gap: 12px; }
+  #ar .ar-doc {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem;
+    padding: .9rem 1rem .9rem 1.1rem; border-radius: 8px; background: rgba(255, 255, 255, .1);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); text-decoration: none; transition: transform .3s var(--curva), background-color .2s;
+  }
+  #ar .ar-doc__nombre { display: block; font-weight: 700; line-height: 1.3; }
+  #ar .ar-doc__texto { display: block; margin-top: .1rem; font-size: .88rem; line-height: 1.4; color: rgba(255, 255, 255, .8); }
+  #ar .ar-flecha { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 6px; background: var(--rojo); color: #fff; }
+  #ar .ar-flecha svg { width: 18px; height: 18px; }
+  @media (hover: hover) { #ar .ar-doc:hover { transform: translateX(4px); background: rgba(255, 255, 255, .16); } }
+
+  #ar .ar-escuela__columnas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); }
+  #ar .ar-escuela details { border-top-color: rgba(255, 255, 255, .25); }
+  #ar .ar-escuela summary::after { color: var(--celeste); }
+  #ar .ar-enlaces { display: grid; gap: .1rem; padding-bottom: .8rem; }
+  #ar .ar-enlaces li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1rem; padding: .35rem 0; }
+  #ar .ar-enlaces__nombre { flex: 1 1 100%; font-weight: 600; }
+  #ar .ar-enlaces a { font-size: .92rem; text-decoration: underline; text-decoration-color: var(--celeste); text-underline-offset: .2em; }
+  #ar .ar-escuela .ar-play {
+    display: inline-flex; align-items: center; gap: .45rem; min-height: 36px; padding: .3rem .85rem .3rem .55rem;
+    border-radius: 6px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2);
+    font-size: .9rem; font-weight: 600; text-decoration: none; transition: background-color .2s;
+  }
+  #ar .ar-play svg { width: 20px; height: 20px; padding: 3px; border-radius: 4px; background: var(--rojo); color: #fff; }
+  @media (hover: hover) { #ar .ar-escuela .ar-play:hover { background: rgba(255, 255, 255, .2); } }
+  #ar .ar-escuela .ar-play[aria-pressed="true"] { background: #fff; color: var(--azul); }
+  #ar .ar-sc { flex: 1 1 100%; display: block; width: 100%; height: 120px; margin-top: .3rem; border: 0; border-radius: 6px; }
+  #ar .ar-escuela .ar-creditos dd { color: rgba(255, 255, 255, .8); }
+
+  /* 100 imágenes y Sala */
+  #ar .ar-archivo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  #ar .ar-archivo__texto { display: grid; gap: 1rem; font-size: 1.02rem; }
+  #ar .ar-archivo .cb-btn { justify-self: start; }
+
+  #ar .ar-sala { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem clamp(16px, 3vw, 28px); align-items: center; padding: 12px clamp(16px, 2.4vw, 24px) 12px 12px; text-decoration: none; transition: transform .3s var(--curva); }
+  #ar .ar-sala img { width: 156px; aspect-ratio: 390 / 290; object-fit: cover; border-radius: 6px; }
+  #ar .ar-sala__nombre { display: block; font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
+  #ar .ar-sala__texto { display: block; margin-top: .2rem; color: var(--gris-75); }
+  #ar .ar-sala .ar-flecha { background: var(--azul); }
+  @media (hover: hover) {
+    #ar .ar-sala:hover { transform: translateX(4px); }
+    #ar .ar-sala:hover .ar-sala__nombre { text-decoration: underline; text-decoration-color: var(--rojo); text-underline-offset: .2em; }
+  }
+
+  @media (max-width: 860px) {
+    #ar .ar-intro, #ar .ar-conciertos, #ar .ar-concurso, #ar .ar-escuela__cabeza, #ar .ar-escuela__columnas, #ar .ar-archivo { grid-template-columns: minmax(0, 1fr); }
+    #ar .ar-reproductor { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    #ar .ar-sala { grid-template-columns: minmax(0, 1fr) auto; padding: 12px; }
+    #ar .ar-sala img { grid-column: 1 / -1; width: 100%; }
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    #ar .ar-vidrio { background: rgba(255, 255, 255, .95); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    #ar .ar-vidrio { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #ar .ar-doc, #ar .ar-sala, #ar .ar-video__play, #ar .ar-indice a, #ar .ar-pista a { transition: none; }
+  }
+</style>
+
+<div id="ar">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ar-i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></symbol>
+    <symbol id="ar-i-bajar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v14M6 12l6 6 6-6"/></symbol>
+    <symbol id="ar-i-ir" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </svg>
+
+  <div class="ar-grilla">
+    <section class="ar-intro" aria-label="Presentación">
+      <div class="ar-intro__texto">
+        <p class="ar-lead">Ariel Ramírez nació en Santa Fe el 4 de septiembre de 1921. Pianista y compositor, es autor de la <cite>Misa criolla</cite>, <cite>Mujeres argentinas</cite> y <cite>Navidad nuestra</cite>, obras que llevaron la música de raíz folklórica a todo el mundo.</p>
+        <p>Para el centenario de su nacimiento, la Municipalidad de Santa Fe impulsó el programa <strong>«Ariel Ramírez: un año para celebrar cien años»</strong>: ciclos y conciertos, muestras fotográficas, concursos nacionales, estrenos de obras inéditas, un recital con los organismos educativos musicales de la ciudad y un gran concierto homenaje con su hijo, el pianista Facundo Ramírez.</p>
+        <p>Su fondo documental y artístico forma parte, desde 2017, del patrimonio del <a href="/capitalcultural/museos-y-salas/museo-del-teatro/">Museo del Teatro Municipal</a>, el mismo teatro donde se formó como estudiante del Liceo Municipal.</p>
+        <nav class="ar-indice" aria-label="En esta página">
+          <a href="#100-canciones">100 canciones</a>
+          <a href="#conciertos">Conciertos homenaje</a>
+          <a href="#concurso">Concurso nacional</a>
+          <a href="#ariel-va-a-la-escuela">Ariel va a la escuela</a>
+          <a href="#100-imagenes">100 imágenes</a>
+        </nav>
+      </div>
+      <figure class="ar-foto">
+        <img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/29.-MTSF-3603.-Ariel-Ramirez-sentado-Via-Apia-Roma.-768x541.jpg" srcset="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/29.-MTSF-3603.-Ariel-Ramirez-sentado-Via-Apia-Roma.-768x541.jpg 768w, https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/29.-MTSF-3603.-Ariel-Ramirez-sentado-Via-Apia-Roma.-1536x1082.jpg 1536w" sizes="(max-width: 860px) 92vw, 480px" width="768" height="541" alt="Ariel Ramírez joven, sentado al costado de la Vía Apia, en Roma, con pinos y cipreses de fondo.">
+        <figcaption class="ar-credito">Ariel Ramírez en la Vía Apia, Roma. Fondo Ariel Ramírez, Museo del Teatro Municipal.</figcaption>
+      </figure>
+    </section>
+
+    <section id="100-canciones" aria-labelledby="ar-canciones-titulo">
+      <h2 class="ar-titulo" id="ar-canciones-titulo"><i class="ar-barra"></i>100 años, 100 canciones</h2>
+      <p class="ar-bajada">Cien obras de Ariel Ramírez para escuchar completas, de <cite>La tristecita</cite> a <cite>Agua de dos patrias</cite>: sus canciones y las piezas de la <cite>Misa criolla</cite>, <cite>Navidad nuestra</cite>, <cite>Los caudillos</cite>, <cite>Mujeres argentinas</cite>, <cite>El santo de la espada</cite>, la <cite>Cantata sudamericana</cite>, <cite>Martín Fierro</cite> y la <cite>Misa por la paz y la justicia</cite>. Tocá una para escucharla; al terminar sigue la próxima.</p>
+
+      <ol class="ar-pistas">
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/01.-La-tristecita.mp3" data-titulo="01. La tristecita"><span class="ar-pista__n">01</span><span><span class="ar-pista__nombre">La tristecita</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/02.-Purmamarca.mp3" data-titulo="02. Purmamarca"><span class="ar-pista__n">02</span><span><span class="ar-pista__nombre">Purmamarca</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/03.-Malambo.mp3" data-titulo="03. Malambo"><span class="ar-pista__n">03</span><span><span class="ar-pista__nombre">Malambo</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/04.-Volvere-siempre-a-San-Juan.mp3" data-titulo="04. Volveré siempre a San Juan"><span class="ar-pista__n">04</span><span><span class="ar-pista__nombre">Volveré siempre a San Juan</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/05.-La-equivoca.mp3" data-titulo="05. La equívoca"><span class="ar-pista__n">05</span><span><span class="ar-pista__nombre">La equívoca</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/06.-El-Charrua.mp3" data-titulo="06. El Charrúa"><span class="ar-pista__n">06</span><span><span class="ar-pista__nombre">El Charrúa</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/07.-Alla-lejos-y-hace-tiempo.mp3" data-titulo="07. Allá lejos y hace tiempo"><span class="ar-pista__n">07</span><span><span class="ar-pista__nombre">Allá lejos y hace tiempo</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/08.-Cuatro-rumbos.mp3" data-titulo="08. Cuatro rumbos"><span class="ar-pista__n">08</span><span><span class="ar-pista__nombre">Cuatro rumbos</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/09.-El-Parana-en-una-zamba.mp3" data-titulo="09. El Paraná en una zamba"><span class="ar-pista__n">09</span><span><span class="ar-pista__nombre">El Paraná en una zamba</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/10.-Zamba-de-usted.mp3" data-titulo="10. Zamba de usted"><span class="ar-pista__n">10</span><span><span class="ar-pista__nombre">Zamba de usted</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/11.-Agua-y-sol-del-Parana.mp3" data-titulo="11. Agua y sol del Paraná"><span class="ar-pista__n">11</span><span><span class="ar-pista__nombre">Agua y sol del Paraná</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/12.-El-choclon.mp3" data-titulo="12. El choclón"><span class="ar-pista__n">12</span><span><span class="ar-pista__nombre">El choclón</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/13.-El-charanguito.mp3" data-titulo="13. El charanguito"><span class="ar-pista__n">13</span><span><span class="ar-pista__nombre">El charanguito</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/14.-La-procesion-del-santito.mp3" data-titulo="14. La procesión del santito"><span class="ar-pista__n">14</span><span><span class="ar-pista__nombre">La procesión del santito</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/15.-Milonga-campera.mp3" data-titulo="15. Milonga campera"><span class="ar-pista__n">15</span><span><span class="ar-pista__nombre">Milonga campera</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/16.-Triste-pampeano-numero-tres.mp3" data-titulo="16. Triste pampeano número tres"><span class="ar-pista__n">16</span><span><span class="ar-pista__nombre">Triste pampeano número tres</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/17.-Campo-sin-eco.mp3" data-titulo="17. Campo sin eco"><span class="ar-pista__n">17</span><span><span class="ar-pista__nombre">Campo sin eco</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/18.-La-ultima-palabra.mp3" data-titulo="18. La última palabra"><span class="ar-pista__n">18</span><span><span class="ar-pista__nombre">La última palabra</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/19.-Catorce-veinte.mp3" data-titulo="19. Catorce veinte"><span class="ar-pista__n">19</span><span><span class="ar-pista__nombre">Catorce veinte</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/20.-Los-inundados.mp3" data-titulo="20. Los inundados"><span class="ar-pista__n">20</span><span><span class="ar-pista__nombre">Los inundados</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/21.-Campos-del-mio-mio.mp3" data-titulo="21. Campos del mío mío"><span class="ar-pista__n">21</span><span><span class="ar-pista__nombre">Campos del mío mío</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/22.-Santafesino-de-veras.mp3" data-titulo="22. Santafesino de veras"><span class="ar-pista__n">22</span><span><span class="ar-pista__nombre">Santafesino de veras</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/23.-Los-bichos.mp3" data-titulo="23. Los bichos"><span class="ar-pista__n">23</span><span><span class="ar-pista__nombre">Los bichos</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/24.-Soy-nacida-en-el-Camba.mp3" data-titulo="24. Soy nacida en el Cambá"><span class="ar-pista__n">24</span><span><span class="ar-pista__nombre">Soy nacida en el Cambá</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/25.-Kyrie-Misa-criolla-1.mp3" data-titulo="25. Kyrie"><span class="ar-pista__n">25</span><span><span class="ar-pista__nombre">Kyrie</span><span class="ar-pista__obra">Misa criolla</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/26.-Gloria-Misa-criolla.mp3" data-titulo="26. Gloria"><span class="ar-pista__n">26</span><span><span class="ar-pista__nombre">Gloria</span><span class="ar-pista__obra">Misa criolla</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/27.-Credo-Misa-criolla.mp3" data-titulo="27. Credo"><span class="ar-pista__n">27</span><span><span class="ar-pista__nombre">Credo</span><span class="ar-pista__obra">Misa criolla</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/28.-Sanctus-Misa-criolla.mp3" data-titulo="28. Sanctus"><span class="ar-pista__n">28</span><span><span class="ar-pista__nombre">Sanctus</span><span class="ar-pista__obra">Misa criolla</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/29.-Agnus-dei-Misa-criolla.mp3" data-titulo="29. Agnus dei"><span class="ar-pista__n">29</span><span><span class="ar-pista__nombre">Agnus dei</span><span class="ar-pista__obra">Misa criolla</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/30.-La-anunciacion-Navidad-nuestra.mp3" data-titulo="30. La anunciación"><span class="ar-pista__n">30</span><span><span class="ar-pista__nombre">La anunciación</span><span class="ar-pista__obra">Navidad nuestra</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/31.-La-peregrinacion-Navidad-nuestra.mp3" data-titulo="31. La peregrinación"><span class="ar-pista__n">31</span><span><span class="ar-pista__nombre">La peregrinación</span><span class="ar-pista__obra">Navidad nuestra</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/32.-El-nacimiento-Navidad-nuestra.mp3" data-titulo="32. El nacimiento"><span class="ar-pista__n">32</span><span><span class="ar-pista__nombre">El nacimiento</span><span class="ar-pista__obra">Navidad nuestra</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/33.-Los-pastores-Navidad-nuestra.mp3" data-titulo="33. Los pastores"><span class="ar-pista__n">33</span><span><span class="ar-pista__nombre">Los pastores</span><span class="ar-pista__obra">Navidad nuestra</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/34.-Los-reyes-magos-Navidad-nuestra.mp3" data-titulo="34. Los reyes magos"><span class="ar-pista__n">34</span><span><span class="ar-pista__nombre">Los reyes magos</span><span class="ar-pista__obra">Navidad nuestra</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/35.-La-huida-Navidad-nuestra.mp3" data-titulo="35. La huida"><span class="ar-pista__n">35</span><span><span class="ar-pista__nombre">La huida</span><span class="ar-pista__obra">Navidad nuestra</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/36.-Introduccion-a-Los-caudillos-Los-caudillos.mp3" data-titulo="36. Introducción a Los caudillos"><span class="ar-pista__n">36</span><span><span class="ar-pista__nombre">Introducción a Los caudillos</span><span class="ar-pista__obra">Los caudillos</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/37.-Artigas-el-protector-Los-caudillos.mp3" data-titulo="37. Artigas, el protector"><span class="ar-pista__n">37</span><span><span class="ar-pista__nombre">Artigas, el protector</span><span class="ar-pista__obra">Los caudillos</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/38.-Guemes-el-guerrillero-del-norte-Los-caudillos.mp3" data-titulo="38. Güemes, el guerrillero del norte"><span class="ar-pista__n">38</span><span><span class="ar-pista__nombre">Güemes, el guerrillero del norte</span><span class="ar-pista__obra">Los caudillos</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/39.-Ramirez-el-caudillo-enamorado-Los-caudillos.mp3" data-titulo="39. Ramírez, el caudillo enamorado"><span class="ar-pista__n">39</span><span><span class="ar-pista__nombre">Ramírez, el caudillo enamorado</span><span class="ar-pista__obra">Los caudillos</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/40.-Quiroga-el-tigre-de-los-llanos-Los-caudillos.mp3" data-titulo="40. Quiroga, el tigre de los llanos"><span class="ar-pista__n">40</span><span><span class="ar-pista__nombre">Quiroga, el tigre de los llanos</span><span class="ar-pista__obra">Los caudillos</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/41.-Rosas-el-restaurador-Los-caudillos.mp3" data-titulo="41. Rosas, el restaurador"><span class="ar-pista__n">41</span><span><span class="ar-pista__nombre">Rosas, el restaurador</span><span class="ar-pista__obra">Los caudillos</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/42.-Dicen-que-al-Chacho-lo-han-muerto%E2%80%A6-Los-caudillos.mp3" data-titulo="42. Dicen que al Chacho lo han muerto…"><span class="ar-pista__n">42</span><span><span class="ar-pista__nombre">Dicen que al Chacho lo han muerto…</span><span class="ar-pista__obra">Los caudillos</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/43.-Cuando-viene-Varela-Los-caudillos.mp3" data-titulo="43. Cuando viene Varela"><span class="ar-pista__n">43</span><span><span class="ar-pista__nombre">Cuando viene Varela</span><span class="ar-pista__obra">Los caudillos</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/44.-Alem-el-caudillo-civico-Los-caudillos.mp3" data-titulo="44. Alem, el caudillo cívico"><span class="ar-pista__n">44</span><span><span class="ar-pista__nombre">Alem, el caudillo cívico</span><span class="ar-pista__obra">Los caudillos</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/45.-Tonalidades.mp3" data-titulo="45. Tonalidades"><span class="ar-pista__n">45</span><span><span class="ar-pista__nombre">Tonalidades</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/46.-Cueca-de-la-frontera.mp3" data-titulo="46. Cueca de la frontera"><span class="ar-pista__n">46</span><span><span class="ar-pista__nombre">Cueca de la frontera</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/47.-Gringa-chaquena-Mujeres-argentinas.mp3" data-titulo="47. Gringa chaqueña"><span class="ar-pista__n">47</span><span><span class="ar-pista__nombre">Gringa chaqueña</span><span class="ar-pista__obra">Mujeres argentinas</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/48.-Juana-Azurduy-Mujeres-argentinas.mp3" data-titulo="48. Juana Azurduy"><span class="ar-pista__n">48</span><span><span class="ar-pista__nombre">Juana Azurduy</span><span class="ar-pista__obra">Mujeres argentinas</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/49.-Rosarito-Vera-maestra-Mujeres-argentinas.mp3" data-titulo="49. Rosarito Vera, maestra"><span class="ar-pista__n">49</span><span><span class="ar-pista__nombre">Rosarito Vera, maestra</span><span class="ar-pista__obra">Mujeres argentinas</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/50.-Dorotea-la-cautiva-Mujeres-argentinas.mp3" data-titulo="50. Dorotea la cautiva"><span class="ar-pista__n">50</span><span><span class="ar-pista__nombre">Dorotea la cautiva</span><span class="ar-pista__obra">Mujeres argentinas</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/51.-Alfonsina-y-el-mar-Mujeres-argentinas.mp3" data-titulo="51. Alfonsina y el mar"><span class="ar-pista__n">51</span><span><span class="ar-pista__nombre">Alfonsina y el mar</span><span class="ar-pista__obra">Mujeres argentinas</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/52.-Manuela-la-tucumana-Mujeres-argentinas.mp3" data-titulo="52. Manuela la tucumana"><span class="ar-pista__n">52</span><span><span class="ar-pista__nombre">Manuela la tucumana</span><span class="ar-pista__obra">Mujeres argentinas</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/53.-Las-cartas-de-Guadalupe-Mujeres-argentinas.mp3" data-titulo="53. Las cartas de Guadalupe"><span class="ar-pista__n">53</span><span><span class="ar-pista__nombre">Las cartas de Guadalupe</span><span class="ar-pista__obra">Mujeres argentinas</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/54.-En-casa-de-Mariquita-Mujeres-argentinas.mp3" data-titulo="54. En casa de Mariquita"><span class="ar-pista__n">54</span><span><span class="ar-pista__nombre">En casa de Mariquita</span><span class="ar-pista__obra">Mujeres argentinas</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/55.-El-santo-de-la-espada-El-santo-de-la-espada.mp3" data-titulo="55. El santo de la espada"><span class="ar-pista__n">55</span><span><span class="ar-pista__nombre">El santo de la espada</span><span class="ar-pista__obra">El santo de la espada</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/56.-Adios-a-Belgrano-El-santo-de-la-espada.mp3" data-titulo="56. Adiós a Belgrano"><span class="ar-pista__n">56</span><span><span class="ar-pista__nombre">Adiós a Belgrano</span><span class="ar-pista__obra">El santo de la espada</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/57.-Avance-espanol-en-San-Lorenzo-El-santo-de-la-espada.mp3" data-titulo="57. Avance español en San Lorenzo"><span class="ar-pista__n">57</span><span><span class="ar-pista__nombre">Avance español en San Lorenzo</span><span class="ar-pista__obra">El santo de la espada</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/58.-Romance-de-Remedios-y-San-Martin-El-santo-de-la-espada.mp3" data-titulo="58. Romance de Remedios y San Martín"><span class="ar-pista__n">58</span><span><span class="ar-pista__nombre">Romance de Remedios y San Martín</span><span class="ar-pista__obra">El santo de la espada</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/59.-Batalla-de-San-Lorenzo-El-santo-de-la-espada.mp3" data-titulo="59. Batalla de San Lorenzo"><span class="ar-pista__n">59</span><span><span class="ar-pista__nombre">Batalla de San Lorenzo</span><span class="ar-pista__obra">El santo de la espada</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/60.-San-Martin-y-O%C2%B4Higgins-en-Chacabuco-El-santo-de-la-espada.mp3" data-titulo="60. San Martín y O’Higgins en Chacabuco"><span class="ar-pista__n">60</span><span><span class="ar-pista__nombre">San Martín y O’Higgins en Chacabuco</span><span class="ar-pista__obra">El santo de la espada</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/61.-Vals-del-Libertador-El-santo-de-la-espada.mp3" data-titulo="61. Vals del Libertador"><span class="ar-pista__n">61</span><span><span class="ar-pista__nombre">Vals del Libertador</span><span class="ar-pista__obra">El santo de la espada</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/62.-Gloria-en-Maipu-El-santo-de-la-espada.mp3" data-titulo="62. Gloria en Maipú"><span class="ar-pista__n">62</span><span><span class="ar-pista__nombre">Gloria en Maipú</span><span class="ar-pista__obra">El santo de la espada</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/63.-Adios-a-Belgrano-Instrumental-El-santo-de-la-espada.mp3" data-titulo="63. Adiós a Belgrano (instrumental)"><span class="ar-pista__n">63</span><span><span class="ar-pista__nombre">Adiós a Belgrano (instrumental)</span><span class="ar-pista__obra">El santo de la espada</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/64.-Milonga-uruguaya.mp3" data-titulo="64. Milonga uruguaya"><span class="ar-pista__n">64</span><span><span class="ar-pista__nombre">Milonga uruguaya</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/65.-Es-Sudamerica-mi-voz-Cantata-sudamericana.mp3" data-titulo="65. Es Sudamérica mi voz"><span class="ar-pista__n">65</span><span><span class="ar-pista__nombre">Es Sudamérica mi voz</span><span class="ar-pista__obra">Cantata sudamericana</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/66.-Canta-tu-cancion-Cantata-sudamericana.mp3" data-titulo="66. Canta tu canción"><span class="ar-pista__n">66</span><span><span class="ar-pista__nombre">Canta tu canción</span><span class="ar-pista__obra">Cantata sudamericana</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/67.-Antiguos-duenos-de-flechas-Cantata-sudamericana.mp3" data-titulo="67. Antiguos dueños de flechas"><span class="ar-pista__n">67</span><span><span class="ar-pista__nombre">Antiguos dueños de flechas</span><span class="ar-pista__obra">Cantata sudamericana</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/68.-Pampa-del-sur-Cantata-sudamericana.mp3" data-titulo="68. Pampa del sur"><span class="ar-pista__n">68</span><span><span class="ar-pista__nombre">Pampa del sur</span><span class="ar-pista__obra">Cantata sudamericana</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/69.-Acercate-cholito-Cantata-sudamericana.mp3" data-titulo="69. Acércate cholito"><span class="ar-pista__n">69</span><span><span class="ar-pista__nombre">Acércate cholito</span><span class="ar-pista__obra">Cantata sudamericana</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/70.-Oracion-al-sol-Cantata-sudamericana.mp3" data-titulo="70. Oración al sol"><span class="ar-pista__n">70</span><span><span class="ar-pista__nombre">Oración al sol</span><span class="ar-pista__obra">Cantata sudamericana</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/71.-Sudamericano-en-Nueva-York-Cantata-sudamericana.mp3" data-titulo="71. Sudamericano en Nueva York"><span class="ar-pista__n">71</span><span><span class="ar-pista__nombre">Sudamericano en Nueva York</span><span class="ar-pista__obra">Cantata sudamericana</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/72.-Alcen-la-bandera-Cantata-sudamericana.mp3" data-titulo="72. Alcen la bandera"><span class="ar-pista__n">72</span><span><span class="ar-pista__nombre">Alcen la bandera</span><span class="ar-pista__obra">Cantata sudamericana</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/73.-El-nacimiento-del-charango.mp3" data-titulo="73. El nacimiento del charango"><span class="ar-pista__n">73</span><span><span class="ar-pista__nombre">El nacimiento del charango</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/74.-Zamba-de-mi-patria.mp3" data-titulo="74. Zamba de mi patria"><span class="ar-pista__n">74</span><span><span class="ar-pista__nombre">Zamba de mi patria</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/75.-Vidalita-de-la-paz.mp3" data-titulo="75. Vidalita de la paz"><span class="ar-pista__n">75</span><span><span class="ar-pista__nombre">Vidalita de la paz</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/76.-Navidad-en-verano.mp3" data-titulo="76. Navidad en verano"><span class="ar-pista__n">76</span><span><span class="ar-pista__nombre">Navidad en verano</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/77.-Paris-la-libertad.mp3" data-titulo="77. París, la libertad"><span class="ar-pista__n">77</span><span><span class="ar-pista__nombre">París, la libertad</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/78.-Hermanita-perdida.mp3" data-titulo="78. Hermanita perdida"><span class="ar-pista__n">78</span><span><span class="ar-pista__nombre">Hermanita perdida</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/79.-Triptico-mocovi.mp3" data-titulo="79. Tríptico mocoví"><span class="ar-pista__n">79</span><span><span class="ar-pista__nombre">Tríptico mocoví</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/80.-Altitud-dos-mil-seiscientos.mp3" data-titulo="80. Altitud dos mil seiscientos"><span class="ar-pista__n">80</span><span><span class="ar-pista__nombre">Altitud dos mil seiscientos</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/81.-El-sanjustino.mp3" data-titulo="81. El sanjustino"><span class="ar-pista__n">81</span><span><span class="ar-pista__nombre">El sanjustino</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/82.-Golpe-seco.mp3" data-titulo="82. Golpe seco"><span class="ar-pista__n">82</span><span><span class="ar-pista__nombre">Golpe seco</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/83.-Zamba-estudio-numero-15.mp3" data-titulo="83. Zamba estudio número 15"><span class="ar-pista__n">83</span><span><span class="ar-pista__nombre">Zamba estudio número 15</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/84.-Provinciano-en-Buenos-Aires.mp3" data-titulo="84. Provinciano en Buenos Aires"><span class="ar-pista__n">84</span><span><span class="ar-pista__nombre">Provinciano en Buenos Aires</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/85.-Balada-para-Martin-Fierro-Martin-Fierro.mp3" data-titulo="85. Balada para Martín Fierro"><span class="ar-pista__n">85</span><span><span class="ar-pista__nombre">Balada para Martín Fierro</span><span class="ar-pista__obra">Martín Fierro</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/86.-Yo-he-nacido-en-esta-tierra-Martin-Fierro.mp3" data-titulo="86. Yo he nacido en esta tierra"><span class="ar-pista__n">86</span><span><span class="ar-pista__nombre">Yo he nacido en esta tierra</span><span class="ar-pista__obra">Martín Fierro</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/87.-Tan-solo-halle-la-tapera-Martin-Fierro.mp3" data-titulo="87. Tan sólo hallé la tapera"><span class="ar-pista__n">87</span><span><span class="ar-pista__nombre">Tan sólo hallé la tapera</span><span class="ar-pista__obra">Martín Fierro</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/88.-Enderece-a-la-frontera-Martin-Fierro.mp3" data-titulo="88. Enderece a la frontera"><span class="ar-pista__n">88</span><span><span class="ar-pista__nombre">Enderece a la frontera</span><span class="ar-pista__obra">Martín Fierro</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/89.-Con-la-lanza-y-con-los-gritos-Martin-Fierro.mp3" data-titulo="89. Con la lanza y con los gritos"><span class="ar-pista__n">89</span><span><span class="ar-pista__nombre">Con la lanza y con los gritos</span><span class="ar-pista__obra">Martín Fierro</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/90.-Como-el-sufrir-y-el-llorar-Martin-Fierro.mp3" data-titulo="90. Como el sufrir y el llorar"><span class="ar-pista__n">90</span><span><span class="ar-pista__nombre">Como el sufrir y el llorar</span><span class="ar-pista__obra">Martín Fierro</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/91.-Solo-naci-Martin-Fierro.mp3" data-titulo="91. Solo nací"><span class="ar-pista__n">91</span><span><span class="ar-pista__nombre">Solo nací</span><span class="ar-pista__obra">Martín Fierro</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/92.-Aunque-vengan-todos-juntos-Martin-Fierro.mp3" data-titulo="92. Aunque vengan todos juntos"><span class="ar-pista__n">92</span><span><span class="ar-pista__nombre">Aunque vengan todos juntos</span><span class="ar-pista__obra">Martín Fierro</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/93.-La-unica-ley-es-la-lanza-Martin-Fierro.mp3" data-titulo="93. La única ley es la lanza"><span class="ar-pista__n">93</span><span><span class="ar-pista__nombre">La única ley es la lanza</span><span class="ar-pista__obra">Martín Fierro</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/94.-Cuando-lo-vi-muerto-a-Cruz-Martin-Fierro.mp3" data-titulo="94. Cuando lo vi muerto a Cruz"><span class="ar-pista__n">94</span><span><span class="ar-pista__nombre">Cuando lo vi muerto a Cruz</span><span class="ar-pista__obra">Martín Fierro</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/95.-Consejos-a-los-hijos-Martin-Fierro.mp3" data-titulo="95. Consejos a los hijos"><span class="ar-pista__n">95</span><span><span class="ar-pista__nombre">Consejos a los hijos</span><span class="ar-pista__obra">Martín Fierro</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/96.-Senor-ten-piedad-de-nosotros-Misa-por-la-paz-y-la-justicia.mp3" data-titulo="96. Señor ten piedad de nosotros"><span class="ar-pista__n">96</span><span><span class="ar-pista__nombre">Señor ten piedad de nosotros</span><span class="ar-pista__obra">Misa por la paz y la justicia</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/97.-Salmo-responsorial-Misa-por-la-paz-y-la-justicia.mp3" data-titulo="97. Salmo responsorial"><span class="ar-pista__n">97</span><span><span class="ar-pista__nombre">Salmo responsorial</span><span class="ar-pista__obra">Misa por la paz y la justicia</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/98.-Salmo-ciento-cincuenta-Misa-por-la-paz-y-la-justicia.mp3" data-titulo="98. Salmo ciento cincuenta"><span class="ar-pista__n">98</span><span><span class="ar-pista__nombre">Salmo ciento cincuenta</span><span class="ar-pista__obra">Misa por la paz y la justicia</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/99.-Cordero-de-Dios-Misa-por-la-paz-y-la-justicia.mp3" data-titulo="99. Cordero de Dios"><span class="ar-pista__n">99</span><span><span class="ar-pista__nombre">Cordero de Dios</span><span class="ar-pista__obra">Misa por la paz y la justicia</span></span></a></li>
+        <li class="ar-pista"><a href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/100.-Agua-de-dos-patrias.mp3" data-titulo="100. Agua de dos patrias"><span class="ar-pista__n">100</span><span><span class="ar-pista__nombre">Agua de dos patrias</span></span></a></li>
+      </ol>
+
+      <div class="ar-reproductor ar-vidrio">
+        <p class="ar-reproductor__sonando" aria-live="polite"><span class="ar-etiqueta">Sonando</span><span class="ar-reproductor__titulo">01. La tristecita</span></p>
+        <audio controls preload="none" src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/01.-La-tristecita.mp3" aria-label="Reproductor de 100 años, 100 canciones"></audio>
+      </div>
+    </section>
+
+    <section id="conciertos" aria-labelledby="ar-conciertos-titulo">
+      <h2 class="ar-titulo" id="ar-conciertos-titulo"><i class="ar-barra"></i>Conciertos homenaje</h2>
+      <div class="ar-conciertos">
+        <article class="ar-concierto ar-vidrio" aria-labelledby="ar-gran-concierto">
+          <a class="ar-video" href="https://www.youtube.com/watch?v=3Sntjt77CQo" data-youtube="3Sntjt77CQo" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/3Sntjt77CQo/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt="">
+            <span class="ar-video__play"><svg aria-hidden="true"><use href="#ar-i-play"></use></svg></span>
+            <span class="ar-video__titulo">Ver el Gran concierto homenaje</span>
+          </a>
+          <p class="ar-etiqueta">10 de diciembre de 2021 · Anfiteatro Juan de Garay</p>
+          <h3 class="ar-subtitulo" id="ar-gran-concierto">Gran concierto homenaje a Ariel Ramírez</h3>
+          <p>Coproducido con el Ministerio de Cultura de la provincia, en el escenario recuperado del Anfiteatro. Facundo Ramírez estrenó el <cite>Concierto cuyano</cite> y se interpretaron obras emblemáticas como <cite>Mujeres argentinas</cite> y la <cite>Misa criolla</cite>.</p>
+          <details>
+            <summary>Créditos</summary>
+            <dl class="ar-creditos">
+              <dt>Pianista y compositor</dt><dd>Facundo Ramírez</dd>
+              <dt>Orquesta Sinfónica de Santa Fe</dt><dd>Ezequiel Silberstein, director invitado</dd>
+              <dt>Voz</dt><dd>La Bruja Salguero</dd>
+              <dt>Músicos</dt><dd>Leonardo Andersen (guitarra), Lucas Rossenwasser (bajo eléctrico), Ulises Lescano (percusión), Julieta Lizzoli (teclado), Rodolfo Ruiz (charango), Tukuta Gordillo (aerófonos), Benjamín Roskopf (acordeón)</dd>
+              <dt>Coro Municipal de Santa Fe</dt><dd>Juan Barbero, director; Jorge Senn, codirector. Solistas: Jesús Galiussi y Emiliano Baron</dd>
+              <dt>Sonido</dt><dd>Mariano Beyoglonian y Julián Ariel Tinao (operación); Pablo Jaimet (grabación y edición)</dd>
+              <dt>Producción</dt><dd>Julio Antúnez (stage); Pablo R. Caputo y Daniel González (management)</dd>
+              <dt>Audiovisual</dt><dd>Darío Burlando (dirección); Danilo Mettini, Tomás Burlando y Laura Butini (cámaras); Burlando Producciones HD (edición); Rodrigo H. (drone); Adriel Hillairet (asistencia técnica)</dd>
+            </dl>
+          </details>
+        </article>
+
+        <article class="ar-concierto ar-vidrio" aria-labelledby="ar-concierto-escuelas">
+          <a class="ar-video" href="https://www.youtube.com/watch?v=FV7b2l_1ehs" data-youtube="FV7b2l_1ehs" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/FV7b2l_1ehs/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt="">
+            <span class="ar-video__play"><svg aria-hidden="true"><use href="#ar-i-play"></use></svg></span>
+            <span class="ar-video__titulo">Ver el concierto de las escuelas</span>
+          </a>
+          <p class="ar-etiqueta">27 de noviembre de 2021 · Anfiteatro Juan de Garay</p>
+          <h3 class="ar-subtitulo" id="ar-concierto-escuelas">Concierto homenaje por escuelas de la ciudad</h3>
+          <p>Coros y orquestas educativas de Santa Fe, acompañados por el Coro Municipal y la agrupación folklórica Sonamos Latinoamérica, cantaron y tocaron la obra de Ariel Ramírez.</p>
+          <details>
+            <summary>Créditos</summary>
+            <dl class="ar-creditos">
+              <dt>Sonamos Latinoamérica</dt><dd>Álvaro Tejerina, Jonatan Báez, Franco Ruiz, Mariano Rodríguez, Matías Marcipar y Poli Gomítolo</dd>
+              <dt>Coros y orquestas</dt><dd>Coro Municipal. Coros de Niños, de Jóvenes, de Exalumnos y cátedra de Canto Colectivo de la Escuela de Música del Liceo Municipal «Antonio Fuentes del Arco». Agrupaciones corales de la Escuela de Música N.º 9902 CREI. Coro de Niños y Niñas de la Universidad Nacional del Litoral. Orquesta de niños de la Escuela de Música N.º 9901. Orquesta del Liceo Municipal. Orquesta del programa <a href="/capitalcultural/somosmusica/">Somos Música</a></dd>
+              <dt>Arreglos musicales</dt><dd>Manuel Marina</dd>
+              <dt>Locución</dt><dd>Martín Oldani</dd>
+              <dt>Técnica</dt><dd>Mariano Luciani (sonido en vivo e iluminación); Federico Teiler (edición de sonido); Julio Libra (cámaras, filmación y edición de video)</dd>
+            </dl>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section id="concurso" aria-labelledby="ar-concurso-titulo">
+      <h2 class="ar-titulo" id="ar-concurso-titulo"><i class="ar-barra"></i>Concurso Nacional de Composición y Arreglos</h2>
+      <div class="ar-concurso">
+        <div>
+          <p class="ar-bajada">La Banda Sinfónica y el Coro Municipal estrenaron en la Sala Mayor del Teatro Municipal 1° de Mayo las obras ganadoras del concurso que lleva el nombre de Ariel Ramírez.</p>
+          <ol class="ar-ganadoras">
+            <li><span class="ar-etiqueta">Para Banda Sinfónica</span>
+              <ul>
+                <li><span class="ar-obra">Río arriba</span><span class="ar-autor">Bruno Rosado</span></li>
+                <li><span class="ar-obra">El despertar de la tierra</span><span class="ar-autor">Oreste Chlopecki</span></li>
+              </ul>
+            </li>
+            <li><span class="ar-etiqueta">Para Coro Mixto</span>
+              <ul>
+                <li><span class="ar-obra">Con el pueblo y su canción</span><span class="ar-autor">Pablo Roberto</span></li>
+                <li><span class="ar-obra">Canto a la madre tierra</span><span class="ar-autor">Oreste Chlopecki</span></li>
+              </ul>
+            </li>
+            <li><span class="ar-etiqueta">Arreglos para banda y coro</span>
+              <ul>
+                <li><span class="ar-obra">Alfonsina y el mar</span><span class="ar-autor">Claus Ivan Fischer</span></li>
+                <li><span class="ar-obra">El olvidao</span><span class="ar-autor">José López</span></li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+        <div class="ar-concierto ar-vidrio">
+          <a class="ar-video" href="https://www.youtube.com/watch?v=cbUGGV9mAZk" data-youtube="cbUGGV9mAZk" target="_blank" rel="noopener">
+            <img src="https://i.ytimg.com/vi/cbUGGV9mAZk/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt="">
+            <span class="ar-video__play"><svg aria-hidden="true"><use href="#ar-i-play"></use></svg></span>
+            <span class="ar-video__titulo">Ver el concierto de las obras ganadoras</span>
+          </a>
+          <details>
+            <summary>Créditos</summary>
+            <dl class="ar-creditos">
+              <dt>Banda Sinfónica Municipal</dt><dd>Omar Lacuadra, director; Víctor Malvicino, codirector</dd>
+              <dt>Coro Municipal</dt><dd>Juan Barbero, director; Jorge Senn, codirector</dd>
+              <dt>Audiovisual</dt><dd>Baltazar Albrecht y Gastón Del Porto (realización); Ariel Gaspoz (cámara); Fabricio Durizotto (grabación y mezcla de sonido)</dd>
+              <dt>Teatro Municipal 1° de Mayo</dt><dd>Escenomontaje, sala y mantenimiento</dd>
+            </dl>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="ariel-va-a-la-escuela" class="ar-escuela" aria-labelledby="ar-escuela-titulo">
+      <div class="ar-escuela__cabeza">
+        <div>
+          <p class="ar-etiqueta ar-etiqueta--barra"><i class="ar-barra"></i>Material didáctico</p>
+          <h2 class="ar-titulo" id="ar-escuela-titulo">Ariel va a la escuela</h2>
+          <p class="ar-cita">Un recorrido por diez canciones del maestro Ariel Ramírez para las clases de música de la escuela primaria.</p>
+          <p style="margin-top:1rem">Es una herramienta flexible, con propuestas abiertas para que cada docente las adapte: canto, movimiento, improvisación, percusión corporal e instrumental, paisajes sonoros, quodlibet, canto a dos voces y la escucha de distintos géneros y agrupaciones corales y orquestales.</p>
+        </div>
+        <ul class="ar-docs">
+          <li><a class="ar-doc" href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2022/03/ariel-va-a-la-escuela_material-didactico_web.pdf" target="_blank" rel="noopener"><span><span class="ar-doc__nombre">Cuaderno de actividades</span><span class="ar-doc__texto">PDF · 2,3 MB</span></span><span class="ar-flecha" aria-hidden="true"><svg><use href="#ar-i-bajar"></use></svg></span></a></li>
+          <li><a class="ar-doc" href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2022/03/ariel-va-a-la-escuela_anexo_web.pdf" target="_blank" rel="noopener"><span><span class="ar-doc__nombre">Partituras y letras</span><span class="ar-doc__texto">Melodías con cifrado americano y letras completas · PDF · 2,1 MB</span></span><span class="ar-flecha" aria-hidden="true"><svg><use href="#ar-i-bajar"></use></svg></span></a></li>
+          <li><a class="ar-doc" href="https://view.genial.ly/613cc92715c6c40d2612365d/interactive-content--ariel-va-a-la-escuela-" target="_blank" rel="noopener"><span><span class="ar-doc__nombre">Web complementaria</span><span class="ar-doc__texto">De la cátedra de Práctica de la Educación Musical III del Instituto Superior de Música de la UNL</span></span><span class="ar-flecha" aria-hidden="true"><svg><use href="#ar-i-ir"></use></svg></span></a></li>
+        </ul>
+      </div>
+
+      <div class="ar-escuela__columnas">
+        <details>
+          <summary>Pistas para cantar en clase</summary>
+          <ul class="ar-enlaces">
+            <li><span class="ar-enlaces__nombre">1. Agua y sol del Paraná</span><a class="ar-play" href="https://soundcloud.com/capitalcultural/1-agua-y-sol-del-parana" data-sc="1215735511"><svg aria-hidden="true"><use href="#ar-i-play"></use></svg>Escuchar</a></li>
+            <li><span class="ar-enlaces__nombre">2. Santafesino de veras</span><a class="ar-play" href="https://soundcloud.com/capitalcultural/2-santafesino-de-veras-banda" data-sc="1215735502"><svg aria-hidden="true"><use href="#ar-i-play"></use></svg>Escuchar</a></li>
+            <li><span class="ar-enlaces__nombre">3. Quodlibet de los bichos</span><a class="ar-play" href="https://soundcloud.com/capitalcultural/3-quodlibet-de-los-bichos" data-sc="1215735496"><svg aria-hidden="true"><use href="#ar-i-play"></use></svg>Escuchar</a></li>
+            <li><span class="ar-enlaces__nombre">4. El Paraná en una zamba</span><a class="ar-play" href="https://soundcloud.com/capitalcultural/4-el-parana-en-una-zamba" data-sc="1215735493"><svg aria-hidden="true"><use href="#ar-i-play"></use></svg>Escuchar</a></li>
+            <li><span class="ar-enlaces__nombre">5. Los inundados</span><a class="ar-play" href="https://soundcloud.com/capitalcultural/5-los-inundados" data-sc="1215735490"><svg aria-hidden="true"><use href="#ar-i-play"></use></svg>Escuchar</a></li>
+            <li><span class="ar-enlaces__nombre">8. Conquistemos el sol</span><a class="ar-play" href="https://soundcloud.com/capitalcultural/8-conquistemos-el-sol" data-sc="1215735487"><svg aria-hidden="true"><use href="#ar-i-play"></use></svg>Escuchar</a></li>
+            <li><span class="ar-enlaces__nombre">9. Antiguo dueño de las flechas</span><a class="ar-play" href="https://soundcloud.com/capitalcultural/9-antiguo-dueno-de-las-flechas" data-sc="1215735481"><svg aria-hidden="true"><use href="#ar-i-play"></use></svg>Escuchar</a></li>
+            <li><span class="ar-enlaces__nombre">10. La peregrinación (cm)</span><a class="ar-play" href="https://soundcloud.com/capitalcultural/10a-la-peregrinacion-cm-corta" data-sc="1215735475"><svg aria-hidden="true"><use href="#ar-i-play"></use></svg>Versión corta</a><a class="ar-play" href="https://soundcloud.com/capitalcultural/10b-la-peregrinacion-cm-larga" data-sc="1215735469"><svg aria-hidden="true"><use href="#ar-i-play"></use></svg>Versión larga</a></li>
+            <li><span class="ar-enlaces__nombre">10. La peregrinación (gm)</span><a class="ar-play" href="https://soundcloud.com/capitalcultural/10c-la-peregrinacion-gm-corta" data-sc="1215734326"><svg aria-hidden="true"><use href="#ar-i-play"></use></svg>Versión corta</a><a class="ar-play" href="https://soundcloud.com/capitalcultural/10d-la-peregrinacion-gm-larga" data-sc="1215734323"><svg aria-hidden="true"><use href="#ar-i-play"></use></svg>Versión larga</a></li>
+          </ul>
+          <dl class="ar-creditos">
+            <dt>Arreglos y adaptaciones</dt><dd>Marisa Anselmo, Juan Barbero, Leonel Franzoi y Alfonso Bekes. <cite>La peregrinación</cite>: Soledad Gauna, Juan Barbero y Alfonso Bekes. <cite>Los inundados</cite>: Jorge Senn, con el Coro Municipal</dd>
+            <dt>Músicos</dt><dd>Alfonso Bekes (guitarras, piano, sintetizadores, percusión y programación), Celina Federik (piano), Luis Miguel Farías (acordeón)</dd>
+            <dt>Grabación, mezcla y mastering</dt><dd>Alfonso Bekes, entre el 15 y el 24 de octubre de 2021. <cite>Santafesino de veras</cite>: Banda Sinfónica y Coro Municipal, grabado por Federico Teiler en la Mediateca en 2020</dd>
+          </dl>
+        </details>
+
+        <details>
+          <summary>Versiones para escuchar</summary>
+          <ul class="ar-enlaces">
+            <li><span class="ar-enlaces__nombre">1. Agua y sol del Paraná</span><a href="https://www.youtube.com/watch?v=2CaB1HpqTyI" target="_blank" rel="noopener">Versión 1</a><a href="https://www.youtube.com/watch?v=xdsYfnt42DY" target="_blank" rel="noopener">Versión 2</a><a href="https://www.youtube.com/watch?v=QL5zXltAB_Q" target="_blank" rel="noopener">Versión 3</a></li>
+            <li><span class="ar-enlaces__nombre">2. Santafesino de veras</span><a href="https://www.youtube.com/watch?v=v7GbRx0wiww" target="_blank" rel="noopener">Versión 1</a><a href="https://www.youtube.com/watch?v=XKPPI0oJYlI" target="_blank" rel="noopener">Versión 2</a><a href="https://www.youtube.com/watch?v=58Dg8vOFOPU" target="_blank" rel="noopener">Versión 3</a></li>
+            <li><span class="ar-enlaces__nombre">3. Los bichos</span><a href="https://www.youtube.com/watch?v=FYtvPecGiC8" target="_blank" rel="noopener">Versión 1</a></li>
+            <li><span class="ar-enlaces__nombre">4. El Paraná en una zamba</span><a href="https://www.youtube.com/watch?v=sBTQ1Bx3Lf8" target="_blank" rel="noopener">Versión 1</a><a href="https://www.youtube.com/watch?v=OZvsPMw6O34" target="_blank" rel="noopener">Versión 2</a></li>
+            <li><span class="ar-enlaces__nombre">5. Los inundados</span><a href="https://www.youtube.com/watch?v=L89J2IyaT5o" target="_blank" rel="noopener">Versión 1</a><a href="https://www.youtube.com/watch?v=ExSuFIptegU" target="_blank" rel="noopener">Versión 2</a><a href="https://www.youtube.com/watch?v=Ng7t1EGFTno" target="_blank" rel="noopener">Versión 3</a></li>
+            <li><span class="ar-enlaces__nombre">6. El perro</span><a href="https://www.youtube.com/watch?v=PDBkes2OvuY" target="_blank" rel="noopener">Versión 1</a></li>
+            <li><span class="ar-enlaces__nombre">7. La equívoca</span><a href="https://www.youtube.com/watch?v=tdkHXygLKSA" target="_blank" rel="noopener">Versión 1</a><a href="https://www.youtube.com/watch?v=OfW8Yqty9Gk" target="_blank" rel="noopener">Versión 2</a><a href="https://www.youtube.com/watch?v=j858VLscJvU" target="_blank" rel="noopener">Versión 3</a></li>
+            <li><span class="ar-enlaces__nombre">8. Conquistemos el sol</span><a href="https://www.youtube.com/watch?v=G87HKS8SJO4" target="_blank" rel="noopener">Versión 1</a><a href="https://www.youtube.com/watch?v=O7AgfCwOkuA" target="_blank" rel="noopener">Versión 2</a></li>
+            <li><span class="ar-enlaces__nombre">9. Antiguo dueño de las flechas</span><a href="https://www.youtube.com/watch?v=m8f9zUtDD1M" target="_blank" rel="noopener">Versión 1</a><a href="https://www.youtube.com/watch?v=V-Bp2Bn3kzw" target="_blank" rel="noopener">Versión 2</a><a href="https://www.youtube.com/watch?v=g6GUlCIG88c" target="_blank" rel="noopener">Versión 3</a></li>
+            <li><span class="ar-enlaces__nombre">10. Navidad nuestra: Los reyes magos</span><a href="https://youtu.be/lYCac-trp_4" target="_blank" rel="noopener">Versión 1</a><a href="https://youtu.be/LTwivdnc2rQ" target="_blank" rel="noopener">Versión 2</a></li>
+            <li><span class="ar-enlaces__nombre">10. Navidad nuestra: La peregrinación</span><a href="https://www.youtube.com/watch?v=ng7sIThzZ1g" target="_blank" rel="noopener">Versión 1</a><a href="https://youtu.be/cbwBvfAbUzs" target="_blank" rel="noopener">Versión 2</a></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="100-imagenes" aria-labelledby="ar-imagenes-titulo">
+      <h2 class="ar-titulo" id="ar-imagenes-titulo"><i class="ar-barra"></i>100 años, 100 imágenes</h2>
+      <div class="ar-archivo">
+        <figure>
+          <img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2021/09/22.-A.-Ramirez-concierto-en-Jujuy-23-de-mayo-1941-1-768x539.jpg" width="768" height="539" loading="lazy" decoding="async" alt="Ariel Ramírez al piano de cola en un salón colmado de público, durante un concierto en Jujuy." style="border-radius:8px">
+          <figcaption class="ar-credito">Concierto en Jujuy, 23 de mayo de 1941. Fondo Ariel Ramírez, Museo del Teatro Municipal.</figcaption>
+        </figure>
+        <div class="ar-archivo__texto">
+          <p>El 4 de septiembre de 2021, el día de su centenario, se liberaron cien fotografías documentales del patrimonio del Museo del Teatro Municipal 1° de Mayo: un registro de la vida y la obra del compositor en la ciudad.</p>
+          <p>La selección forma parte del <a href="/capitalcultural/archivoimagen/">Archivo de la Imagen Documental Santafesina</a> y se hizo junto a Wikimedia Argentina, con el asesoramiento del Archivo General de la Nación y del investigador Luis Priamo. Están en Wikimedia Commons, libres para usar y compartir.</p>
+          <p>En 2025, la muestra <a href="/capitalcultural/museos-y-salas/museo-del-teatro/mujeresargentinas/"><cite>Mujeres argentinas</cite></a> recordó en el Teatro Municipal los 55 años del estreno nacional de esa obra en su ciudad natal, con fotografías, programas de mano, discos y objetos del fondo.</p>
+          <a class="cb-btn" href="https://commons.wikimedia.org/w/index.php?search=Municipio+Santa+Fe++Ariel+Ram%C3%ADrez+&amp;title=Special:MediaSearch&amp;go=Go&amp;type=image" target="_blank" rel="noopener"><span>Ver las 100 imágenes</span></a>
+        </div>
+      </div>
+    </section>
+
+    <a class="ar-sala ar-vidrio" href="/capitalcultural/museos-y-salas/ariel-ramirez/">
+      <img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2022/12/salaRamirez-390x290.jpg" width="390" height="290" loading="lazy" decoding="async" alt="">
+      <span><span class="ar-sala__nombre">Sala Ariel Ramírez</span><span class="ar-sala__texto">Conciertos y ciclos en la planta alta de la Estación Belgrano, Bv. Gálvez 1150</span></span>
+      <span class="ar-flecha" aria-hidden="true"><svg><use href="#ar-i-ir"></use></svg></span>
+    </a>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var raiz = document.getElementById('ar');
+    if (!raiz || raiz.dataset.arInit === '1') return;
+    raiz.dataset.arInit = '1';
+
+    // Un solo <audio> para las 100 canciones: sin JS, cada enlace abre el MP3.
+    var pistas = raiz.querySelectorAll('.ar-pista a');
+    var audio = raiz.querySelector('.ar-reproductor audio');
+    var rotulo = raiz.querySelector('.ar-reproductor__titulo');
+    var actual = 0;
+    function tocar(i) {
+      if (pistas[actual]) pistas[actual].removeAttribute('aria-current');
+      actual = i;
+      var a = pistas[i];
+      a.setAttribute('aria-current', 'true');
+      rotulo.textContent = a.dataset.titulo;
+      audio.src = a.href;
+      audio.play().catch(function () {});
+    }
+    pistas.forEach(function (a, i) {
+      a.addEventListener('click', function (e) { e.preventDefault(); tocar(i); });
+    });
+    audio.addEventListener('play', function () {
+      var sc = raiz.querySelector('.ar-sc');
+      if (sc) { sc.remove(); raiz.querySelector('.ar-play[aria-pressed]').removeAttribute('aria-pressed'); }
+      if (!pistas[actual].hasAttribute('aria-current')) pistas[actual].setAttribute('aria-current', 'true');
+    });
+    audio.addEventListener('ended', function () { if (actual < pistas.length - 1) tocar(actual + 1); });
+
+    // Pistas didácticas: sólo están en SoundCloud; el reproductor se carga acá mismo al tocar play.
+    raiz.querySelectorAll('.ar-play[data-sc]').forEach(function (a) {
+      a.setAttribute('role', 'button');
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var previo = raiz.querySelector('.ar-sc');
+        var mismo = previo && previo.dataset.sc === a.dataset.sc;
+        if (previo) previo.remove();
+        raiz.querySelectorAll('.ar-play[aria-pressed]').forEach(function (b) { b.removeAttribute('aria-pressed'); });
+        pistas[actual] && audio.pause();
+        if (mismo) return;
+        var f = document.createElement('iframe');
+        f.className = 'ar-sc';
+        f.dataset.sc = a.dataset.sc;
+        f.title = 'Pista: ' + a.closest('li').querySelector('.ar-enlaces__nombre').textContent;
+        f.allow = 'autoplay';
+        f.src = 'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/' + a.dataset.sc +
+          '&color=%23e63312&auto_play=true&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false';
+        a.closest('li').appendChild(f);
+        a.setAttribute('aria-pressed', 'true');
+      });
+    });
+
+    raiz.querySelectorAll('.ar-video[data-youtube]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.youtube + '?autoplay=1&rel=0';
+        f.title = a.querySelector('.ar-video__titulo').textContent;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        var caja = document.createElement('div');
+        caja.className = 'ar-video';
+        caja.appendChild(f);
+        a.replaceWith(caja);
+        f.focus();
+      });
+    });
+  })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://www.santafeciudad.gov.ar/capitalcultural/arielramirez/#ariel-ramirez",
+      "name": "Ariel Ramírez",
+      "birthDate": "1921-09-04",
+      "birthPlace": { "@type": "City", "name": "Santa Fe", "containedInPlace": { "@type": "Country", "name": "Argentina" } },
+      "jobTitle": "Pianista y compositor",
+      "sameAs": ["https://es.wikipedia.org/wiki/Ariel_Ram%C3%ADrez"]
+    },
+    {
+      "@type": "MusicPlaylist",
+      "name": "100 años, 100 canciones",
+      "numTracks": 100,
+      "byArtist": { "@id": "https://www.santafeciudad.gov.ar/capitalcultural/arielramirez/#ariel-ramirez" },
+      "publisher": {
+        "@type": "GovernmentOrganization",
+        "name": "Secretaría de Cultura de la Municipalidad de Santa Fe",
+        "parentOrganization": { "@type": "GovernmentOrganization", "name": "Municipalidad de Santa Fe", "url": "https://www.santafeciudad.gov.ar/" }
+      }
+    },
+    {
+      "@type": "LearningResource",
+      "name": "Ariel va a la escuela",
+      "description": "Material didáctico para clases de música de escuelas primarias, con un recorrido por diez canciones de Ariel Ramírez.",
+      "educationalLevel": "Nivel primario",
+      "inLanguage": "es",
+      "url": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2022/03/ariel-va-a-la-escuela_material-didactico_web.pdf"
+    }
+  ]
+}
+</script>

@@ -55,6 +55,7 @@ Decisiones tomadas:
 | `sitio-nuevo/museos-y-salas.html` | **Museos y Salas**: presentación, los diez espacios con foto en dos grupos (museos y salas) y las 15 publicaciones digitales en grilla de tapas, con número, año, espacio y peso del PDF. Widget HTML entero |
 | `sitio-nuevo/somos-musica.html` | **Somos Música**: presentación, inscripción con el formulario y el contacto de la Secretaría, las ocho sedes por tipo de instrumento con enlace a Google Maps, preguntas frecuentes, galería de 19 fotos con visor, enlaces a más música municipal y los logos de quienes acompañan, con datos estructurados `EducationalOccupationalProgram` y `FAQPage`. Widget HTML entero |
 | `sitio-nuevo/premio-literario.html` | **Premio Literario Municipal**: los ganadores 2026 (novela ganadora y dos menciones, con sus autores) y un botón al fallo, el jurado y los cuatro documentos oficiales en PDF, con datos estructurados de las tres obras y del acta. Widget HTML entero |
+| `sitio-nuevo/ariel-ramirez.html` | **Ariel Ramírez**: presentación con foto del fondo, *100 años, 100 canciones* con reproductor de los 100 MP3, los dos conciertos homenaje con video y créditos, el Concurso Nacional de Composición y Arreglos, *Ariel va a la escuela* (cuaderno, partituras, pistas y versiones) y las 100 imágenes liberadas en Wikimedia, con datos estructurados `Person`, `MusicPlaylist` y `LearningResource`. Widget HTML entero |
 | `sitio-nuevo/espacios/` | **Las 10 fichas de Museos y Salas**: presentación, *Visitá…* con horarios, contacto y mapa de OpenFreeMap, y el título de propuestas. Un widget HTML por página, generado con `generar.py` desde `plantilla.html` |
 | `sitio-nuevo/img/redes/` | Imágenes para redes de 1200 × 630 de seis espacios, ya en Medios |
 | `sitio-nuevo/img/espacios/` | Siete fotos a color de los espacios de Museos y Salas, en 390 × 290 (16–40 KB cada una), ya en Medios |
@@ -154,6 +155,17 @@ Decisiones tomadas:
 | `Premio Literario Municipal` | `Premio Literario Municipal 2026, novela ganadora \| Santa Fe` | `Premio Literario Municipal 2026: ganó Estrategias para quedarse un tiempo más, de Javier Bonatti. Menciones, jurado y el fallo oficial en PDF.` (142) | La de la Sala Mercado Editorial (ID 33530) |
 
 **Publicada y con Yoast cargado el 12/11/2026**, verificado en la página publicada. Antes tenía una meta descripción genérica («la convocatoria de cada año…») y la imagen general del sitio (`capitalcultural-redes-1200x630-1.jpg`). Cuando cambie la edición, actualizar el título y la descripción con el año nuevo.
+
+### Ariel Ramírez: cómo se carga y lo que queda a mano
+
+- **Página nueva** `/capitalcultural/arielramirez/` (título *Ariel Ramírez*), con *Elementor ancho completo* y un solo widget HTML con `ariel-ramirez.html`. La ficha de la Sala Ariel Ramírez (`espacios/ariel-ramirez.html`) ya la enlaza. Si se elige otra URL, cambiarla en `generar.py` y en el `@id` del JSON-LD.
+- **Todo sale del backup del 05/05/2026 y del export XML**: la página de la Sala (15198) y sus hijas *100 años 100 canciones* (15460), *Gran concierto homenaje* (16971), *Concierto homenaje por escuelas* (17762) y *Ariel va a la escuela* (17016); los ganadores del concurso salen de *Concierto Banda Sinfónica y Coro Municipal* (15730), porque *Obras ganadoras del Concurso* (15451) está vacía; las 100 imágenes, de *100 años – 100 imágenes* (15249).
+- **Nada para subir a Medios**: los 100 MP3 (`2021/09/`), las fotos y los dos PDF ya están en el servidor; se verificaron las 106 URLs (todas 200) el 16/11/2026. Los MP3 se reproducen en un único `<audio>` que avanza solo a la siguiente; sin JS, cada canción abre su MP3.
+- **Errata corregida:** la página vieja fecha el Gran concierto el «viernes 10 de diciembre de 2020». Fue en 2021: se publicó el 28/12/2021 y el 10/12 fue viernes en 2021, no en 2020.
+- **Títulos corregidos:** *Rosarito Vera, maestra* (con coma), *O’Higgins* y *Adiós a Belgrano (instrumental)*.
+- **Las pistas de *Ariel va a la escuela* no están en el backup ni en Medios**: sólo existen en SoundCloud (cuenta Capital Cultural). Cada una tiene su botón de play, que carga el reproductor de SoundCloud dentro de la página, sin salir de ella; suena una a la vez y pausa el reproductor de las 100 canciones. Si se consiguen los MP3 originales, se suben a Medios y se pueden pasar a `<audio>` propio.
+- **Pistas 10 c y d**: la página vieja titula las cuatro como *La peregrinación (cm)*, pero las URL de SoundCloud de la c y la d dicen `gm`. Quedaron como *(cm)* y *(gm)*; confirmar con Música qué significan.
+- **Las páginas hijas viejas siguen publicadas.** Cuando esta esté arriba, conviene pasarlas a borrador y redirigirlas a su ancla: `#100-canciones`, `#conciertos`, `#concurso` y `#ariel-va-a-la-escuela`.
 
 ### Fichas de los espacios: lo que queda a mano
 

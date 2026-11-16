@@ -130,7 +130,7 @@ ESPACIOS = [
         'slug': 'ariel-ramirez', 'pagina': 15198, 'tipo': 'MusicVenue',
         'nombre': 'Sala Ariel Ramírez', 'corto': 'la Sala Ariel Ramírez',
         'lead': 'La Sala Ariel Ramírez es el espacio de la ciudad dedicado a la obra del pianista y compositor santafesino, en la planta alta de la Estación Belgrano.',
-        'cuerpo': ['Allí se presentan los conciertos del Ciclo Ariel Ramírez y de la Convocatoria Nacional que lleva su nombre, que invita a recrear, reinterpretar y preservar el patrimonio cultural inmaterial de su obra.'],
+        'cuerpo': ['Allí se presentan los conciertos del Ciclo Ariel Ramírez y de la Convocatoria Nacional que lleva su nombre, que invita a recrear, reinterpretar y preservar el patrimonio cultural inmaterial de su obra. Conocé su vida y escuchá <a href="/capitalcultural/arielramirez/">100 años, 100 canciones</a>.'],
         'horarios': [('Horario', 'Abre en los conciertos de su programación.')],
         'direccion': 'Bv. Gálvez 1150, Estación Belgrano, planta alta', 'calle': 'Bv. Gálvez 1150',
         'lat': -31.638728, 'lng': -60.686618,
