@@ -70,24 +70,33 @@ Decisiones tomadas:
 | `sitio-nuevo/festival-disena-trayectoria.html` | **Festival Diseña, Historia y Trayectoria**: datos clave, línea de hitos, rubros, herramientas de apoyo y Expresiva |
 | `sitio-nuevo/festival-disena-formaciones.html` | **Festival Diseña, Formaciones**: ciclo en curso, archivo de clínicas plegado por año y los 15 disertantes con iniciales y CV en ventana |
 | `sitio-nuevo/festival-disena-docs.html` | **Festival Diseña, Documentación Oficial**: las 220 marcas seleccionadas con buscador y los siete PDF |
-| `plugins/cc-forms/` | **Plugin de formularios** propio, que reemplaza a Google Forms. Ver *Plugin de formularios* más abajo |
+| `plugins/capital-cultural-programacion/` | **Capital Cultural – Programación**: propuestas de los espacios, la ficha de cada espacio (`[cc_espacio_visita]`, desde 3.10.0) y los formularios propios en `formularios/` (desde 3.11.0). Ver más abajo |
 | `plugins/dev/` | WordPress local en Docker para probar el plugin, con Astra y Mailpit |
-| `plugins/empaquetar.ps1` | Arma `dist/cc-forms-<versión>.zip` para subir el plugin desde el panel |
+| `plugins/empaquetar.ps1` | Arma `dist/capital-cultural-programacion-<versión>.zip` para subir desde el panel: `pwsh plugins/empaquetar.ps1` |
 | `docs/formularios/` | Vistas previas del formulario y del correo de confirmación, con la imagen actual del sitio |
 
-## Plugin de formularios (`plugins/cc-forms/`)
+## Ficha de cada espacio (`plugins/capital-cultural-programacion/`, 3.10.0)
 
-Inscripciones y solicitudes por etapas, guardadas en el servidor de la Municipalidad. Requerimientos completos en el [documento de requerimientos](https://claude.ai/artifact/NCy7bjQNtccvktngpeKPLY).
+Los horarios, la dirección, el contacto y el mapa de cada espacio se cargan una sola vez, en *Programación Cultural → Espacios culturales → Editar*. Las franjas horarias se guardan por días, feriados, meses y rangos de horas, y el texto de la ficha se arma solo ("Miércoles a viernes de 9:30 a 12:30 horas."). Al actualizar el plugin se cargan las fichas de los diez espacios de Museos y Salas; una ficha editada en el panel nunca se pisa.
 
-**Qué hace la versión 0.1.0 (MVP):**
+**Cada página de Museos y Salas queda con dos widgets:** el HTML de `sitio-nuevo/espacios/<slug>.html` (presentación y JSON-LD) y, debajo, un widget Shortcode con `[cc_espacio_visita espacio="…" titulo_propuestas="…"]`. `python sitio-nuevo/espacios/generar.py` muestra el shortcode de cada página y lo deja anotado al principio de cada archivo. "Ver en mapa" y "Cómo llegar" abren la app de mapas del celular.
 
-- Página propia en `/formularios/<enlace>`, con el encabezado y el pie del tema, imagen de encabezado 4:1 (y versión de celular opcional) y metadatos para redes.
+**Turnos de visita (3.12.0):** el tipo de pregunta "Turno de visita" toma los horarios, el cupo y la duración de la ficha, con 15 minutos libres entre turnos. El cupo se descuenta por persona y se comparte entre los formularios del espacio. Cada ficha tiene sus fechas de cierre y *Programación Cultural → Feriados* vale para todos.
+
+## Formularios (`plugins/capital-cultural-programacion/formularios/`)
+
+Inscripciones y solicitudes por etapas, guardadas en el servidor de la Municipalidad. Hasta la 3.10 eran el plugin aparte "Capital Cultural – Formularios" (cc-forms 0.2.0); desde la 3.11.0 vienen dentro de Programación, con las mismas tablas y enlaces. Requerimientos completos en el [documento de requerimientos](https://claude.ai/artifact/NCy7bjQNtccvktngpeKPLY).
+
+**Qué hace (versión 0.2.0):**
+
+- Constructor visual en el panel: etapas y preguntas que se arrastran desde ⋮⋮ (o se mueven con Subir y Bajar), paleta de tipos para arrastrar o tocar, opciones, condiciones del tipo "Mostrar esta pregunta solo si…" y qué va en el listado y en los avisos. El JSON queda como opción avanzada.
+- Página propia en `/formularios/<enlace>`, con el encabezado y el pie del tema, sin las migas de pan del sitio ni margen de más arriba, imagen de encabezado 4:1 (y versión de celular opcional) y metadatos para redes.
 - Formulario por etapas: "Paso X de Y", Anterior y Siguiente, revisión final, lo escrito se recupera en el navegador durante un día.
 - Preguntas condicionales: mostrar u ocultar campos y etapas, y filtrar opciones (las sedes de SOMOS Música según el tipo de instrumento). El servidor vuelve a evaluar todo.
 - Aviso de la Ley 25.326 fijo, con casilla obligatoria. El texto base se edita en *Formularios → Ajustes* y cada respuesta guarda el texto que aceptó.
 - Vigencia por fechas o hasta cerrarlo a mano, cupo total seguro ante envíos simultáneos, duplicados por DNI o correo, antispam sin Google (campo trampa, tiempo mínimo y límite por conexión).
 - Correo de confirmación con la imagen del sitio y aviso inmediato al equipo, solo con el resumen y el enlace al panel. Salen por `wp_mail`, es decir, por WP Mail SMTP.
-- Panel: listado con búsqueda y fechas, ficha de cada respuesta, borrado a pedido, exportación CSV (para Excel: punto y coma y tildes bien) y registro de auditoría.
+- Panel: listado con búsqueda y fechas, ficha de cada respuesta, borrado a pedido, exportación a Excel (.xlsx, con encabezado fijo y filtros) y a CSV, y registro de auditoría.
 - Roles: administradores de WordPress y "Administrador de formularios" manejan todo; "Responsable de área (formularios)" ve y exporta solo los formularios donde está asignado.
 - Plantillas: SOMOS Música y visita guiada.
 
@@ -104,12 +113,12 @@ El sitio queda en http://localhost:8080 (usuarios de prueba en `plugins/dev/inst
 **Pruebas del esquema** (validación y condicionales, sin WordPress):
 
 ```bash
-cd plugins/cc-forms && docker run --rm -v "$PWD":/app -w /app php:8.1-cli php tests/run.php
+cd plugins/capital-cultural-programacion/formularios && docker run --rm -v "$PWD":/app -w /app php:8.1-cli php tests/run.php
 ```
 
-**Subir al sitio:** `pwsh plugins/empaquetar.ps1` y después *Plugins → Añadir nuevo → Subir plugin* con el ZIP de `dist/`.
+**Subir al sitio:** `pwsh plugins/empaquetar.ps1` y después *Plugins → Añadir nuevo → Subir plugin* con el ZIP de `dist/`, eligiendo *Reemplazar la instalada con la subida*.
 
-**Falta para las etapas siguientes:** cupo por opción y lista de espera, estados de cada respuesta, resumen al cierre con cron del servidor, carga de archivos, constructor visual, QR, widget de Elementor y base de artistas.
+**Falta para las etapas siguientes:** cupo por opción y lista de espera, estados de cada respuesta, resumen al cierre con cron del servidor, carga de archivos, QR, widget de Elementor y base de artistas.
 
 ### Huellas de mi Ciudad: lo que queda a mano
 

@@ -1,0 +1,939 @@
+.ccp-programacion {
+	/* Tokens del sistema visual de Capital Cultural. El verde quedó fuera
+	   de la interfaz: el acento es el rojo institucional. */
+	--ccp-azul: #002751;
+	--ccp-azul-hover: #00325F;
+	--ccp-rojo: #E63312;
+	--ccp-rojo-hover: #FF3D18;
+	--ccp-celeste: #57B8E9;
+	--ccp-naranja: #FCA100;
+	--ccp-texto: #4D5A63;
+	--ccp-gris: #8A9298;
+	--ccp-fondo: #F4F4F3;
+	--ccp-blanco: #FFFFFF;
+	--ccp-borde: #DADAD9;
+	/* Degradé del fondo sobre el que va el texto en azul (modal mobile),
+	   y color con el que la imagen se funde en ese fondo. */
+	--ccp-degrade: linear-gradient(180deg, #FAFAF9 0%, #F4F4F3 46%, #E7E7E6 100%);
+	--ccp-fundido: #FAFAF9;
+	--ccp-fundido-alto: clamp(40px, 7vh, 80px);
+	color: var(--ccp-texto);
+	font-size: 13px;
+	line-height: 1.3;
+}
+
+.ccp-grid {
+	display: grid;
+	grid-template-columns: repeat(var(--ccp-columns, 5), minmax(0, 1fr));
+	gap: 20px;
+	width: 100%;
+	max-width: 100%;
+}
+
+.ccp-card-wrap {
+	display: flex;
+	min-width: 0;
+}
+
+.ccp-card {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	min-width: 0;
+	padding: 0;
+	overflow: hidden;
+	color: var(--ccp-texto);
+	text-align: left;
+	background: var(--ccp-blanco);
+	border: 1px solid var(--ccp-borde);
+	border-radius: 4px;
+	cursor: pointer;
+	font: inherit;
+	transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.ccp-programacion .ccp-card:hover,
+.ccp-programacion .ccp-card:focus,
+.ccp-programacion .ccp-card:active {
+	color: var(--ccp-texto) !important;
+	background-color: var(--ccp-blanco) !important;
+	border-color: color-mix(in srgb, var(--ccp-azul) 36%, var(--ccp-borde));
+}
+
+.ccp-programacion .ccp-card:hover {
+	box-shadow: 0 8px 20px rgba(0, 39, 81, 0.12);
+	transform: translateY(-3px);
+}
+
+.ccp-programacion .ccp-card:focus:not(:focus-visible) {
+	outline: none;
+}
+
+/* El sistema define el foco como un anillo rojo con halo interno, no
+   como un cambio de relleno ni un outline suelto. */
+.ccp-card:focus-visible,
+.ccp-slider .ccp-slider__button:focus-visible,
+.ccp-slider__viewport:focus-visible,
+.ccp-modal__dialog:focus-visible,
+.ccp-modal__close:focus-visible,
+.ccp-modal__button:focus-visible,
+.ccp-modal .ccp-modal__share:focus-visible {
+	outline: none;
+	box-shadow:
+		0 0 0 2px var(--ccp-blanco, #FFFFFF),
+		0 0 0 5px var(--ccp-rojo, #E63312);
+}
+
+.ccp-card__media {
+	display: block;
+	width: 100%;
+	height: auto !important;
+	aspect-ratio: 16 / 9 !important;
+	overflow: hidden;
+	background: var(--ccp-fondo);
+}
+
+.ccp-card__image,
+.ccp-card__placeholder,
+.ccp-modal__image,
+.ccp-modal__placeholder {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.ccp-modal__placeholder {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.ccp-card__image,
+.ccp-card__placeholder {
+	width: 100% !important;
+	height: 100% !important;
+	aspect-ratio: auto !important;
+	object-fit: cover !important;
+}
+
+.ccp-card__placeholder,
+.ccp-modal__placeholder {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 18px;
+	color: var(--ccp-azul);
+	background:
+		linear-gradient(135deg, rgba(230, 51, 18, 0.10), rgba(0, 39, 81, 0.08)),
+		var(--ccp-fondo);
+	font-weight: 700;
+	text-align: center;
+}
+
+.ccp-card__content {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 8px;
+	padding: 13px;
+	min-height: 0;
+}
+
+/* La categoría es una volanta sobre el título y el estado vive en la línea
+   de fecha, subrayado en rojo: lo único que cambia entre propuestas. */
+.ccp-card__kicker,
+.ccp-modal__kicker {
+	display: block;
+	margin: 0;
+	color: var(--ccp-gris, #8A9298);
+	font-size: 11.5px;
+	font-weight: 600;
+	letter-spacing: 0.13em;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+/* El espacio cultural comparte el formato de la volanta, pero respeta las
+   mayúsculas y minúsculas del nombre propio. */
+.ccp-modal__espacio {
+	margin: 8px 0 0 !important;
+	color: var(--ccp-gris, #8A9298);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	line-height: 1.3;
+	text-transform: none;
+}
+
+/* En la tarjeta va con el mismo formato, entre el título y la línea de
+   estado; la separación la pone el gap del contenido. */
+.ccp-card__espacio {
+	display: block;
+	color: var(--ccp-gris, #8A9298);
+	font-size: 12.5px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+.ccp-estado {
+	color: var(--ccp-azul);
+	font-weight: 700;
+	box-shadow: inset 0 -2px 0 var(--ccp-rojo);
+}
+
+.ccp-meta__sep {
+	margin: 0 2px;
+	color: var(--ccp-gris, #8A9298);
+}
+
+.ccp-meta__fecha {
+	font-weight: 600;
+}
+
+.ccp-card__title {
+	display: block;
+	color: var(--ccp-azul);
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+.ccp-card__meta {
+	display: block;
+	color: var(--ccp-texto);
+}
+
+.ccp-card__excerpt {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	color: var(--ccp-texto);
+}
+
+.ccp-card__action {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: auto;
+	padding-top: 8px;
+	color: var(--ccp-azul);
+	font-weight: 700;
+}
+
+.ccp-card__action::after {
+	content: "";
+	width: 22px;
+	height: 2px;
+	background: var(--ccp-rojo);
+	border-radius: 2px;
+}
+
+.ccp-empty,
+.ccp-notice {
+	padding: 14px 16px;
+	color: var(--ccp-texto, #4D5A63);
+	background: var(--ccp-blanco, #FFFFFF);
+	border: 1px solid var(--ccp-borde, #DADAD9);
+	border-left: 3px solid var(--ccp-rojo, #E63312);
+	border-radius: 4px;
+	font-size: 13px;
+	line-height: 1.3;
+}
+
+.ccp-slider {
+	position: relative;
+	width: 100%;
+	max-width: 100%;
+}
+
+.ccp-slider__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 14px;
+}
+
+.ccp-slider__title {
+	margin: 0;
+	color: var(--ccp-azul);
+	font-size: 22px;
+	line-height: 1.2;
+	letter-spacing: 0;
+}
+
+.ccp-slider__controls {
+	display: flex;
+	flex: 0 0 auto;
+	gap: 8px;
+	align-items: center;
+}
+
+.ccp-slider .ccp-slider__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	color: var(--ccp-azul) !important;
+	-webkit-text-fill-color: var(--ccp-azul) !important;
+	background: var(--ccp-blanco) !important;
+	border: 1px solid var(--ccp-borde);
+	border-radius: 10px;
+	cursor: pointer;
+	font: inherit;
+	font-size: 26px;
+	line-height: 1;
+	transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.ccp-slider .ccp-slider__button:hover,
+.ccp-slider .ccp-slider__button:focus-visible {
+	color: var(--ccp-blanco) !important;
+	-webkit-text-fill-color: var(--ccp-blanco) !important;
+	background: var(--ccp-azul) !important;
+	border-color: var(--ccp-azul);
+}
+
+.ccp-slider__viewport {
+	width: 100%;
+	max-width: 100%;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scroll-behavior: smooth;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: thin;
+	scrollbar-color: var(--ccp-borde) transparent;
+}
+
+.ccp-slider__viewport::-webkit-scrollbar {
+	height: 8px;
+}
+
+.ccp-slider__viewport::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.ccp-slider__viewport::-webkit-scrollbar-thumb {
+	background: var(--ccp-borde);
+	border-radius: 999px;
+}
+
+/* Paginado en rayas: una por pantalla, debajo del slider. La forma sale
+   del sistema visual, que usa barras y no puntos. */
+.ccp-slider__paginado {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	justify-content: center;
+	margin-top: 14px;
+}
+
+.ccp-slider__paginado[hidden] {
+	display: none;
+}
+
+.ccp-slider .ccp-slider__raya {
+	width: 30px;
+	height: 5px;
+	padding: 0;
+	background: var(--ccp-borde, #DADAD9) !important;
+	border: 0;
+	border-radius: 999px;
+	cursor: pointer;
+	appearance: none;
+	transition: background-color 160ms ease, width 160ms ease;
+}
+
+.ccp-slider .ccp-slider__raya[aria-selected="true"] {
+	width: 46px;
+	background: var(--ccp-azul, #002751) !important;
+}
+
+.ccp-slider .ccp-slider__raya:hover {
+	background: var(--ccp-azul-hover, #00325F) !important;
+}
+
+.ccp-slider .ccp-slider__raya:focus-visible {
+	outline: none;
+	box-shadow:
+		0 0 0 2px var(--ccp-blanco, #FFFFFF),
+		0 0 0 5px var(--ccp-rojo, #E63312);
+}
+
+.ccp-slider__track {
+	display: flex;
+	gap: 20px;
+	align-items: stretch;
+	padding: 2px 2px 10px;
+}
+
+.ccp-slider__slide {
+	flex: 0 0 calc((100% - 60px) / 4);
+	min-width: 0;
+	scroll-snap-align: start;
+}
+
+.ccp-slider__slide .ccp-card-wrap {
+	height: 100%;
+}
+
+.ccp-slider__slide .ccp-card {
+	height: 100%;
+}
+
+.ccp-modal {
+	--ccp-degrade: linear-gradient(180deg, #FAFAF9 0%, #F4F4F3 46%, #E7E7E6 100%);
+	--ccp-fundido: #FAFAF9;
+	--ccp-fundido-alto: clamp(40px, 7vh, 80px);
+	position: fixed;
+	inset: 0;
+	z-index: 99999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	color: var(--ccp-texto, #4D5A63);
+	font-size: 13px;
+	line-height: 1.3;
+}
+
+.ccp-modal[hidden] {
+	display: none;
+}
+
+.ccp-modal__overlay {
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 20, 40, 0.62);
+}
+
+/* Sin esto el padding del cuerpo se suma a su alto: calculaba 546 pero
+   medía 630, y los 84 de diferencia dejaban el pie —con el botón de
+   compartir y su menú— del otro lado del recorte de la ficha. El tema no
+   trae un box-sizing global, así que lo declara el plugin. */
+.ccp-modal__dialog,
+.ccp-modal__media,
+.ccp-modal__body {
+	box-sizing: border-box;
+}
+
+.ccp-modal__dialog {
+	position: relative;
+	display: grid;
+	/* The image column fills 100% of this box's height, so its own height
+	   directly sets the crop ratio of the featured image. Capping it at
+	   560px (instead of a pure vh value) keeps that ratio close to a
+	   moderate 4:5 portrait on any screen, instead of turning into an
+	   extreme, over-cropped sliver on very tall desktop viewports. */
+	grid-template-columns: minmax(300px, 44%) minmax(0, 1fr);
+	/* Sin fila declarada el grid la dimensiona con el contenido y el
+	   cuerpo se desborda de la ficha, dejando el pie —y con él el botón
+	   de compartir— del otro lado del recorte. */
+	grid-template-rows: 100%;
+	width: min(1000px, 100%);
+	height: min(560px, 78vh, calc(100vh - 48px));
+	max-height: min(560px, 78vh, calc(100vh - 48px));
+	min-height: 0;
+	overflow: hidden;
+	background: var(--ccp-blanco, #FFFFFF);
+	border-radius: 4px;
+	box-shadow: 0 18px 48px rgba(0, 39, 81, 0.2);
+}
+
+.ccp-modal__dialog:focus {
+	outline: none;
+}
+
+.ccp-modal__close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	z-index: 10;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	margin: 0;
+	padding: 0;
+	color: var(--ccp-texto, #4D5A63) !important;
+	-webkit-text-fill-color: var(--ccp-texto, #4D5A63) !important;
+	background: var(--ccp-blanco, #FFFFFF) !important;
+	border: 1px solid var(--ccp-borde, #DADAD9);
+	border-radius: 10px;
+	box-shadow: 0 2px 8px rgba(0, 39, 81, 0.18);
+	cursor: pointer;
+	font: inherit;
+	font-size: 0 !important;
+	line-height: 1;
+	appearance: none;
+}
+
+.ccp-modal__close::before {
+	content: "\00D7";
+	display: block;
+	color: var(--ccp-texto, #4D5A63) !important;
+	-webkit-text-fill-color: var(--ccp-texto, #4D5A63) !important;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 26px;
+	font-weight: 400;
+	line-height: 1;
+}
+
+.ccp-modal__close > span {
+	display: none;
+}
+
+.ccp-modal__close:hover,
+.ccp-modal__close:focus-visible {
+	color: var(--ccp-texto, #4D5A63) !important;
+	-webkit-text-fill-color: var(--ccp-texto, #4D5A63) !important;
+	background: var(--ccp-blanco, #FFFFFF) !important;
+	border-color: var(--ccp-texto, #4D5A63);
+	outline: none;
+}
+
+.ccp-modal__close:hover::before,
+.ccp-modal__close:focus-visible::before {
+	color: var(--ccp-texto, #4D5A63) !important;
+	-webkit-text-fill-color: var(--ccp-texto, #4D5A63) !important;
+}
+
+.ccp-modal__media {
+	align-self: stretch;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	max-height: 100%;
+	min-height: 0;
+	overflow: hidden;
+	background: var(--ccp-fondo, #F4F4F3);
+}
+
+/* El tema fuerza img { height: auto }, así que sin !important la imagen
+   se queda en su alto natural y deja un hueco hasta el borde de la caja.
+   Las tarjetas ya se defendían así; al modal le faltaba. */
+.ccp-modal .ccp-modal__image,
+.ccp-modal .ccp-modal__placeholder {
+	display: block;
+	width: 100% !important;
+	max-width: none;
+	height: 100% !important;
+	min-height: 0;
+	aspect-ratio: auto !important;
+	object-fit: cover !important;
+	object-position: center center;
+}
+
+/* The placeholder keeps its centred label and must not grow past the media
+   box because of its own padding. */
+.ccp-modal__placeholder {
+	display: flex;
+	box-sizing: border-box;
+}
+
+.ccp-modal__body {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	min-height: 0;
+	max-height: 100%;
+	overflow: hidden;
+	overflow-x: hidden;
+	padding: 56px 28px 28px;
+	overflow-wrap: anywhere;
+}
+
+/* Los márgenes del encabezado del modal y de los párrafos van con
+   !important: hay páginas que envuelven el shortcode en un bloque HTML con
+   su propio reset por ID (en Centro Cultural Municipal,
+   `#cm :is(h2, p, ul, figure) { margin: 0 }` y `#cm h2 { color: inherit }`),
+   que le gana a cualquier clase y dejaba todo pegado y el título en gris. */
+.ccp-modal__title {
+	margin: 8px 0 0 !important;
+	color: var(--ccp-azul, #002751) !important;
+	font-size: 24px;
+	line-height: 1.2;
+	letter-spacing: 0;
+}
+
+.ccp-modal__meta {
+	margin: 14px 0 18px !important;
+	color: var(--ccp-texto, #4D5A63);
+}
+
+.ccp-modal__details {
+	display: grid;
+	gap: 10px;
+	margin: 0 0 16px;
+	padding: 12px 0;
+	border-top: 1px solid var(--ccp-borde, #DADAD9);
+	border-bottom: 1px solid var(--ccp-borde, #DADAD9);
+}
+
+.ccp-modal__details div {
+	display: grid;
+	gap: 3px;
+}
+
+.ccp-modal__details dt {
+	color: var(--ccp-azul, #002751);
+	font-weight: 700;
+}
+
+.ccp-modal__details dd {
+	margin: 0;
+}
+
+.ccp-modal__content {
+	min-height: 0;
+	flex: 1 1 auto;
+	overflow-y: auto;
+	overflow-x: hidden;
+	overscroll-behavior: contain;
+	padding-right: 8px;
+	color: var(--ccp-texto, #4D5A63);
+}
+
+.ccp-modal__content > *:first-child {
+	margin-top: 0;
+}
+
+.ccp-modal__content > *:last-child {
+	margin-bottom: 0;
+}
+
+/* Hay temas que dejan los <p> en margin: 0 y los párrafos de la descripción
+   se pegaban unos con otros. */
+.ccp-modal .ccp-modal__content p {
+	margin: 0 0 1em !important;
+}
+
+.ccp-modal .ccp-modal__content > p:last-child {
+	margin-bottom: 0 !important;
+}
+
+.ccp-modal__acciones {
+	position: relative;
+	z-index: 2;
+	flex: 0 0 auto;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+	margin-top: 18px;
+}
+
+.ccp-modal__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-height: 44px;
+	padding: 0 20px;
+	font-size: 15px;
+	line-height: 1;
+	color: var(--ccp-blanco, #FFFFFF);
+	background: var(--ccp-azul, #002751);
+	border: 1px solid var(--ccp-azul, #002751);
+	border-radius: 10px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.ccp-modal__button:hover,
+.ccp-modal__button:focus-visible {
+	color: var(--ccp-blanco, #FFFFFF);
+	background: var(--ccp-azul-hover, #00325F);
+}
+
+/* El menú con las dos formas de compartir: la imagen para historias o
+   el enlace de la propuesta. */
+.ccp-modal__compartir {
+	position: relative;
+	display: inline-flex;
+}
+
+/* Se abre hacia la derecha, hacia el espacio libre del cuerpo. Anclado a
+   la derecha se abría hacia afuera y el overflow del cuerpo lo recortaba
+   contra la columna de la imagen. */
+.ccp-modal__share-menu {
+	position: absolute;
+	left: 0;
+	bottom: calc(100% + 8px);
+	z-index: 5;
+	display: grid;
+	gap: 2px;
+	min-width: 230px;
+	padding: 6px;
+	background: var(--ccp-blanco, #FFFFFF);
+	border: 1px solid var(--ccp-borde, #DADAD9);
+	border-radius: 10px;
+	box-shadow: 0 14px 32px rgba(0, 39, 81, 0.18);
+}
+
+.ccp-modal__share-menu[hidden] {
+	display: none;
+}
+
+.ccp-modal .ccp-modal__share-opcion {
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 10px 12px;
+	color: var(--ccp-azul, #002751) !important;
+	-webkit-text-fill-color: var(--ccp-azul, #002751) !important;
+	background: transparent !important;
+	border: 0;
+	border-radius: 6px;
+	cursor: pointer;
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.3;
+	text-align: left;
+	appearance: none;
+}
+
+.ccp-modal .ccp-modal__share-opcion:hover,
+.ccp-modal .ccp-modal__share-opcion:focus-visible {
+	background: rgba(0, 39, 81, 0.07) !important;
+}
+
+.ccp-modal .ccp-modal__share-opcion:focus-visible {
+	outline: none;
+	box-shadow:
+		0 0 0 2px var(--ccp-blanco, #FFFFFF),
+		0 0 0 5px var(--ccp-rojo, #E63312);
+}
+
+.ccp-modal__compartir[data-ccp-share-busy] .ccp-modal__share-opcion {
+	cursor: progress;
+}
+
+/* Mismo botón que "Más información". Va con !important porque el tema
+   pinta sus propios estilos sobre <button> y dejaba el texto en blanco
+   sobre fondo blanco. */
+.ccp-modal .ccp-modal__share {
+	margin: 0;
+	color: var(--ccp-blanco, #FFFFFF) !important;
+	-webkit-text-fill-color: var(--ccp-blanco, #FFFFFF) !important;
+	background: var(--ccp-azul, #002751) !important;
+	border-color: var(--ccp-azul, #002751);
+	cursor: pointer;
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1;
+	appearance: none;
+}
+
+.ccp-modal .ccp-modal__share:hover,
+.ccp-modal .ccp-modal__share:focus-visible {
+	color: var(--ccp-blanco, #FFFFFF) !important;
+	-webkit-text-fill-color: var(--ccp-blanco, #FFFFFF) !important;
+	background: var(--ccp-azul-hover, #00325F) !important;
+	border-color: var(--ccp-azul-hover, #00325F);
+}
+
+.ccp-modal__share[data-ccp-share-busy] {
+	cursor: progress;
+	opacity: 0.7;
+}
+
+.ccp-modal-open {
+	overflow: hidden;
+}
+
+@media (max-width: 900px) {
+	.ccp-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	/* Modal a pantalla completa: sin márgenes, sin bordes redondeados y con
+	   un único scroll (el del diálogo). La mitad superior es la imagen de la
+	   propuesta y la inferior el degradé de Capital Cultural con el texto en
+	   azul. Lo único que queda fijo es el botón de cerrar. */
+	.ccp-modal {
+		padding: 0;
+	}
+
+	.ccp-modal__overlay {
+		background: var(--ccp-fondo, #F4F4F3);
+	}
+
+	.ccp-modal__dialog {
+		display: block;
+		width: 100%;
+		max-width: none;
+		height: 100vh;
+		height: 100dvh;
+		max-height: none;
+		overflow-x: hidden;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		-webkit-overflow-scrolling: touch;
+		background: var(--ccp-fundido, #FAFAF9);
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	.ccp-modal__close {
+		position: fixed;
+		top: calc(12px + env(safe-area-inset-top, 0px));
+		right: calc(12px + env(safe-area-inset-right, 0px));
+		width: 40px;
+		height: 40px;
+	}
+
+	/* La foto queda fija arriba y el cuerpo pasa por encima al hacer
+	   scroll. El fundido ya no es una máscara de la foto (dejaba un corte
+	   duro cuando la foto pasaba por detrás) sino el borde superior del
+	   cuerpo, que viaja con el texto. */
+	.ccp-modal__media {
+		position: -webkit-sticky;
+		position: sticky;
+		top: 0;
+		z-index: 0;
+		display: block;
+		width: 100%;
+		height: 50vh;
+		height: 50dvh;
+		min-height: 0;
+		max-height: none;
+		aspect-ratio: auto;
+	}
+
+	/* El tema fuerza img { height: auto }, así que la imagen se quedaba en
+	   su alto natural y dejaba un hueco hasta el final de la caja. Las
+	   tarjetas ya se defendían así; al modal le faltaba. */
+	.ccp-modal .ccp-modal__image,
+	.ccp-modal .ccp-modal__placeholder {
+		width: 100% !important;
+		max-width: none;
+		height: 100% !important;
+		min-height: 0;
+		aspect-ratio: auto !important;
+		object-fit: cover !important;
+	}
+
+	/* El cuerpo se monta sobre el borde inferior de la foto con el alto del
+	   fundido. Esa franja va de transparente al color del fondo con la misma
+	   curva que tenía la máscara, así que sin scroll se ve igual que antes;
+	   debajo arranca el degradé de siempre. */
+	.ccp-modal__body {
+		position: relative;
+		z-index: 1;
+		display: block;
+		height: auto;
+		min-height: calc(50vh + var(--ccp-fundido-alto, 72px));
+		min-height: calc(50dvh + var(--ccp-fundido-alto, 72px));
+		max-height: none;
+		margin-top: calc(var(--ccp-fundido-alto, 72px) * -1);
+		overflow: visible;
+		padding: calc(26px + var(--ccp-fundido-alto, 72px)) 20px calc(40px + env(safe-area-inset-bottom, 0px));
+		color: var(--ccp-azul, #002751);
+		background:
+			linear-gradient(
+				180deg,
+				rgba(250, 250, 249, 0) 0,
+				rgba(250, 250, 249, 0.4) calc(var(--ccp-fundido-alto, 72px) * 0.55),
+				var(--ccp-fundido, #FAFAF9) var(--ccp-fundido-alto, 72px)
+			) 0 0 / 100% var(--ccp-fundido-alto, 72px) no-repeat,
+			var(--ccp-degrade, #FAFAF9) 0 var(--ccp-fundido-alto, 72px) / 100% calc(100% - var(--ccp-fundido-alto, 72px)) no-repeat;
+	}
+
+	.ccp-modal__content,
+	.ccp-modal__details dd,
+	.ccp-meta__fecha {
+		color: var(--ccp-azul, #002751);
+	}
+
+	.ccp-modal__espacio {
+		color: var(--ccp-texto, #4D5A63);
+	}
+
+	.ccp-modal__content {
+		flex: none;
+		min-height: 0;
+		max-height: none;
+		overflow: visible;
+		padding-right: 0;
+	}
+
+	.ccp-modal__details {
+		border-top-color: rgba(0, 39, 81, 0.18);
+		border-bottom-color: rgba(0, 39, 81, 0.18);
+	}
+
+	.ccp-modal__acciones {
+		margin-top: 22px;
+	}
+
+	.ccp-modal__button,
+	.ccp-modal__compartir {
+		flex: 1 1 100%;
+	}
+
+	.ccp-modal__button,
+	.ccp-modal__share {
+		justify-content: center;
+		padding: 0 20px;
+	}
+
+	.ccp-modal .ccp-modal__share {
+		width: 100%;
+	}
+
+	.ccp-modal__share-menu {
+		left: 0;
+		right: 0;
+	}
+
+	.ccp-slider__slide {
+		flex-basis: calc((100% - 20px) / 2);
+	}
+}
+
+@media (max-width: 520px) {
+	.ccp-grid {
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+
+	.ccp-modal__title {
+		font-size: 20px;
+	}
+
+	.ccp-slider__header {
+		align-items: flex-end;
+	}
+
+	.ccp-slider__title {
+		font-size: 19px;
+	}
+
+	.ccp-slider__slide {
+		flex-basis: 88%;
+	}
+}
+
+@media (hover: none) {
+	.ccp-programacion .ccp-card:hover,
+	.ccp-programacion .ccp-card:focus,
+	.ccp-programacion .ccp-card:active {
+		box-shadow: none;
+		transform: none;
+	}
+}

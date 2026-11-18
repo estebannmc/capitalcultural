@@ -1,0 +1,630 @@
+{
+	"cec": {
+		"corto": "el CEC",
+		"direccion": "Bv. Gálvez 1150, Estación Belgrano, ala oeste",
+		"lat": "-31.638728",
+		"lng": "-60.686618",
+		"correo": "centroexperimentaldelcolor@santafeciudad.gov.ar",
+		"telefono": "+54 9 342 511-8392",
+		"whatsapp": "5493425118392",
+		"grupos": "De lunes a viernes de 9 a 13 horas, por WhatsApp o por correo.",
+		"franjas": [
+			{
+				"titulo": "Mañana",
+				"dias": [
+					3,
+					4,
+					5
+				],
+				"feriados": false,
+				"meses": [],
+				"rangos": [
+					[
+						"09:00",
+						"13:00"
+					]
+				]
+			},
+			{
+				"titulo": "Tarde, de abril a octubre",
+				"dias": [
+					3,
+					4,
+					5,
+					6,
+					7
+				],
+				"feriados": true,
+				"meses": [
+					4,
+					10
+				],
+				"rangos": [
+					[
+						"16:00",
+						"19:00"
+					]
+				]
+			},
+			{
+				"titulo": "Tarde, de noviembre a marzo",
+				"dias": [
+					3,
+					4,
+					5,
+					6,
+					7
+				],
+				"feriados": true,
+				"meses": [
+					11,
+					3
+				],
+				"rangos": [
+					[
+						"17:00",
+						"20:00"
+					]
+				]
+			}
+		],
+		"notas": []
+	},
+	"fotogaleria": {
+		"corto": "la Fotogalería",
+		"direccion": "Primera Junta 2451",
+		"lat": "-31.64855",
+		"lng": "-60.7056",
+		"correo": "fotogaleriamunicipal@gmail.com",
+		"grupos": "Pedí turno por correo.",
+		"franjas": [
+			{
+				"titulo": "Horario",
+				"dias": [
+					1,
+					2,
+					3,
+					4,
+					5
+				],
+				"feriados": false,
+				"meses": [],
+				"rangos": [
+					[
+						"08:00",
+						"20:00"
+					]
+				]
+			}
+		],
+		"notas": []
+	},
+	"museo-inmaculada": {
+		"corto": "la Manzana Jesuítica",
+		"direccion": "San Martín 1540",
+		"lat": "-31.657651",
+		"lng": "-60.709526",
+		"correo": "museo.manzanajesuitica@santafeciudad.gov.ar",
+		"grupos": "Pedí turno por correo.",
+		"cupo": 30,
+		"franjas": [
+			{
+				"titulo": "De marzo a noviembre",
+				"dias": [
+					3,
+					4,
+					5
+				],
+				"feriados": false,
+				"meses": [
+					3,
+					11
+				],
+				"rangos": [
+					[
+						"09:00",
+						"12:30"
+					],
+					[
+						"15:30",
+						"19:00"
+					]
+				]
+			},
+			{
+				"titulo": "De marzo a noviembre",
+				"dias": [
+					6
+				],
+				"feriados": false,
+				"meses": [
+					3,
+					11
+				],
+				"rangos": [
+					[
+						"15:30",
+						"19:00"
+					]
+				]
+			},
+			{
+				"titulo": "De marzo a noviembre",
+				"dias": [],
+				"feriados": true,
+				"meses": [
+					3,
+					11
+				],
+				"rangos": [
+					[
+						"16:00",
+						"19:00"
+					]
+				]
+			},
+			{
+				"titulo": "De diciembre a febrero",
+				"dias": [
+					3,
+					4,
+					5
+				],
+				"feriados": false,
+				"meses": [
+					12,
+					2
+				],
+				"rangos": [
+					[
+						"09:00",
+						"12:30"
+					],
+					[
+						"16:00",
+						"20:00"
+					]
+				]
+			},
+			{
+				"titulo": "De diciembre a febrero",
+				"dias": [
+					6
+				],
+				"feriados": true,
+				"meses": [
+					12,
+					2
+				],
+				"rangos": [
+					[
+						"17:00",
+						"20:00"
+					]
+				]
+			}
+		],
+		"notas": [
+			{
+				"titulo": "Visitas guiadas",
+				"texto": "De marzo a noviembre, miércoles a viernes a las 9:30 y a las 11 horas, y sábados a las 15:30 y a las 17 horas. De diciembre a febrero, miércoles a viernes a las 9 y a las 10:30 horas, y sábados a las 17 y a las 18:30 horas. Cupo de 30 personas por visita."
+			}
+		]
+	},
+	"museo-de-la-ciudad": {
+		"corto": "el Museo de la Ciudad",
+		"correo": "museo.ciudad@santafeciudad.gov.ar",
+		"grupos": "Pedí turno por correo.",
+		"cupo": 30,
+		"franjas": [],
+		"notas": [
+			{
+				"titulo": "Horario",
+				"texto": "Según cada muestra."
+			},
+			{
+				"titulo": "Visitas guiadas",
+				"texto": "Cupo de 30 personas por visita."
+			}
+		]
+	},
+	"museo-de-la-constitucion": {
+		"corto": "el Museo de la Constitución",
+		"direccion": "Av. Circunvalación y 1° de Mayo",
+		"lat": "-31.669238",
+		"lng": "-60.717109",
+		"correo": "turnos.museo@gmail.com",
+		"telefono": "+54 9 342 511-8351",
+		"whatsapp": "5493425118351",
+		"grupos": "De lunes a viernes de 8 a 18 horas, por WhatsApp o por correo.",
+		"cupo": 30,
+		"duracion": 60,
+		"franjas": [
+			{
+				"titulo": "De marzo a noviembre",
+				"dias": [
+					2,
+					3,
+					4,
+					5
+				],
+				"feriados": false,
+				"meses": [
+					3,
+					11
+				],
+				"rangos": [
+					[
+						"08:30",
+						"12:30"
+					],
+					[
+						"14:00",
+						"18:00"
+					]
+				]
+			},
+			{
+				"titulo": "De diciembre a febrero",
+				"dias": [
+					2,
+					3,
+					4,
+					5
+				],
+				"feriados": false,
+				"meses": [
+					12,
+					2
+				],
+				"rangos": [
+					[
+						"08:30",
+						"12:30"
+					],
+					[
+						"16:00",
+						"20:00"
+					]
+				]
+			},
+			{
+				"titulo": "Sábados y feriados, de marzo a agosto",
+				"dias": [
+					6
+				],
+				"feriados": false,
+				"meses": [
+					3,
+					8
+				],
+				"rangos": [
+					[
+						"14:00",
+						"18:00"
+					]
+				]
+			},
+			{
+				"titulo": "Sábados y feriados, de marzo a agosto",
+				"dias": [],
+				"feriados": true,
+				"meses": [
+					3,
+					8
+				],
+				"rangos": [
+					[
+						"15:00",
+						"18:00"
+					]
+				]
+			},
+			{
+				"titulo": "Sábados y feriados, de septiembre a febrero",
+				"dias": [
+					6
+				],
+				"feriados": false,
+				"meses": [
+					9,
+					2
+				],
+				"rangos": [
+					[
+						"16:00",
+						"20:00"
+					]
+				]
+			},
+			{
+				"titulo": "Sábados y feriados, de septiembre a febrero",
+				"dias": [],
+				"feriados": true,
+				"meses": [
+					9,
+					2
+				],
+				"rangos": [
+					[
+						"17:00",
+						"20:00"
+					]
+				]
+			}
+		],
+		"notas": [
+			{
+				"titulo": "Domingos y lunes",
+				"texto": "Cerrado."
+			},
+			{
+				"titulo": "Visitas mediadas",
+				"texto": "Duran una hora. Cupo de 30 personas por visita."
+			}
+		]
+	},
+	"cesar-lopez-claro": {
+		"corto": "el Museo López Claro",
+		"direccion": "Piedras 7352, barrio Guadalupe",
+		"lat": "-31.604831",
+		"lng": "-60.673588",
+		"correo": "museo.lopezclaro@santafeciudad.gov.ar",
+		"telefono": "(0342) 460-1575",
+		"grupos": "Pedí turno por correo o por teléfono.",
+		"cupo": 30,
+		"franjas": [
+			{
+				"titulo": "Horario",
+				"dias": [
+					1,
+					2,
+					3,
+					4,
+					5
+				],
+				"feriados": false,
+				"meses": [],
+				"rangos": [
+					[
+						"09:00",
+						"12:00"
+					]
+				]
+			}
+		],
+		"notas": [
+			{
+				"titulo": "Visitas guiadas",
+				"texto": "Cupo de 30 personas por visita."
+			}
+		]
+	},
+	"sor-josefa": {
+		"corto": "el Museo Sor Josefa",
+		"direccion": "San Martín 2068",
+		"lat": "-31.651708",
+		"lng": "-60.708076",
+		"correo": "educacion.museosorjosefa@santafeciudad.gov.ar",
+		"grupos": "Pedí turno por correo.",
+		"cupo": 30,
+		"franjas": [
+			{
+				"titulo": "Mañana",
+				"dias": [
+					3,
+					4,
+					5
+				],
+				"feriados": false,
+				"meses": [],
+				"rangos": [
+					[
+						"09:30",
+						"12:30"
+					]
+				]
+			},
+			{
+				"titulo": "Tarde, de abril a octubre",
+				"dias": [
+					3,
+					4,
+					5,
+					6,
+					7
+				],
+				"feriados": true,
+				"meses": [
+					4,
+					10
+				],
+				"rangos": [
+					[
+						"16:00",
+						"19:00"
+					]
+				]
+			},
+			{
+				"titulo": "Tarde, de noviembre a marzo",
+				"dias": [
+					3,
+					4,
+					5,
+					6,
+					7
+				],
+				"feriados": true,
+				"meses": [
+					11,
+					3
+				],
+				"rangos": [
+					[
+						"17:00",
+						"20:00"
+					]
+				]
+			}
+		],
+		"notas": [
+			{
+				"titulo": "Visitas guiadas",
+				"texto": "Cupo de 30 personas por visita."
+			}
+		]
+	},
+	"museo-del-teatro": {
+		"corto": "el Museo del Teatro",
+		"direccion": "San Martín 2020, Teatro Municipal 1° de Mayo",
+		"lat": "-31.652359",
+		"lng": "-60.707893",
+		"correo": "museodelteatro@santafeciudad.gov.ar",
+		"grupos": "Pedí turno por correo.",
+		"cupo": 30,
+		"franjas": [
+			{
+				"titulo": "Visitas guiadas con turno",
+				"dias": [
+					2
+				],
+				"feriados": false,
+				"meses": [],
+				"rangos": [
+					[
+						"09:00",
+						"11:00"
+					],
+					[
+						"14:00",
+						"15:00"
+					]
+				]
+			},
+			{
+				"titulo": "Visitas guiadas con turno",
+				"dias": [
+					4
+				],
+				"feriados": false,
+				"meses": [],
+				"rangos": [
+					[
+						"09:00",
+						"11:00"
+					]
+				]
+			},
+			{
+				"titulo": "Visitas guiadas con turno",
+				"dias": [
+					5
+				],
+				"feriados": false,
+				"meses": [],
+				"rangos": [
+					[
+						"14:00",
+						"15:00"
+					]
+				]
+			}
+		],
+		"notas": [
+			{
+				"titulo": "Cupo",
+				"texto": "30 personas por visita."
+			}
+		]
+	},
+	"sala-ariel-ramirez": {
+		"corto": "la Sala Ariel Ramírez",
+		"direccion": "Bv. Gálvez 1150, Estación Belgrano, planta alta",
+		"lat": "-31.638728",
+		"lng": "-60.686618",
+		"franjas": [],
+		"notas": [
+			{
+				"titulo": "Horario",
+				"texto": "Abre en los conciertos de su programación."
+			}
+		]
+	},
+	"sala-mercado-editorial": {
+		"corto": "la Sala Mercado Editorial",
+		"direccion": "Balcarce 1635, Mercado Progreso",
+		"lat": "-31.638875",
+		"lng": "-60.692988",
+		"correo": "mercadoeditorial@santafeciudad.gov.ar",
+		"grupos": "Pedí turno por correo.",
+		"franjas": [],
+		"notas": [
+			{
+				"titulo": "Horario",
+				"texto": "Con visita programada: <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSed-z40xN42wL9BXZsO1Du4WAioEBKS2EYabPJwNauIK4PSWg/viewform\" target=\"_blank\" rel=\"noopener\">completá el formulario</a>."
+			}
+		]
+	},
+	"ccmunicipal": {
+		"corto": "el Centro Cultural Municipal",
+		"direccion": "Primera Junta 2451, barrio Centro",
+		"lat": "-31.64855",
+		"lng": "-60.7056",
+		"entrada": "",
+		"franjas": [
+			{
+				"titulo": "Biblioteca Muttis",
+				"dias": [
+					1,
+					2,
+					3,
+					4,
+					5
+				],
+				"feriados": false,
+				"meses": [],
+				"rangos": [
+					[
+						"07:00",
+						"13:00"
+					],
+					[
+						"14:00",
+						"20:00"
+					]
+				]
+			},
+			{
+				"titulo": "Fotogalería",
+				"dias": [
+					1,
+					2,
+					3,
+					4,
+					5
+				],
+				"feriados": false,
+				"meses": [],
+				"rangos": [
+					[
+						"08:00",
+						"20:00"
+					]
+				]
+			}
+		],
+		"notas": []
+	},
+	"mercado-progreso": {
+		"corto": "el Mercado Progreso",
+		"direccion": "Balcarce 1635, barrio Candioti, frente a la Plaza Pueyrredón",
+		"lat": "-31.638875",
+		"lng": "-60.692988",
+		"correo": "mercado.progreso@santafeciudad.gov.ar",
+		"telefono": "(0342) 457-1879",
+		"entrada": "",
+		"franjas": [],
+		"notas": []
+	}
+}
