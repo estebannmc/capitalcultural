@@ -6,20 +6,22 @@ html body[class] {
   padding-right: env(safe-area-inset-right, 0px);
 }
 
+/* La capa sobra 25lvh arriba y abajo: Safari 26 en iPhone deja la status bar y la barra
+   flotante fuera del área "fixed"; así el fondo sigue por debajo. Los resplandores se
+   corrigen 25lvh para que en pantalla queden donde estaban. */
 html body[class]::before {
   content: "";
   position: fixed;
-  top: 0;
+  top: -25lvh;
   right: 0;
   left: 0;
-  height: 100vh;
-  height: 100lvh;
+  height: 150lvh;
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(circle 35vmax at 5vmax 1vmax, rgba(87, 184, 233, .38), transparent),
-    radial-gradient(circle 35vmax at calc(100% + 1vmax) 15vmax, rgba(0, 39, 81, .12), transparent),
-    radial-gradient(circle 35vmax at 45vmax calc(100% + 3vmax), rgba(230, 51, 18, .16), transparent);
+    radial-gradient(circle 35vmax at 5vmax calc(25lvh + 1vmax), rgba(87, 184, 233, .38), transparent),
+    radial-gradient(circle 35vmax at calc(100% + 1vmax) calc(25lvh + 15vmax), rgba(0, 39, 81, .12), transparent),
+    radial-gradient(circle 35vmax at 45vmax calc(100% - 25lvh + 3vmax), rgba(230, 51, 18, .16), transparent);
 }
 
 #masthead .elementor-top-section { background: transparent; }
