@@ -1,0 +1,139 @@
+<style>
+  .elementor-section:has(#cr),
+  .elementor-widget-wrap:has(> .elementor-widget-html #cr),
+  .elementor-widget-html:has(#cr) > .elementor-widget-container { padding: 0; margin: 0; }
+  .elementor-column:has(#cr),
+  .elementor-widget-wrap:has(> .elementor-widget-html #cr) > .elementor-element { padding: 0; margin: 0; }
+  .ast-container > .elementor:has(#cr) { flex: 1 1 100%; min-width: 0; }
+
+  #cr {
+    --azul: #002751;
+    --gris-75: #606060;
+    --rojo: #e63312;
+    --inclinacion: -15deg;
+    color: var(--azul);
+    font: 400 16px/1.6 "Encode Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    max-width: 1120px; margin-inline: auto;
+    padding: clamp(16px, 2vw, 24px) clamp(16px, 4vw, 32px) 50px;
+  }
+  #cr *, #cr *::before, #cr *::after { box-sizing: border-box; }
+  #cr :is(h2, p, dl, dd) { margin: 0; padding: 0; }
+  #cr h2 { color: inherit; font-family: inherit; text-transform: none; }
+  #cr a:not(.cb-btn) { color: var(--azul); text-decoration: underline; text-decoration-color: var(--rojo); text-underline-offset: .2em; }
+  #cr a:focus-visible { outline: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--rojo); }
+
+  #cr .cr-grilla { display: grid; gap: clamp(40px, 6vw, 72px); }
+  #cr .cr-barra {
+    display: inline-block; flex: none; width: .2em; height: .78em;
+    background: var(--rojo); transform: skewX(var(--inclinacion));
+  }
+  #cr .cr-titulo {
+    display: flex; align-items: baseline; gap: 0 .6rem;
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
+  }
+  #cr .cr-titulo .cr-barra { align-self: center; margin-right: .2em; }
+  #cr .cr-bajada { margin: -.4rem 0 .4rem; font-size: 1.1rem; font-weight: 600; color: var(--gris-75); }
+
+  #cr .cr-texto { display: grid; gap: 1rem; max-width: 760px; font-size: 1.05rem; }
+  #cr .cr-lead { font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 600; line-height: 1.45; }
+  #cr .cr-texto .cb-btn { justify-self: start; min-height: 64px; margin-top: .5rem; }
+
+  /* Texto y, al costado, la foto y la ficha del documento */
+  #cr .cr-cabeza { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px clamp(28px, 5vw, 64px); align-items: start; }
+  #cr .cr-lado { display: grid; gap: 24px; }
+  #cr .cr-foto { margin: 0; }
+  #cr .cr-foto img { display: block; width: 100%; height: auto; border-radius: 8px; background: #dadad9; box-shadow: 0 14px 30px -16px rgba(0, 39, 81, .4); }
+  #cr .cr-foto figcaption { margin-top: .6rem; font-size: .88rem; line-height: 1.45; color: var(--gris-75); }
+  #cr .cr-ficha {
+    display: grid; gap: .9rem; padding: clamp(20px, 2.6vw, 28px); border-radius: 8px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .56));
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+            backdrop-filter: blur(16px) saturate(160%);
+    box-shadow:
+      0 1px 1px rgba(0, 39, 81, .04),
+      0 14px 30px -16px rgba(0, 39, 81, .3),
+      inset 0 1px 0 rgba(255, 255, 255, .9);
+  }
+  #cr .cr-ficha div { display: grid; gap: .15rem; padding-top: .9rem; border-top: 1px solid rgba(0, 39, 81, .12); }
+  #cr .cr-ficha div:first-child { padding-top: 0; border-top: 0; }
+  #cr .cr-ficha dt { font-size: .78rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--gris-75); }
+  #cr .cr-ficha dd { font-weight: 600; line-height: 1.45; }
+
+  @media (max-width: 860px) {
+    #cr .cr-cabeza { grid-template-columns: minmax(0, 1fr); }
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    #cr .cr-ficha { background: rgba(255, 255, 255, .95); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    #cr .cr-ficha { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+</style>
+
+<div id="cr">
+  <div class="cr-grilla">
+    <div class="cr-texto">
+      <p class="cr-lead">El Área de Conservación y Restauración del Museo Municipal de Artes Visuales Sor Josefa Díaz y Clucellas investiga la historia de las obras a su cuidado, estudia su estado y decide cómo preservarlas, como hizo con la Fuente de los Niños Cazadores.</p>
+    </div>
+
+    <section class="cr-cabeza" aria-labelledby="cr-fuente-titulo">
+      <div class="cr-texto">
+        <h2 class="cr-titulo" id="cr-fuente-titulo"><i class="cr-barra"></i>Fuente de los Niños Cazadores</h2>
+        <p class="cr-bajada">De los jardines de Versalles a Santa Fe</p>
+        <p>La fuente es una réplica en mármol de <i lang="fr">Les enfants chasseurs</i>, una de las catorce fuentes de la Allée d’eau de los jardines de Versalles, creadas entre 1668 y 1670. Se estima que Santa Fe la adquirió entre 1908 y 1912, durante la intendencia de Edmundo Rosas, para el Paseo del Boulevard.</p>
+        <p>En 1977 se trasladó a la Peatonal San Martín, en la esquina de La Rioja, donde sufrió varios actos de vandalismo. En 2013, después de que se destruyera su plato, se retiró de la vía pública y pasó al Museo para su resguardo.</p>
+        <p>Desde 2018, el equipo de Conservación y Restauración, junto al escultor Juan Carlos Visconti, estudió su historia y su estado, y eligió preservar la obra original antes que reemplazarla por una réplica. Hoy el conjunto escultórico se exhibe en el Patio de Esculturas del Museo.</p>
+        <p>La línea histórica reúne fotos, notas de prensa y documentos de cada etapa, de Versalles a la actualidad. La obra tiene además su <a href="/capitalcultural/huellas-de-mi-ciudad/patrimonio-publico/artistico/fuente-ninos-cazadores/">ficha en Patrimonio Artístico</a>.</p>
+        <a class="cb-btn" href="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/11/pdf.linea_.pdf" target="_blank" rel="noopener"><span>Abrí la línea histórica en PDF</span></a>
+      </div>
+      <div class="cr-lado">
+        <figure class="cr-foto">
+          <img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/11/fuente-ninos-cazadores.jpg" alt="Los niños de mármol de la Fuente de los Niños Cazadores, con el perro a sus pies, en el Museo Sor Josefa" width="780" height="1040">
+          <figcaption>La fuente en el Museo Sor Josefa, 2022. Foto: Virginia Lazzaroni.</figcaption>
+        </figure>
+        <dl class="cr-ficha">
+          <div><dt>Investigación</dt><dd>Virginia Lazzaroni, Melisa Perezlindo, Mauricio Gómez, María Elena Tenorio y Jorgelina Centurión</dd></div>
+          <div><dt>Presentada en</dt><dd>Noche de los Museos, 24 de octubre de 2026</dd></div>
+          <div><dt>Archivo</dt><dd>PDF de 20 páginas, 9,1 MB</dd></div>
+        </dl>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/mmav/conservacionyrestauracion/#pagina",
+  "name": "Conservación y Restauración",
+  "url": "https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/mmav/conservacionyrestauracion/",
+  "about": { "@id": "https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/mmav/#lugar" },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/11/fuente-ninos-cazadores.jpg",
+    "width": 780,
+    "height": 1040,
+    "caption": "La Fuente de los Niños Cazadores en el Museo Sor Josefa, 2022",
+    "creditText": "Virginia Lazzaroni"
+  },
+  "hasPart": {
+    "@type": "DigitalDocument",
+    "name": "Fuente de los Niños Cazadores. De los jardines de Versalles a Santa Fe",
+    "url": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/11/pdf.linea_.pdf",
+    "encodingFormat": "application/pdf",
+    "inLanguage": "es-AR",
+    "datePublished": "2026-10-24",
+    "author": [
+      { "@type": "Person", "name": "Virginia Lazzaroni" },
+      { "@type": "Person", "name": "Melisa Perezlindo" },
+      { "@type": "Person", "name": "Mauricio Gómez" },
+      { "@type": "Person", "name": "María Elena Tenorio" },
+      { "@type": "Person", "name": "Jorgelina Centurión" }
+    ],
+    "publisher": { "@type": "GovernmentOrganization", "name": "Municipalidad de Santa Fe", "url": "https://www.santafeciudad.gov.ar/" },
+    "about": { "@type": "VisualArtwork", "name": "Fuente de los Niños Cazadores", "artform": "Escultura", "artMedium": "Mármol" }
+  }
+}
+</script>

@@ -120,6 +120,7 @@ ESPACIOS = [
         'grupos': 'Pedí turno por correo.',
         'correo': 'educacion.museosorjosefa@santafeciudad.gov.ar',
         'shortcode': '[sorjosefa]', 'propuestas': 'Propuestas del Museo',
+        'accesos': [('Conservación y Restauración', '/capitalcultural/museos-y-salas/mmav/conservacionyrestauracion/')],
     },
     {
         'slug': 'museo-del-teatro', 'pagina': 23358, 'tipo': 'Museum',
@@ -233,6 +234,8 @@ def mapa(e):
 
 for e in ESPACIOS:
     reemplazos = {
+        # Botones a las páginas hijas del espacio, debajo del texto.
+        '{{ACCESOS}}': ''.join(f'\n      <a class="cb-btn" href="{url}"><span>{texto}</span></a>' for texto, url in e.get('accesos', [])),
         '{{LEAD}}': e['lead'],
         '{{CUERPO}}': '\n      '.join(f'<p>{p}</p>' for p in e['cuerpo']),
         '{{VISITA_TITULO}}': 'Visitá ' + e['corto'],

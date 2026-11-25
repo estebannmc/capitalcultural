@@ -24,7 +24,7 @@
   #me *, #me *::before, #me *::after { box-sizing: border-box; }
   #me :is(h2, p, dl, dd) { margin: 0; padding: 0; }
   #me h2 { color: inherit; font-family: inherit; text-transform: none; }
-  #me a:not(.me-btn) { color: var(--azul); text-decoration: underline; text-decoration-color: var(--rojo); text-underline-offset: .2em; overflow-wrap: anywhere; }
+  #me a:not(.cb-btn) { color: var(--azul); text-decoration: underline; text-decoration-color: var(--rojo); text-underline-offset: .2em; overflow-wrap: anywhere; }
   #me a:focus-visible { outline: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--rojo); }
 
   #me .me-barra {
@@ -45,6 +45,7 @@
     -webkit-hyphens: auto; hyphens: auto;
   }
   #me .me-lead { font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 600; line-height: 1.45; }
+  #me .me-texto .cb-btn { justify-self: start; min-height: 64px; margin-top: .5rem; text-align: center; }
 
   #me .me-visita {
     display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
@@ -104,6 +105,7 @@
       <p class="me-lead">El Museo Municipal de Artes Visuales Sor Josefa Díaz y Clucellas es una referencia de las artes visuales de la región.</p>
       <p>Fue creado en 1936 y en 1957 tomó el nombre de Sor Josefa Díaz y Clucellas, la primera pintora con firma del continente. Su patrimonio reúne más de 1100 obras de arte moderno y contemporáneo, y cuenta con salas de exhibición, un patio de esculturas y una biblioteca especializada.</p>
       <p>Trabaja para dar a conocer prácticas artísticas de distintos lenguajes y recibe a públicos diversos, con atención a la accesibilidad.</p>
+      <a class="cb-btn" href="/capitalcultural/museos-y-salas/mmav/conservacionyrestauracion/"><span>Conservación y Restauración</span></a>
     </div>
 
     <section class="me-visita" aria-labelledby="me-visita-titulo">
