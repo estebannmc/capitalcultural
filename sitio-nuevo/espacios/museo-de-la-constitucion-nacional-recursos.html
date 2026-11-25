@@ -1,0 +1,512 @@
+<!--
+  Widget HTML de Elementor para la página del Museo de la Constitución Nacional (página 22929).
+  Va debajo de la tarjeta de visita y reemplaza las secciones Parque / Museo / Auditorio y "Material didáctico y de consulta";
+  entre ambas suma los audios del Acta Fundacional.
+  Mismo lenguaje visual que Museos y Salas (museos-y-salas.html): vidrio, barra roja, grilla de tapas.
+  Antes de publicar, subir a Medios (noviembre 2026) las tapas de sitio-nuevo/img/publicaciones/mcn-material-*.jpg.
+-->
+<style>
+  /* Sólo arriba y a los costados: el margen superior y los 50 px de abajo los pone el CSS de la ficha (#me). */
+  .elementor-section:has(#mcn) { padding-top: 0; padding-inline: 0; }
+  .elementor-widget-wrap:has(> .elementor-widget-html #mcn) { padding: 0; }
+  .elementor-widget-html:has(#mcn),
+  .elementor-widget-html:has(#mcn) > .elementor-widget-container { padding: 0; margin: 0; }
+
+  #mcn {
+    --azul: #002751;
+    --gris-10: #eeeeed;
+    --gris-20: #dadad9;
+    --gris-75: #606060;
+    --rojo: #e63312;
+    --inclinacion: -15deg;
+    --curva: cubic-bezier(.16, 1, .3, 1);
+    display: grid; gap: clamp(40px, 6vw, 72px);
+    max-width: 1120px; margin-inline: auto;
+    padding: 0 clamp(16px, 4vw, 32px);
+    color: var(--azul);
+    font: 400 16px/1.6 "Encode Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #mcn *, #mcn *::before, #mcn *::after { box-sizing: border-box; }
+  #mcn :is(h2, h3, h4, p, ul, ol) { margin: 0; padding: 0; }
+  #mcn :is(ul, ol) { list-style: none; }
+  #mcn :is(h2, h3, h4) { color: inherit; font-family: inherit; text-transform: none; }
+  #mcn a { color: var(--azul); text-decoration: none; }
+  #mcn :is(a, [tabindex]):focus-visible { outline: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--rojo); }
+
+  #mcn .mcn-barra {
+    display: inline-block; flex: none; align-self: center; width: .2em; height: .78em; margin-right: .2em;
+    background: var(--rojo); transform: skewX(var(--inclinacion));
+  }
+  #mcn .mcn-titulo {
+    display: flex; align-items: baseline; gap: 0 .6rem;
+    margin-bottom: clamp(18px, 3vw, 28px);
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
+  }
+  #mcn .mcn-intro { max-width: 760px; margin: -.5rem 0 clamp(18px, 3vw, 24px); color: var(--gris-75); }
+  #mcn .mcn-intro a { color: var(--azul); text-decoration: underline; text-decoration-color: var(--rojo); text-underline-offset: .2em; }
+  #mcn .mcn-subtitulo {
+    margin: clamp(24px, 3vw, 32px) 0 .75rem;
+    font-size: .78rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--gris-75);
+  }
+  #mcn .mcn-vidrio {
+    border-radius: 8px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .56));
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+            backdrop-filter: blur(16px) saturate(160%);
+    box-shadow:
+      0 1px 1px rgba(0, 39, 81, .04),
+      0 14px 30px -16px rgba(0, 39, 81, .3),
+      inset 0 1px 0 rgba(255, 255, 255, .9);
+  }
+  #mcn .mcn-numero { font-size: .78rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--gris-75); font-variant-numeric: tabular-nums; }
+  #mcn .mcn-archivo { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 600; white-space: nowrap; }
+  #mcn .mcn-archivo svg { width: 16px; height: 16px; flex: none; }
+
+  /* Parque, Museo y Auditorio */
+  #mcn .mcn-areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 16px); }
+  #mcn .mcn-area { display: flex; flex-direction: column; gap: .7rem; height: 100%; padding: .6rem .6rem clamp(18px, 2.4vw, 22px); }
+  #mcn .mcn-area img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--gris-20); }
+  #mcn .mcn-area > :not(img) { margin-inline: clamp(8px, 1.4vw, 14px); }
+  #mcn .mcn-area h3 { margin-top: .3rem; font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
+  #mcn .mcn-area p { font-size: .97rem; line-height: 1.55; }
+  #mcn .mcn-area a { display: inline-flex; align-items: center; gap: .4rem; margin-top: auto; padding-top: .3rem; font-size: .92rem; font-weight: 600; }
+  #mcn .mcn-area a svg { width: 16px; height: 16px; flex: none; transition: transform .3s var(--curva); }
+  @media (hover: hover) {
+    #mcn .mcn-area a:hover { text-decoration: underline; text-decoration-color: var(--rojo); text-underline-offset: .2em; }
+    #mcn .mcn-area a:hover svg { transform: translate(2px, -2px); }
+  }
+
+  /* Audios */
+  #mcn .mcn-audios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 16px); align-items: start; }
+  #mcn .mcn-audio { display: grid; gap: .9rem; padding: clamp(18px, 2.6vw, 24px); }
+  #mcn .mcn-audio__titulo { margin-top: -.5rem; font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
+  #mcn .mcn-audio audio { display: block; width: 100%; height: 44px; }
+  #mcn .mcn-audio { scroll-margin-top: 110px; }
+  #mcn .mcn-transcripcion { border-top: 1px solid var(--gris-20); }
+  #mcn .mcn-transcripcion summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    min-height: 44px; padding-top: .9rem; cursor: pointer; list-style: none;
+    font-size: .78rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--azul);
+  }
+  #mcn .mcn-transcripcion summary::-webkit-details-marker { display: none; }
+  #mcn .mcn-transcripcion summary:focus-visible { outline: 0; border-radius: 4px; box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--rojo); }
+  #mcn .mcn-chevron {
+    width: 32px; height: 32px; padding: 7px; flex: none; border-radius: 6px; background: var(--azul); color: #fff;
+    transition: transform .3s var(--curva);
+  }
+  #mcn .mcn-transcripcion[open] .mcn-chevron { transform: rotate(180deg); }
+  #mcn .mcn-transcripcion[open] summary { margin-bottom: .6rem; }
+  @media (hover: hover) { #mcn .mcn-transcripcion summary:hover { text-decoration: underline; text-decoration-color: var(--rojo); text-underline-offset: .25em; } }
+  /* Desplegada, si es larga se desplaza dentro de la caja en vez de estirar la tarjeta. */
+  #mcn .mcn-texto {
+    display: grid; gap: .8em; max-height: 22rem; overflow-y: auto; padding-right: .5rem;
+    font-size: 1rem; line-height: 1.65; overscroll-behavior: contain;
+    scrollbar-width: thin; scrollbar-color: var(--gris-20) transparent;
+  }
+  #mcn .mcn-texto .mcn-pagina { margin-top: .4em; font-size: .78rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--azul); }
+  #mcn .mcn-texto .mcn-fuente { font-size: .88rem; color: var(--gris-75); }
+
+  /* Material didáctico */
+  #mcn .mcn-destacado {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(16px, 3vw, 32px);
+    padding: clamp(12px, 1.6vw, 16px);
+    transition: transform .3s var(--curva);
+  }
+  #mcn .mcn-destacado img {
+    display: block; width: 100%; height: auto; aspect-ratio: 762 / 566; object-fit: cover; border-radius: 4px;
+    background: var(--gris-10);
+    box-shadow: 0 1px 2px rgba(0, 39, 81, .12), 0 12px 24px -14px rgba(0, 39, 81, .45);
+  }
+  #mcn .mcn-destacado__texto { display: grid; gap: .3rem; justify-items: start; padding-right: clamp(4px, 2vw, 16px); }
+  #mcn .mcn-destacado__titulo { font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 700; line-height: 1.2; }
+  #mcn .mcn-destacado .mcn-archivo { margin-top: .5rem; }
+
+  #mcn .mcn-pubs { display: grid; gap: clamp(20px, 3vw, 32px) clamp(14px, 2vw, 24px); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #mcn .mcn-pub { display: flex; flex-direction: column; height: 100%; }
+  #mcn .mcn-pub__tapa {
+    display: grid; place-items: center; aspect-ratio: 361 / 566; margin-bottom: .8rem;
+    overflow: hidden; border-radius: 4px; background: var(--gris-10);
+    box-shadow: 0 1px 2px rgba(0, 39, 81, .12), 0 12px 24px -14px rgba(0, 39, 81, .45);
+    transition: transform .35s var(--curva), box-shadow .35s var(--curva);
+  }
+  #mcn .mcn-pub__tapa img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  #mcn .mcn-pub__titulo { margin-top: .2rem; font-weight: 700; line-height: 1.3; }
+  #mcn .mcn-pub .mcn-archivo { margin-top: auto; padding-top: .6rem; }
+
+  @media (hover: hover) {
+    #mcn .mcn-destacado:hover { transform: translateX(4px); }
+    #mcn .mcn-destacado:hover .mcn-destacado__titulo,
+    #mcn .mcn-pub:hover .mcn-pub__titulo { text-decoration: underline; text-decoration-color: var(--rojo); text-underline-offset: .2em; }
+    #mcn .mcn-pub:hover .mcn-pub__tapa { transform: translateY(-4px); box-shadow: 0 1px 2px rgba(0, 39, 81, .12), 0 20px 32px -16px rgba(0, 39, 81, .55); }
+  }
+  @media (max-width: 860px) {
+    #mcn :is(.mcn-areas, .mcn-audios) { grid-template-columns: minmax(0, 1fr); }
+    #mcn .mcn-pubs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    #mcn .mcn-destacado { grid-template-columns: minmax(0, 1fr); }
+    #mcn .mcn-destacado__texto { padding: 0 4px 6px; }
+    #mcn .mcn-pubs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    #mcn .mcn-vidrio { background: rgba(255, 255, 255, .95); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    #mcn .mcn-vidrio { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mcn *, #mcn *::before, #mcn *::after { transition: none !important; }
+  }
+</style>
+
+<div id="mcn">
+  <section aria-labelledby="mcn-areas-titulo">
+    <h2 class="mcn-titulo" id="mcn-areas-titulo"><i class="mcn-barra"></i>Parque, museo y auditorio</h2>
+    <ul class="mcn-areas">
+      <li class="mcn-area mcn-vidrio">
+        <img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2024/04/00_Parque-Biblioteca-y-Museo-Constitucio%CC%81n-scaled.jpg" alt="Monolitos de hormigón en el Parque-Biblioteca, frente al Museo de la Constitución Nacional" loading="lazy" width="800" height="600">
+        <h3>Parque</h3>
+        <p>Este Parque-Biblioteca se proyecta como una intervención que integra aspectos culturales, ambientales y de inclusión social-urbana. La planificación recupera un predio abandonado, potencia las condiciones paisajísticas de un parque natural excepcional y ofrece un nuevo espacio público a la comunidad, promoviendo la convivencia armoniosa con el río y el entorno costero.</p>
+        <a href="https://www.museodelaconstitucion.org/el-parque.php" target="_blank" rel="noopener" aria-label="Conocé más sobre el Parque (abre en otra pestaña)">Conocé más <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </li>
+      <li class="mcn-area mcn-vidrio">
+        <img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2024/04/MG_6224-copia.jpg" alt="Sala del museo con el panel del Tratado de Benegas de 1820" loading="lazy" width="800" height="600">
+        <h3>Museo</h3>
+        <p>Concebido como un centro de interpretación innovador y una usina de ciudadanía activa, busca promover y garantizar los derechos culturales, estimular experiencias de aprendizaje significativo, propiciar la reflexión sobre la historia nacional y profundizar el diálogo sobre los derechos fundamentales y los principios de democracia, federalismo y república que consagran la Ley Mayor, tendientes a construir una sociedad más justa, pacífica, participativa e inclusiva.</p>
+        <a href="https://www.museodelaconstitucion.org/el-museo.php" target="_blank" rel="noopener" aria-label="Conocé más sobre el Museo (abre en otra pestaña)">Conocé más <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </li>
+      <li class="mcn-area mcn-vidrio">
+        <img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2024/04/AudiotorioFederal-scaled.jpg" alt="Fachada vidriada del Auditorio, con vista al paisaje costero" loading="lazy" width="800" height="600">
+        <h3>Auditorio</h3>
+        <p>Este espacio cuenta con una vista privilegiada del paisaje costero generando una confluencia armónica entre el adentro y afuera. Es utilizado como salón de actos, aula de conferencias y debates, sala para conciertos, proyección de películas, y otras actividades culturales, dado que posee las condiciones técnicas para funcionar de manera independiente al museo.</p>
+        <a href="https://www.museodelaconstitucion.org/proyecto.php" target="_blank" rel="noopener" aria-label="Conocé más sobre el Auditorio (abre en otra pestaña)">Conocé más <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="mcn-audios-titulo">
+    <h2 class="mcn-titulo" id="mcn-audios-titulo"><i class="mcn-barra"></i>Escuchá el Acta Fundacional</h2>
+    <p class="mcn-intro">Dos audios para conocer una de las piezas del museo. Debajo de cada uno podés desplegar su transcripción completa.</p>
+
+    <div class="mcn-audios">
+      <article class="mcn-audio mcn-vidrio" id="audio-acta-fundacional" aria-labelledby="mcn-audio1-titulo">
+        <p class="mcn-numero">Audio 1 · 11 min</p>
+        <h3 class="mcn-audio__titulo" id="mcn-audio1-titulo">Transcripción del Acta Fundacional</h3>
+        <audio controls preload="metadata" aria-labelledby="mcn-audio1-titulo">
+          <source src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/11/audio1.mp3" type="audio/mpeg">
+          Tu navegador no reproduce audio. Podés leer la transcripción completa debajo.
+        </audio>
+        <details class="mcn-transcripcion">
+          <summary id="mcn-audio1-texto-titulo">Transcripción <svg class="mcn-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="mcn-texto" role="region" aria-labelledby="mcn-audio1-texto-titulo mcn-audio1-titulo" tabindex="0">
+            <p>Lectura del acta original de fundación de Santa Fe. Duración aproximada: ocho minutos.</p>
+            <p class="mcn-pagina">Primera página</p>
+            <p>Juan de Garay, capitán y justicia mayor en esta conquista y población del Paraná y Río de la Plata, digo que, en el nombre de la Santísima Trinidad y de la Virgen Santa María y de la universalidad de todos los santos, y en nombre de la Real Majestad del Rey Don Felipe, nuestro señor, y del ilustre señor Juan Ortiz de Zárate, gobernador, capitán general y alguacil mayor de todas las provincias del dicho Río de la Plata, y por virtud de los poderes que para ello tengo de Martín Suárez de Toledo, teniente gobernador que al presente reside en la ciudad de la Asunción, digo que, en dicho nombre y forma que digo tengo, fundo y asiento y nombro esta ciudad de Santa Fe en esta provincia de Calchines y Mocoretás.</p>
+            <p>Por parecerme que en ella hay las partes y cosas que conviene para la perpetuación de dicha ciudad, de las aguas y la leña y pastos, pesquería y casas y tierras y estancias para los vecinos y moradores de ella, y repartirles como su majestad manda, y asiéntola y puéblola con aditamento de que todas las veces que pareciere o se hallare otro asiento más conveniente y provechoso para la perpetuidad, lo pueda hacer con acuerdo y parecer del cabildo y justicia que en esta dicha ciudad hubiere, como pareciere que al servicio de Dios y de su majestad más convenga.</p>
+            <p>Y porque su majestad manda a los gobernadores y capitanes que así poblaren y fundaren nuevos pueblos y ciudades, les da poder y comisión para que puedan nombrar en su real nombre alcaldes y regidores para que tengan en justicia y buen gobierno y policía tales ciudades o pueblos. Así yo, en nombre de su majestad y del dicho señor gobernador, nombro y señalo por alcaldes a Juan de Espinosa y a Ortuño de Arbildo, y por regidores a Benito de Morales, a Hernando de Salas, a Mateo Gil y a Diego Ramírez y a Lázaro de Venialbo y a Juan de Santa Cruz.</p>
+            <p>Y así, en nombre de su majestad y del dicho señor gobernador, les doy poder y facultad para que usen y ejerzan los dichos oficios de alcaldes y regidores en aquellas causas y cosas convenientes y a ellos tocantes, conforme a las ordenanzas que su majestad tiene hechas para las ciudades y pueblos de las Indias, para que usen así de alcaldes ordinarios como de la hermandad en todos los negocios a ellos tocantes. Y no obstante que su majestad, por sus reales provisiones, manda que sean cadañeros, así cumpliendo sus reales mandamientos, por tales los nombro y señalo; pero pareciéndome que la elección se ha de acostumbrar a hacer un día señalado, como es uso y costumbre en todas las ciudades y reinos de su majestad, digo que les doy poder y facultad</p>
+            <p class="mcn-pagina">Segunda página</p>
+            <p>en nombre de su majestad, para que ejerzan y usen los dichos oficios y cargos desde el día de la fecha de esta hasta el día de año nuevo que vendrá, que es el principio del año que vendrá de 1575. Y así mando y ordeno que aquel día, antes de misa, todos los años tengan de costumbre de juntarse en su cabildo los alcaldes y regidores con el escribano de cabildo y hacer su nombramiento y elección, como Dios mejor les diere a entender, en la manera y forma que se acostumbra en todos los reinos del Perú.</p>
+            <p>Otrosí, mando que los alcaldes y regidores vayan conmigo y en el comedio de la plaza de esta ciudad me ayuden a alzar y enarbolar un palo por rollo para que allí, en nombre de su majestad y del señor gobernador Ortiz de Zárate, se pueda ejecutar la justicia en los delincuentes conforme a las leyes y ordenanzas reales.</p>
+            <p>Otrosí, nombro y señalo por jurisdicción de esta ciudad: por la parte del camino del Paraguay hasta el cabo de los anegadizos chicos, y por el río abajo, camino de Buenos Aires, 25 leguas más abajo de Sancti Spíritu, y hacia las partes de Tucumán, 50 leguas la tierra adentro desde las barrancas de este río, y de la otra parte del río Paraná otras 50.</p>
+            <p>Otrosí, mando que el asiento y repartimiento de los solares y casas de los vecinos de esta ciudad se edifiquen y asienten y se guarden conforme a la traza que tengo señalada en un pergamino. Que es hecho en este asiento y ciudad de Santa Fe, un domingo a 15 de noviembre de 1573 años.</p>
+            <p>Otrosí, en la traza de esta ciudad tengo señalados dos solares para iglesia mayor, la cual nombro de la advocación de Todos los Santos.</p>
+            <p>Testigos que a todo lo susodicho fueron presentes: Francisco de Sierra, maese de campo de la conquista, Antonio Tomás y Hernán Sánchez. Fecha día, mes y año. Juan de Garay. Por mandamiento del señor capitán, Pedro de Espinosa, escribano nombrado por la justicia. Por testigo, Francisco de Sierra. Por testigo, Antonio Tomás. Por testigo, Hernán Sánchez.</p>
+            <p>Y luego el señor capitán mandó llamar a las personas en este nombramiento nombradas y señaladas como alcaldes y regidores, y les tomó juramento en forma por Dios y por Santa María y por la señal de la cruz que usarían bien y fielmente sus oficios en todo aquello que Dios les diere a entender. Y ellos así lo juraron y prometieron, poniendo sus manos en la cruz, en presencia de mí, el escribano, y testigos de suso escritos.</p>
+            <p class="mcn-pagina">Tercera página</p>
+            <p>Y luego el señor capitán les entregó las varas a los señores alcaldes en nombre de su majestad y del muy ilustre señor Juan Ortiz de Zárate, gobernador y capitán general y alguacil mayor de estas provincias y gobernación del Río de la Plata. Y ellos dijeron que así lo recibían y recibieron, y de todo lo susodicho yo, el dicho escribano, doy fe. Testigos que se hallaron presentes: Francisco de Sierra, maestro de campo de la conquista, y Antonio Tomás y Hernán Sánchez. Y los dichos señores alcaldes y regidores lo firmaron de sus nombres; yo, el dicho escribano, firmé por mí y a ruego de Mateo Gil, regidor, porque dijo que no sabía firmar. Hecha en esta ciudad de Santa Fe, un domingo a 15 días del mes de noviembre de 1573.</p>
+            <p>Juan de Espinosa. Ortuño de Arbildo. Benito de Morales. Hernando de Salas. Diego Ramírez. Lázaro de Venialbo. Juan de Santa Cruz. Pedro de Espinosa, escribano nombrado.</p>
+            <p>Y luego, en presencia de mí, el escribano, el señor capitán, con los dichos señores alcaldes y regidores, enarboló en el comedio de la plaza de esta ciudad un palo por rollo y mandó que, so pena de muerte, ninguno sea osado de quitarle ni mudarle de allí sin su licencia o de otra justicia de su majestad o del ilustre señor Juan Ortiz de Zárate, gobernador de estas provincias por su majestad. Hecho día, mes y año susodicho. Testigos: los susodichos. Y yo, el dicho escribano, doy fe que pasó ante mí. Francisco de Sierra, Antonio Tomás y Hernán Sánchez. Pedro de Espinosa, escribano nombrado.</p>
+            <p>Otrosí, señalo y nombro y doy para el ejido de esta ciudad, yendo camino de los Chupiacas, por este río arriba, hasta donde hace una vuelta redonda la barranca de este río; y por la parte de los Calchines, hasta donde está un algarrobo sobre la barranca de una laguna que hace un anegadizo que está junto a esta dicha ciudad, que es hasta donde empieza mi heredad de labor que tengo señalada y tomada para mí. Esto se entiende que ha de ser medido por la tierra firme; y por la tierra adentro, hacia la parte del Salado, señalo y nombro por ejido hasta una legua de aquí. Y todo esto se entiende que, dentro de este ejido y alrededor de esta dicha ciudad, tengo señalados y he señalado cuadras y solares para los vecinos y pobladores de esta dicha ciudad que en ella están y vinieren a servir a su majestad, lo cual dejo libre y desembarazado para que yo lo pueda dar y señalar en nombre de su majestad y del dicho señor gobernador. Que es hecha día, mes y año susodicho. Juan de Garay. Pedro de Espinosa, escribano público.</p>
+            <p class="mcn-pagina">Cuarta página</p>
+            <p>Hecho y sacado, corregido y concertado fue este testimonio con el original que está en mi poder, a pedimento de la parte del licenciado Juan Torres de Vera y Aragón, para presentarlo en el Consejo Real de Indias. Y por mandado del señor general Juan de Garay, teniente de gobernador y capitán general, justicia mayor de la provincia del Río de la Plata, lo hice sacar y escribir por mí, el presente escribano, siendo testigos Alonso Fernández Romo y Pedro de Espinosa, vecinos de la ciudad. Que es hecho en esta ciudad de Santa Fe, postrero de enero de 1583 años. Juan de Garay. En fe de lo cual, y en testimonio de verdad, hice aquí mi firma, que es a tal.</p>
+            <p class="mcn-fuente">Fuente: Actas del Cabildo de Santa Fe.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="mcn-audio mcn-vidrio" id="audio-copia-acta" aria-labelledby="mcn-audio2-titulo">
+        <p class="mcn-numero">Audio 2 · 3 min</p>
+        <h3 class="mcn-audio__titulo" id="mcn-audio2-titulo">El objeto exhibido: copia de alta calidad del Acta Fundacional</h3>
+        <audio controls preload="metadata" aria-labelledby="mcn-audio2-titulo">
+          <source src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/11/audio2.mp3" type="audio/mpeg">
+          Tu navegador no reproduce audio. Podés leer la transcripción completa debajo.
+        </audio>
+        <details class="mcn-transcripcion">
+          <summary id="mcn-audio2-texto-titulo">Transcripción <svg class="mcn-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="mcn-texto" role="region" aria-labelledby="mcn-audio2-texto-titulo mcn-audio2-titulo" tabindex="0">
+            <p>Acta fundacional de Santa Fe. En esta sala se exhibe una copia de alta calidad del acta de fundación firmada por Juan de Garay, capitán y justicia mayor, el 15 de noviembre de 1573, en las barrancas del río de los Quiloazas, conocido como San Javier, en lo que hoy es Cayastá.</p>
+            <p>Fue redactada el 15 de noviembre de 1573 por mano del escribano público Pedro de Espinosa, nombrado por la justicia en el acto fundacional de Juan de Garay. Está compuesta por cuatro páginas blancas dispuestas en pares sobre un fondo gris y enmarcadas en un cuadro rectangular de marco dorado.</p>
+            <p>Está escrita en cursiva procesal o cortesana, propia de los escribanos reales y públicos del Imperio español en el siglo XVI. Esta letra se caracteriza por sus trazos rápidos, ligaduras continuas entre letras, abreviaturas frecuentes y un estilo fluido pero complejo, que para su lectura requiere especialización.</p>
+            <p>En el acta original, Garay no solo formaliza el nacimiento de la ciudad, sino que también se erige como la máxima autoridad en la región, legitimada por el poder real y por los poderes otorgados por el gobernador Juan Ortiz de Zárate, que en ese momento ejercía el mando sobre las provincias del Río de la Plata.</p>
+            <p>Uno de los elementos más significativos del acta es el nombramiento de los primeros alcaldes y regidores de la ciudad. Garay designa a Juan de Espinosa y Ortuño de Arbildo como alcaldes, y a Benito de Morales, Hernando de Salas, Mateo Gil, Diego Ramírez, Lázaro de Venialbo y Juan de Santa Cruz como regidores. Regidor era el término utilizado en ese tiempo para nombrar a quien gobernaba o dirigía.</p>
+            <p>El acta establece la base del gobierno local que debía regir la justicia y el orden en el nuevo asentamiento conforme a las leyes del Imperio español. La importancia de estos nombramientos radica en que no solo otorgaban el poder a los primeros funcionarios de la ciudad, sino que también aseguraban que el gobierno de Santa Fe estuviera alineado con las ordenanzas de la Corona. Garay les otorgaba la facultad de ejercer los cargos en nombre del rey Felipe II y del gobernador Ortiz de Zárate, lo que daba legitimidad legal y administrativa a la ciudad desde sus primeros momentos.</p>
+            <p>Otro de los aspectos clave del acta es la distribución de las tierras y la planificación de la ciudad, que ya estaba delineada en un pergamino que Garay poseía. Este acto refleja una característica común de las fundaciones coloniales: la planificación de la ciudad de forma ordenada, con espacios destinados a viviendas, comercio y actividades públicas.</p>
+            <p class="mcn-fuente">Fuente: UNO Santa Fe, 3 de diciembre de 2024.</p>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="mcn-material-titulo">
+    <h2 class="mcn-titulo" id="mcn-material-titulo"><i class="mcn-barra"></i>Material didáctico y de consulta</h2>
+    <p class="mcn-intro">Fascículos sobre la historia constitucional de Santa Fe, para el aula o para leer en casa. Todos se descargan en PDF. Hay más publicaciones de los museos municipales en <a href="/capitalcultural/museos-y-salas/#ms-publicaciones-titulo">Museos y Salas</a>.</p>
+
+    <a class="mcn-destacado mcn-vidrio" href="/capitalcultural/wp-content/uploads/2024/06/aulaCiudadN18.pdf" target="_blank" rel="noopener">
+      <img src="/capitalcultural/wp-content/uploads/2026/11/mcn-material-aula-ciudad-18.jpg" alt="" loading="lazy" width="762" height="566">
+      <span class="mcn-destacado__texto">
+        <span class="mcn-numero">Aula Ciudad · Fascículo 18 · 2019</span>
+        <span class="mcn-destacado__titulo">Santa Fe, Ciudad de la Constitución</span>
+        <span class="mcn-archivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>PDF · 14,4 MB</span>
+      </span>
+    </a>
+
+    <h3 class="mcn-subtitulo" id="mcn-serie">El camino de la Constitución · 2010</h3>
+    <ol class="mcn-pubs" aria-labelledby="mcn-serie">
+      <li><a class="mcn-pub" href="/capitalcultural/wp-content/uploads/2024/06/fasciculo1.pdf" target="_blank" rel="noopener"><span class="mcn-pub__tapa"><img src="/capitalcultural/wp-content/uploads/2026/11/mcn-material-camino-constitucion-1.jpg" alt="" loading="lazy" width="361" height="566"></span><span class="mcn-numero">N.º 1</span><span class="mcn-pub__titulo">Santa Fe y los orígenes del Estado</span><span class="mcn-archivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>PDF · 1,9 MB</span></a></li>
+      <li><a class="mcn-pub" href="/capitalcultural/wp-content/uploads/2024/06/fasciculo2.pdf" target="_blank" rel="noopener"><span class="mcn-pub__tapa"><img src="/capitalcultural/wp-content/uploads/2026/11/mcn-material-camino-constitucion-2.jpg" alt="" loading="lazy" width="361" height="566"></span><span class="mcn-numero">N.º 2</span><span class="mcn-pub__titulo">La Plaza de Mayo y su contorno</span><span class="mcn-archivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>PDF · 2,0 MB</span></a></li>
+      <li><a class="mcn-pub" href="/capitalcultural/wp-content/uploads/2024/06/fasciculo3.pdf" target="_blank" rel="noopener"><span class="mcn-pub__tapa"><img src="/capitalcultural/wp-content/uploads/2026/11/mcn-material-camino-constitucion-3.jpg" alt="" loading="lazy" width="361" height="566"></span><span class="mcn-numero">N.º 3</span><span class="mcn-pub__titulo">La avenida del Brigadier</span><span class="mcn-archivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>PDF · 2,1 MB</span></a></li>
+      <li><a class="mcn-pub" href="/capitalcultural/wp-content/uploads/2024/06/fasciculo4.pdf" target="_blank" rel="noopener"><span class="mcn-pub__tapa"><img src="/capitalcultural/wp-content/uploads/2026/11/mcn-material-camino-constitucion-4.jpg" alt="" loading="lazy" width="361" height="566"></span><span class="mcn-numero">N.º 4</span><span class="mcn-pub__titulo">El sur y las primeras reformas</span><span class="mcn-archivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>PDF · 2,1 MB</span></a></li>
+      <li><a class="mcn-pub" href="/capitalcultural/wp-content/uploads/2024/06/fasciculo5.pdf" target="_blank" rel="noopener"><span class="mcn-pub__tapa"><img src="/capitalcultural/wp-content/uploads/2026/11/mcn-material-camino-constitucion-5.jpg" alt="" loading="lazy" width="361" height="566"></span><span class="mcn-numero">N.º 5</span><span class="mcn-pub__titulo">La Constitución entre siglos</span><span class="mcn-archivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>PDF · 1,7 MB</span></a></li>
+      <li><a class="mcn-pub" href="/capitalcultural/wp-content/uploads/2024/06/fasciculo6.pdf" target="_blank" rel="noopener"><span class="mcn-pub__tapa"><img src="/capitalcultural/wp-content/uploads/2026/11/mcn-material-camino-constitucion-6.jpg" alt="" loading="lazy" width="361" height="566"></span><span class="mcn-numero">N.º 6</span><span class="mcn-pub__titulo">La manzana de las reformas</span><span class="mcn-archivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>PDF · 1,2 MB</span></a></li>
+      <li><a class="mcn-pub" href="/capitalcultural/wp-content/uploads/2024/06/fasciculo7.pdf" target="_blank" rel="noopener"><span class="mcn-pub__tapa"><img src="/capitalcultural/wp-content/uploads/2026/11/mcn-material-camino-constitucion-7.jpg" alt="" loading="lazy" width="361" height="566"></span><span class="mcn-numero">N.º 7</span><span class="mcn-pub__titulo">Pasado y futuro en un parque cívico</span><span class="mcn-archivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>PDF · 1,3 MB</span></a></li>
+      <li><a class="mcn-pub" href="/capitalcultural/wp-content/uploads/2024/06/fasciculo8.pdf" target="_blank" rel="noopener"><span class="mcn-pub__tapa"><img src="/capitalcultural/wp-content/uploads/2026/11/mcn-material-camino-constitucion-8.jpg" alt="" loading="lazy" width="361" height="566"></span><span class="mcn-numero">N.º 8</span><span class="mcn-pub__titulo">Aula ciudad</span><span class="mcn-archivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>PDF · 1,5 MB</span></a></li>
+    </ol>
+  </section>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AudioObject",
+      "@id": "https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/museo-de-la-constitucion-nacional/#audio-acta-fundacional",
+      "name": "Transcripción del Acta Fundacional",
+      "description": "Lectura del acta original de fundación de Santa Fe, firmada por Juan de Garay el 15 de noviembre de 1573.",
+      "contentUrl": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/11/audio1.mp3",
+      "encodingFormat": "audio/mpeg",
+      "duration": "PT11M5S",
+      "inLanguage": "es-AR",
+      "isAccessibleForFree": true,
+      "accessibilityFeature": [
+        "transcript"
+      ],
+      "about": {
+        "@type": "CreativeWork",
+        "name": "Acta de fundación de Santa Fe",
+        "dateCreated": "1573-11-15",
+        "creator": {
+          "@type": "Person",
+          "name": "Juan de Garay"
+        }
+      },
+      "publisher": {
+        "@id": "https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/museo-de-la-constitucion-nacional/#lugar"
+      },
+      "isPartOf": {
+        "@id": "https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/museo-de-la-constitucion-nacional/"
+      },
+      "transcript": "Lectura del acta original de fundación de Santa Fe. Duración aproximada: ocho minutos. Primera página. Juan de Garay, capitán y justicia mayor en esta conquista y población del Paraná y Río de la Plata, digo que, en el nombre de la Santísima Trinidad y de la Virgen Santa María y de la universalidad de todos los santos, y en nombre de la Real Majestad del Rey Don Felipe, nuestro señor, y del ilustre señor Juan Ortiz de Zárate, gobernador, capitán general y alguacil mayor de todas las provincias del dicho Río de la Plata, y por virtud de los poderes que para ello tengo de Martín Suárez de Toledo, teniente gobernador que al presente reside en la ciudad de la Asunción, digo que, en dicho nombre y forma que digo tengo, fundo y asiento y nombro esta ciudad de Santa Fe en esta provincia de Calchines y Mocoretás. Por parecerme que en ella hay las partes y cosas que conviene para la perpetuación de dicha ciudad, de las aguas y la leña y pastos, pesquería y casas y tierras y estancias para los vecinos y moradores de ella, y repartirles como su majestad manda, y asiéntola y puéblola con aditamento de que todas las veces que pareciere o se hallare otro asiento más conveniente y provechoso para la perpetuidad, lo pueda hacer con acuerdo y parecer del cabildo y justicia que en esta dicha ciudad hubiere, como pareciere que al servicio de Dios y de su majestad más convenga. Y porque su majestad manda a los gobernadores y capitanes que así poblaren y fundaren nuevos pueblos y ciudades, les da poder y comisión para que puedan nombrar en su real nombre alcaldes y regidores para que tengan en justicia y buen gobierno y policía tales ciudades o pueblos. Así yo, en nombre de su majestad y del dicho señor gobernador, nombro y señalo por alcaldes a Juan de Espinosa y a Ortuño de Arbildo, y por regidores a Benito de Morales, a Hernando de Salas, a Mateo Gil y a Diego Ramírez y a Lázaro de Venialbo y a Juan de Santa Cruz. Y así, en nombre de su majestad y del dicho señor gobernador, les doy poder y facultad para que usen y ejerzan los dichos oficios de alcaldes y regidores en aquellas causas y cosas convenientes y a ellos tocantes, conforme a las ordenanzas que su majestad tiene hechas para las ciudades y pueblos de las Indias, para que usen así de alcaldes ordinarios como de la hermandad en todos los negocios a ellos tocantes. Y no obstante que su majestad, por sus reales provisiones, manda que sean cadañeros, así cumpliendo sus reales mandamientos, por tales los nombro y señalo; pero pareciéndome que la elección se ha de acostumbrar a hacer un día señalado, como es uso y costumbre en todas las ciudades y reinos de su majestad, digo que les doy poder y facultad Segunda página. en nombre de su majestad, para que ejerzan y usen los dichos oficios y cargos desde el día de la fecha de esta hasta el día de año nuevo que vendrá, que es el principio del año que vendrá de 1575. Y así mando y ordeno que aquel día, antes de misa, todos los años tengan de costumbre de juntarse en su cabildo los alcaldes y regidores con el escribano de cabildo y hacer su nombramiento y elección, como Dios mejor les diere a entender, en la manera y forma que se acostumbra en todos los reinos del Perú. Otrosí, mando que los alcaldes y regidores vayan conmigo y en el comedio de la plaza de esta ciudad me ayuden a alzar y enarbolar un palo por rollo para que allí, en nombre de su majestad y del señor gobernador Ortiz de Zárate, se pueda ejecutar la justicia en los delincuentes conforme a las leyes y ordenanzas reales. Otrosí, nombro y señalo por jurisdicción de esta ciudad: por la parte del camino del Paraguay hasta el cabo de los anegadizos chicos, y por el río abajo, camino de Buenos Aires, 25 leguas más abajo de Sancti Spíritu, y hacia las partes de Tucumán, 50 leguas la tierra adentro desde las barrancas de este río, y de la otra parte del río Paraná otras 50. Otrosí, mando que el asiento y repartimiento de los solares y casas de los vecinos de esta ciudad se edifiquen y asienten y se guarden conforme a la traza que tengo señalada en un pergamino. Que es hecho en este asiento y ciudad de Santa Fe, un domingo a 15 de noviembre de 1573 años. Otrosí, en la traza de esta ciudad tengo señalados dos solares para iglesia mayor, la cual nombro de la advocación de Todos los Santos. Testigos que a todo lo susodicho fueron presentes: Francisco de Sierra, maese de campo de la conquista, Antonio Tomás y Hernán Sánchez. Fecha día, mes y año. Juan de Garay. Por mandamiento del señor capitán, Pedro de Espinosa, escribano nombrado por la justicia. Por testigo, Francisco de Sierra. Por testigo, Antonio Tomás. Por testigo, Hernán Sánchez. Y luego el señor capitán mandó llamar a las personas en este nombramiento nombradas y señaladas como alcaldes y regidores, y les tomó juramento en forma por Dios y por Santa María y por la señal de la cruz que usarían bien y fielmente sus oficios en todo aquello que Dios les diere a entender. Y ellos así lo juraron y prometieron, poniendo sus manos en la cruz, en presencia de mí, el escribano, y testigos de suso escritos. Tercera página. Y luego el señor capitán les entregó las varas a los señores alcaldes en nombre de su majestad y del muy ilustre señor Juan Ortiz de Zárate, gobernador y capitán general y alguacil mayor de estas provincias y gobernación del Río de la Plata. Y ellos dijeron que así lo recibían y recibieron, y de todo lo susodicho yo, el dicho escribano, doy fe. Testigos que se hallaron presentes: Francisco de Sierra, maestro de campo de la conquista, y Antonio Tomás y Hernán Sánchez. Y los dichos señores alcaldes y regidores lo firmaron de sus nombres; yo, el dicho escribano, firmé por mí y a ruego de Mateo Gil, regidor, porque dijo que no sabía firmar. Hecha en esta ciudad de Santa Fe, un domingo a 15 días del mes de noviembre de 1573. Juan de Espinosa. Ortuño de Arbildo. Benito de Morales. Hernando de Salas. Diego Ramírez. Lázaro de Venialbo. Juan de Santa Cruz. Pedro de Espinosa, escribano nombrado. Y luego, en presencia de mí, el escribano, el señor capitán, con los dichos señores alcaldes y regidores, enarboló en el comedio de la plaza de esta ciudad un palo por rollo y mandó que, so pena de muerte, ninguno sea osado de quitarle ni mudarle de allí sin su licencia o de otra justicia de su majestad o del ilustre señor Juan Ortiz de Zárate, gobernador de estas provincias por su majestad. Hecho día, mes y año susodicho. Testigos: los susodichos. Y yo, el dicho escribano, doy fe que pasó ante mí. Francisco de Sierra, Antonio Tomás y Hernán Sánchez. Pedro de Espinosa, escribano nombrado. Otrosí, señalo y nombro y doy para el ejido de esta ciudad, yendo camino de los Chupiacas, por este río arriba, hasta donde hace una vuelta redonda la barranca de este río; y por la parte de los Calchines, hasta donde está un algarrobo sobre la barranca de una laguna que hace un anegadizo que está junto a esta dicha ciudad, que es hasta donde empieza mi heredad de labor que tengo señalada y tomada para mí. Esto se entiende que ha de ser medido por la tierra firme; y por la tierra adentro, hacia la parte del Salado, señalo y nombro por ejido hasta una legua de aquí. Y todo esto se entiende que, dentro de este ejido y alrededor de esta dicha ciudad, tengo señalados y he señalado cuadras y solares para los vecinos y pobladores de esta dicha ciudad que en ella están y vinieren a servir a su majestad, lo cual dejo libre y desembarazado para que yo lo pueda dar y señalar en nombre de su majestad y del dicho señor gobernador. Que es hecha día, mes y año susodicho. Juan de Garay. Pedro de Espinosa, escribano público. Cuarta página. Hecho y sacado, corregido y concertado fue este testimonio con el original que está en mi poder, a pedimento de la parte del licenciado Juan Torres de Vera y Aragón, para presentarlo en el Consejo Real de Indias. Y por mandado del señor general Juan de Garay, teniente de gobernador y capitán general, justicia mayor de la provincia del Río de la Plata, lo hice sacar y escribir por mí, el presente escribano, siendo testigos Alonso Fernández Romo y Pedro de Espinosa, vecinos de la ciudad. Que es hecho en esta ciudad de Santa Fe, postrero de enero de 1583 años. Juan de Garay. En fe de lo cual, y en testimonio de verdad, hice aquí mi firma, que es a tal. Fuente: Actas del Cabildo de Santa Fe."
+    },
+    {
+      "@type": "AudioObject",
+      "@id": "https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/museo-de-la-constitucion-nacional/#audio-copia-acta",
+      "name": "El objeto exhibido: copia de alta calidad del Acta Fundacional",
+      "description": "Descripción de la copia del acta de fundación de Santa Fe que se exhibe en el Museo de la Constitución Nacional.",
+      "contentUrl": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/11/audio2.mp3",
+      "encodingFormat": "audio/mpeg",
+      "duration": "PT3M9S",
+      "inLanguage": "es-AR",
+      "isAccessibleForFree": true,
+      "accessibilityFeature": [
+        "transcript"
+      ],
+      "about": {
+        "@type": "CreativeWork",
+        "name": "Acta de fundación de Santa Fe",
+        "dateCreated": "1573-11-15",
+        "creator": {
+          "@type": "Person",
+          "name": "Juan de Garay"
+        }
+      },
+      "publisher": {
+        "@id": "https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/museo-de-la-constitucion-nacional/#lugar"
+      },
+      "isPartOf": {
+        "@id": "https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/museo-de-la-constitucion-nacional/"
+      },
+      "transcript": "Acta fundacional de Santa Fe. En esta sala se exhibe una copia de alta calidad del acta de fundación firmada por Juan de Garay, capitán y justicia mayor, el 15 de noviembre de 1573, en las barrancas del río de los Quiloazas, conocido como San Javier, en lo que hoy es Cayastá. Fue redactada el 15 de noviembre de 1573 por mano del escribano público Pedro de Espinosa, nombrado por la justicia en el acto fundacional de Juan de Garay. Está compuesta por cuatro páginas blancas dispuestas en pares sobre un fondo gris y enmarcadas en un cuadro rectangular de marco dorado. Está escrita en cursiva procesal o cortesana, propia de los escribanos reales y públicos del Imperio español en el siglo XVI. Esta letra se caracteriza por sus trazos rápidos, ligaduras continuas entre letras, abreviaturas frecuentes y un estilo fluido pero complejo, que para su lectura requiere especialización. En el acta original, Garay no solo formaliza el nacimiento de la ciudad, sino que también se erige como la máxima autoridad en la región, legitimada por el poder real y por los poderes otorgados por el gobernador Juan Ortiz de Zárate, que en ese momento ejercía el mando sobre las provincias del Río de la Plata. Uno de los elementos más significativos del acta es el nombramiento de los primeros alcaldes y regidores de la ciudad. Garay designa a Juan de Espinosa y Ortuño de Arbildo como alcaldes, y a Benito de Morales, Hernando de Salas, Mateo Gil, Diego Ramírez, Lázaro de Venialbo y Juan de Santa Cruz como regidores. Regidor era el término utilizado en ese tiempo para nombrar a quien gobernaba o dirigía. El acta establece la base del gobierno local que debía regir la justicia y el orden en el nuevo asentamiento conforme a las leyes del Imperio español. La importancia de estos nombramientos radica en que no solo otorgaban el poder a los primeros funcionarios de la ciudad, sino que también aseguraban que el gobierno de Santa Fe estuviera alineado con las ordenanzas de la Corona. Garay les otorgaba la facultad de ejercer los cargos en nombre del rey Felipe II y del gobernador Ortiz de Zárate, lo que daba legitimidad legal y administrativa a la ciudad desde sus primeros momentos. Otro de los aspectos clave del acta es la distribución de las tierras y la planificación de la ciudad, que ya estaba delineada en un pergamino que Garay poseía. Este acto refleja una característica común de las fundaciones coloniales: la planificación de la ciudad de forma ordenada, con espacios destinados a viviendas, comercio y actividades públicas. Fuente: UNO Santa Fe, 3 de diciembre de 2024."
+    },
+    {
+      "@type": "LearningResource",
+      "name": "Aula Ciudad 18: Santa Fe, Ciudad de la Constitución",
+      "url": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2024/06/aulaCiudadN18.pdf",
+      "encodingFormat": "application/pdf",
+      "datePublished": "2019",
+      "inLanguage": "es-AR",
+      "isAccessibleForFree": true,
+      "learningResourceType": "Fascículo",
+      "educationalUse": "Material didáctico",
+      "publisher": {
+        "@id": "https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/museo-de-la-constitucion-nacional/#lugar"
+      }
+    },
+    {
+      "@type": "LearningResource",
+      "name": "Santa Fe y los orígenes del Estado",
+      "url": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2024/06/fasciculo1.pdf",
+      "encodingFormat": "application/pdf",
+      "datePublished": "2010",
+      "inLanguage": "es-AR",
+      "isAccessibleForFree": true,
+      "learningResourceType": "Fascículo",
+      "educationalUse": "Material didáctico",
+      "publisher": {
+        "@id": "https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/museo-de-la-constitucion-nacional/#lugar"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "El camino de la Constitución"
+      },
+      "position": 1
+    },
+    {
+      "@type": "LearningResource",
+      "name": "La Plaza de Mayo y su contorno",
+      "url": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2024/06/fasciculo2.pdf",
+      "encodingFormat": "application/pdf",
+      "datePublished": "2010",
+      "inLanguage": "es-AR",
+      "isAccessibleForFree": true,
+      "learningResourceType": "Fascículo",
+      "educationalUse": "Material didáctico",
+      "publisher": {
+        "@id": "https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/museo-de-la-constitucion-nacional/#lugar"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "El camino de la Constitución"
+      },
+      "position": 2
+    },
+    {
+      "@type": "LearningResource",
+      "name": "La avenida del Brigadier",
+      "url": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2024/06/fasciculo3.pdf",
+      "encodingFormat": "application/pdf",
+      "datePublished": "2010",
+      "inLanguage": "es-AR",
+      "isAccessibleForFree": true,
+      "learningResourceType": "Fascículo",
+      "educationalUse": "Material didáctico",
+      "publisher": {
+        "@id": "https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/museo-de-la-constitucion-nacional/#lugar"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "El camino de la Constitución"
+      },
+      "position": 3
+    },
+    {
+      "@type": "LearningResource",
+      "name": "El sur y las primeras reformas",
+      "url": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2024/06/fasciculo4.pdf",
+      "encodingFormat": "application/pdf",
+      "datePublished": "2010",
+      "inLanguage": "es-AR",
+      "isAccessibleForFree": true,
+      "learningResourceType": "Fascículo",
+      "educationalUse": "Material didáctico",
+      "publisher": {
+        "@id": "https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/museo-de-la-constitucion-nacional/#lugar"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "El camino de la Constitución"
+      },
+      "position": 4
+    },
+    {
+      "@type": "LearningResource",
+      "name": "La Constitución entre siglos",
+      "url": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2024/06/fasciculo5.pdf",
+      "encodingFormat": "application/pdf",
+      "datePublished": "2010",
+      "inLanguage": "es-AR",
+      "isAccessibleForFree": true,
+      "learningResourceType": "Fascículo",
+      "educationalUse": "Material didáctico",
+      "publisher": {
+        "@id": "https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/museo-de-la-constitucion-nacional/#lugar"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "El camino de la Constitución"
+      },
+      "position": 5
+    },
+    {
+      "@type": "LearningResource",
+      "name": "La manzana de las reformas",
+      "url": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2024/06/fasciculo6.pdf",
+      "encodingFormat": "application/pdf",
+      "datePublished": "2010",
+      "inLanguage": "es-AR",
+      "isAccessibleForFree": true,
+      "learningResourceType": "Fascículo",
+      "educationalUse": "Material didáctico",
+      "publisher": {
+        "@id": "https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/museo-de-la-constitucion-nacional/#lugar"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "El camino de la Constitución"
+      },
+      "position": 6
+    },
+    {
+      "@type": "LearningResource",
+      "name": "Pasado y futuro en un parque cívico",
+      "url": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2024/06/fasciculo7.pdf",
+      "encodingFormat": "application/pdf",
+      "datePublished": "2010",
+      "inLanguage": "es-AR",
+      "isAccessibleForFree": true,
+      "learningResourceType": "Fascículo",
+      "educationalUse": "Material didáctico",
+      "publisher": {
+        "@id": "https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/museo-de-la-constitucion-nacional/#lugar"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "El camino de la Constitución"
+      },
+      "position": 7
+    },
+    {
+      "@type": "LearningResource",
+      "name": "Aula ciudad",
+      "url": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2024/06/fasciculo8.pdf",
+      "encodingFormat": "application/pdf",
+      "datePublished": "2010",
+      "inLanguage": "es-AR",
+      "isAccessibleForFree": true,
+      "learningResourceType": "Fascículo",
+      "educationalUse": "Material didáctico",
+      "publisher": {
+        "@id": "https://www.santafeciudad.gov.ar/capitalcultural/museos-y-salas/museo-de-la-constitucion-nacional/#lugar"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "El camino de la Constitución"
+      },
+      "position": 8
+    }
+  ]
+}
+</script>
