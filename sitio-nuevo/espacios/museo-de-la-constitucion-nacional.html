@@ -34,19 +34,19 @@
     background: var(--rojo); transform: skewX(var(--inclinacion));
   }
   #me .me-titulo {
-    display: flex; align-items: baseline; gap: 0 .6rem;
+    display: flex; align-items: baseline; gap: 0 9.6px;
     margin-bottom: clamp(14px, 2vw, 20px);
-    font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
+    font-size: clamp(1.4em, 2.6vw, 1.9em); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
   }
   #me .me-titulo .me-barra { align-self: center; margin-right: .2em; }
 
   #me .me-grilla { display: grid; gap: clamp(40px, 6vw, 72px); }
   #me .me-texto {
-    display: grid; gap: 1rem; max-width: 760px; margin-inline: auto;
-    font-size: 1.05rem; text-align: justify; text-align-last: left;
+    display: grid; gap: 16px; max-width: 760px; margin-inline: auto;
+    font-size: 1.05em; text-align: justify; text-align-last: left;
     -webkit-hyphens: auto; hyphens: auto;
   }
-  #me .me-lead { font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 600; line-height: 1.45; }
+  #me .me-lead { font-size: clamp(17.6px, 1.8vw, 20.8px); font-weight: 600; line-height: 1.45; }
 
   #me .me-visita {
     display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
@@ -60,18 +60,18 @@
       0 14px 30px -16px rgba(0, 39, 81, .3),
       inset 0 1px 0 rgba(255, 255, 255, .9);
   }
-  #me .me-datos { display: grid; gap: 1rem; }
+  #me .me-datos { display: grid; gap: 1em; }
   #me .me-visita--solo { grid-template-columns: minmax(0, 1fr); }
-  #me .me-datos dt { font-size: .78rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--gris-75); }
-  #me .me-datos dd { font-size: 1.02rem; }
+  #me .me-datos dt { font-size: .78em; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--gris-75); }
+  #me .me-datos dd { font-size: 1.02em; }
 
-  #me .me-mapa { display: grid; gap: .6rem; }
+  #me .me-mapa { display: grid; gap: .6em; }
   #me .me-mapa__lienzo {
     position: relative; overflow: hidden; width: 100%; aspect-ratio: 4 / 3;
     border-radius: 6px; background: #f4f4f3;
   }
-  #me .me-mapa__aviso { position: absolute; inset: 0; display: grid; place-content: center; padding: 1rem; text-align: center; color: var(--gris-75); }
-  #me .me-mapa__enlaces { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .9rem; }
+  #me .me-mapa__aviso { position: absolute; inset: 0; display: grid; place-content: center; padding: 16px; text-align: center; color: var(--gris-75); }
+  #me .me-mapa__enlaces { display: flex; flex-wrap: wrap; gap: 6.4px 19.2px; font-size: .9em; }
   #me .me-punto { display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--rojo); box-shadow: 0 0 0 3px #fff, 0 3px 10px rgba(0, 0, 0, .35); }
   #me .maplibregl-ctrl-group { overflow: hidden; border: 1px solid var(--gris-20); border-radius: 6px; background: #fff; box-shadow: 0 6px 18px rgba(0, 39, 81, .16); }
   #me .maplibregl-ctrl-group button, #me .maplibregl-ctrl-group button:focus {
@@ -79,12 +79,12 @@
     border: 0; border-radius: 0; background-color: transparent; box-shadow: none;
   }
   #me .maplibregl-ctrl-group button + button { border-top: 1px solid var(--gris-20); }
-  #me .maplibregl-ctrl-attrib { background: rgba(255, 255, 255, .85); color: var(--gris-75); font-family: inherit; font-size: .72rem; }
+  #me .maplibregl-ctrl-attrib { background: rgba(255, 255, 255, .85); color: var(--gris-75); font-family: inherit; font-size: 11.52px; }
   #me .maplibregl-ctrl-attrib a { color: var(--azul); text-decoration: none; }
   #me .maplibregl-ctrl-attrib-button, #me .maplibregl-ctrl-attrib-button:hover, #me .maplibregl-ctrl-attrib-button:focus {
     min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 6px; background-color: transparent; box-shadow: none;
   }
-  #me .maplibregl-cooperative-gesture-screen { background: rgba(4, 22, 44, .72); color: #fff; font-family: inherit; font-size: .95rem; font-weight: 600; }
+  #me .maplibregl-cooperative-gesture-screen { background: rgba(4, 22, 44, .72); color: #fff; font-family: inherit; font-size: 15.2px; font-weight: 600; }
 
   #me .me-propuestas .me-titulo { margin-bottom: 24px; }
 

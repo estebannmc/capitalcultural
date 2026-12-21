@@ -33,12 +33,12 @@
     background: var(--rojo); transform: skewX(var(--inclinacion));
   }
   #pl .pl-titulo {
-    display: flex; align-items: baseline; gap: 0 .6rem;
+    display: flex; align-items: baseline; gap: 0 9.6px;
     margin-bottom: clamp(20px, 3vw, 28px);
-    font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
+    font-size: clamp(1.4em, 2.6vw, 1.9em); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
   }
   #pl .pl-titulo .pl-barra { align-self: center; margin-right: .2em; }
-  #pl .pl-etiqueta { font-size: .78rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--gris-75); }
+  #pl .pl-etiqueta { font-size: .78em; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--gris-75); }
 
   #pl .pl-grilla { display: grid; gap: clamp(64px, 9vw, 112px); }
 
@@ -58,49 +58,49 @@
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
     gap: 16px clamp(16px, 3vw, 40px); align-items: end; margin-bottom: clamp(28px, 4vw, 40px);
   }
-  #pl .pl-cabeza .pl-titulo { margin-bottom: .4rem; }
-  #pl .pl-cabeza p { font-size: 1.05rem; }
+  #pl .pl-cabeza .pl-titulo { margin-bottom: 6.4px; }
+  #pl .pl-cabeza p { font-size: 1.05em; }
   #pl .pl-cabeza .cb-btn { width: 100%; min-height: 64px; }
 
   #pl .pl-obras { display: grid; gap: clamp(16px, 2vw, 24px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #pl .pl-obra { display: grid; align-content: start; gap: .35rem; padding: clamp(18px, 2.6vw, 28px); }
-  #pl .pl-obra__titulo { font-size: 1.3rem; font-weight: 700; line-height: 1.25; }
+  #pl .pl-obra { display: grid; align-content: start; gap: .35em; padding: clamp(18px, 2.6vw, 28px); }
+  #pl .pl-obra__titulo { font-size: 1.3em; font-weight: 700; line-height: 1.25; }
   #pl .pl-obra__autor { font-weight: 600; }
-  #pl .pl-obra__resena { margin-top: .4rem; color: var(--gris-75); }
+  #pl .pl-obra__resena { margin-top: 6.4px; color: var(--gris-75); }
 
   #pl .pl-ganadora {
     grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: .35rem clamp(24px, 4vw, 48px);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: .35em clamp(24px, 4vw, 48px);
     padding: clamp(24px, 4vw, 40px) clamp(24px, 4vw, 40px) clamp(32px, 4vw, 44px);
     border-radius: 8px; background: var(--azul); color: #fff;
     box-shadow: 0 18px 36px -18px rgba(0, 39, 81, .7);
   }
   #pl .pl-ganadora > * { grid-column: 1; }
   #pl .pl-ganadora .pl-etiqueta { color: var(--celeste); }
-  #pl .pl-ganadora .pl-obra__titulo { font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.12; letter-spacing: -.01em; }
-  #pl .pl-ganadora .pl-obra__autor { font-size: 1.1rem; }
+  #pl .pl-ganadora .pl-obra__titulo { font-size: clamp(1.6em, 3.4vw, 2.3em); line-height: 1.12; letter-spacing: -.01em; }
+  #pl .pl-ganadora .pl-obra__autor { font-size: 1.1em; }
   #pl .pl-ganadora .pl-obra__resena {
     grid-column: 2; grid-row: 1 / span 4; align-self: center; margin: 0;
     padding-left: clamp(16px, 2.4vw, 28px); border-left: 3px solid var(--rojo);
-    font-size: 1.05rem; line-height: 1.55; color: #fff;
+    font-size: 1.05em; line-height: 1.55; color: #fff;
   }
-  #pl .pl-premio { margin-top: .6rem; font-size: .95rem; color: rgba(255, 255, 255, .85); }
+  #pl .pl-premio { margin-top: 9.6px; font-size: .95em; color: rgba(255, 255, 255, .85); }
   #pl .pl-premio strong { color: #fff; }
 
   /* Jurado */
   #pl .pl-jurado { display: grid; gap: 24px clamp(20px, 3vw, 32px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  #pl .pl-jurado li { padding-top: .8rem; border-top: 2px solid var(--azul); }
+  #pl .pl-jurado li { padding-top: .8em; border-top: 2px solid var(--azul); }
   #pl .pl-jurado__nombre { display: block; font-weight: 700; line-height: 1.3; }
-  #pl .pl-jurado__rol { display: block; margin-top: .2rem; font-size: .92rem; line-height: 1.45; color: var(--gris-75); }
+  #pl .pl-jurado__rol { display: block; margin-top: 3.2px; font-size: .92em; line-height: 1.45; color: var(--gris-75); }
 
   /* Documentos */
   #pl .pl-docs { display: grid; gap: clamp(14px, 2vw, 20px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #pl .pl-doc {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem;
-    height: 100%; padding: 1rem 1rem 1rem 1.2rem; transition: transform .3s var(--curva);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1em;
+    height: 100%; padding: 1em 1em 1em 1.2em; transition: transform .3s var(--curva);
   }
-  #pl .pl-doc__nombre { display: block; font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
-  #pl .pl-doc__texto { display: block; margin-top: .15rem; font-size: .92rem; line-height: 1.4; color: var(--gris-75); }
+  #pl .pl-doc__nombre { display: block; font-size: 1.05em; font-weight: 700; line-height: 1.3; }
+  #pl .pl-doc__texto { display: block; margin-top: 2.4px; font-size: .92em; line-height: 1.4; color: var(--gris-75); }
   #pl .pl-flecha { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 6px; background: var(--azul); color: #fff; }
   #pl .pl-flecha svg { width: 18px; height: 18px; transition: transform .3s var(--curva); }
   @media (hover: hover) {
@@ -111,7 +111,7 @@
 
   @media (max-width: 860px) {
     #pl .pl-cabeza, #pl .pl-ganadora, #pl .pl-docs { grid-template-columns: minmax(0, 1fr); }
-    #pl .pl-ganadora .pl-obra__resena { grid-column: 1; grid-row: auto; margin-top: .75rem; }
+    #pl .pl-ganadora .pl-obra__resena { grid-column: 1; grid-row: auto; margin-top: 12px; }
   }
   @media (max-width: 640px) {
     #pl .pl-obras, #pl .pl-jurado { grid-template-columns: minmax(0, 1fr); }

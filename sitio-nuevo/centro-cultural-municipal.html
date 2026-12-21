@@ -24,28 +24,28 @@
 
   #cm .cm-grilla { display: grid; gap: clamp(40px, 6vw, 72px); }
   #cm .cm-texto {
-    display: grid; gap: 1rem; max-width: 760px; margin-inline: auto;
-    font-size: 1.05rem; text-align: justify; text-align-last: left;
+    display: grid; gap: 16px; max-width: 760px; margin-inline: auto;
+    font-size: 1.05em; text-align: justify; text-align-last: left;
     -webkit-hyphens: auto; hyphens: auto;
   }
-  #cm .cm-lead { font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 600; line-height: 1.45; }
+  #cm .cm-lead { font-size: clamp(17.6px, 1.8vw, 20.8px); font-weight: 600; line-height: 1.45; }
 
   #cm .cm-barra {
     display: inline-block; flex: none; width: .2em; height: .78em;
     background: var(--rojo); transform: skewX(var(--inclinacion));
   }
   #cm .cm-titulo {
-    display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .6rem;
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 9.6px;
     margin-bottom: clamp(18px, 3vw, 28px);
-    font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
+    font-size: clamp(1.4em, 2.6vw, 1.9em); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
   }
   #cm .cm-titulo .cm-barra { align-self: center; margin-right: .2em; }
 
   #cm .cm-espacios { display: grid; gap: clamp(12px, 1.6vw, 18px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #cm .cm-fila {
     position: relative; isolation: isolate;
-    display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; align-items: center; gap: 1.1rem;
-    padding: .7rem 1.1rem .7rem .7rem; border-radius: 8px;
+    display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; align-items: center; gap: 1.1em;
+    padding: .7em 1.1em .7em .7em; border-radius: 8px;
     background: linear-gradient(160deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .56));
     -webkit-backdrop-filter: blur(16px) saturate(160%);
             backdrop-filter: blur(16px) saturate(160%);
@@ -58,8 +58,8 @@
   }
   #cm .cm-fila:hover { color: var(--azul); }
   #cm .cm-fila img { width: 120px; height: 92px; object-fit: cover; border-radius: 6px; background: var(--gris-20); }
-  #cm .cm-fila__titulo { display: block; font-size: 1.15rem; font-weight: 700; line-height: 1.2; }
-  #cm .cm-fila__texto { display: block; margin-top: .25rem; font-size: .92rem; line-height: 1.4; color: var(--gris-75); }
+  #cm .cm-fila__titulo { display: block; font-size: 1.15em; font-weight: 700; line-height: 1.2; }
+  #cm .cm-fila__texto { display: block; margin-top: 4px; font-size: .92em; line-height: 1.4; color: var(--gris-75); }
   #cm .cm-fila__flecha {
     display: grid; place-items: center; width: 40px; height: 40px; border-radius: 6px;
     background: var(--azul); color: #fff;
@@ -74,10 +74,10 @@
     #cm .cm-fila {
       grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr;
       align-items: start; height: 100%;
-      padding: .7rem .7rem 1rem;
+      padding: .7em .7em 1em;
     }
     #cm .cm-fila img { grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 16 / 9; }
-    #cm .cm-fila > span:nth-child(2) { padding-left: .35rem; }
+    #cm .cm-fila > span:nth-child(2) { padding-left: .35em; }
     #cm .cm-fila__flecha { align-self: end; }
   }
   @media (min-width: 861px) and (hover: hover) {
@@ -87,7 +87,7 @@
     #cm .cm-espacios { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 480px) {
-    #cm .cm-fila { grid-template-columns: 84px minmax(0, 1fr); gap: .85rem; }
+    #cm .cm-fila { grid-template-columns: 84px minmax(0, 1fr); gap: .85em; }
     #cm .cm-fila img { width: 84px; height: 72px; }
     #cm .cm-fila__flecha { display: none; }
   }
