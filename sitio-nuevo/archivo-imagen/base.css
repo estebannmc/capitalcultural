@@ -35,13 +35,13 @@
     background: var(--rojo); transform: skewX(var(--inclinacion));
   }
   #ai .ai-titulo {
-    display: flex; align-items: baseline; gap: 0 .6rem;
+    display: flex; align-items: baseline; gap: 0 9.6px;
     margin-bottom: clamp(20px, 3vw, 28px);
-    font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
+    font-size: clamp(22.4px, 2.6vw, 30.4px); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
   }
   #ai .ai-titulo .ai-barra { align-self: center; margin-right: .2em; }
-  #ai .ai-intro { max-width: 760px; margin: -.5rem 0 clamp(20px, 3vw, 28px); color: var(--gris-75); }
-  #ai .ai-etiqueta { display: block; font-size: .78rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--gris-75); }
+  #ai .ai-intro { max-width: 760px; margin: -.5em 0 clamp(20px, 3vw, 28px); color: var(--gris-75); }
+  #ai .ai-etiqueta { display: block; font-size: .78em; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--gris-75); }
 
   #ai .ai-vidrio {
     border-radius: 8px;
@@ -58,17 +58,17 @@
 
   /* Presentación: texto y, al costado, foto o ficha */
   #ai .ai-cabeza { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px clamp(28px, 5vw, 64px); align-items: start; }
-  #ai .ai-texto { display: grid; gap: 1rem; max-width: 760px; font-size: 1.05rem; }
-  #ai .ai-lead { font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 600; line-height: 1.45; }
-  #ai .ai-texto .cb-btn { justify-self: start; min-height: 64px; margin-top: .5rem; }
+  #ai .ai-texto { display: grid; gap: 16px; max-width: 760px; font-size: 1.05em; }
+  #ai .ai-lead { font-size: clamp(17.6px, 1.8vw, 20.8px); font-weight: 600; line-height: 1.45; }
+  #ai .ai-texto .cb-btn { justify-self: start; min-height: 64px; margin-top: 8px; }
   #ai .ai-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: var(--gris-20); box-shadow: 0 14px 30px -16px rgba(0, 39, 81, .4); }
-  #ai .ai-foto figcaption { margin-top: .6rem; font-size: .88rem; line-height: 1.45; color: var(--gris-75); }
+  #ai .ai-foto figcaption { margin-top: 9.6px; font-size: .88em; line-height: 1.45; color: var(--gris-75); }
 
   /* Ficha */
-  #ai .ai-ficha { display: grid; gap: .9rem; padding: clamp(20px, 2.6vw, 28px); }
-  #ai .ai-ficha div { display: grid; gap: .15rem; padding-top: .9rem; border-top: 1px solid rgba(0, 39, 81, .12); }
+  #ai .ai-ficha { display: grid; gap: .9em; padding: clamp(20px, 2.6vw, 28px); }
+  #ai .ai-ficha div { display: grid; gap: .15em; padding-top: .9em; border-top: 1px solid rgba(0, 39, 81, .12); }
   #ai .ai-ficha div:first-child { padding-top: 0; border-top: 0; }
-  #ai .ai-ficha dt { font-size: .78rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--gris-75); }
+  #ai .ai-ficha dt { font-size: .78em; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--gris-75); }
   #ai .ai-ficha dd { font-weight: 600; line-height: 1.45; }
 
   /* Video que carga YouTube recién al tocar play */
@@ -86,18 +86,18 @@
   /* Datos destacados */
   #ai .ai-datos { display: grid; gap: clamp(16px, 2vw, 24px); grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
   #ai .ai-dato { padding: clamp(20px, 2.6vw, 26px); }
-  #ai .ai-dato h3 { display: flex; align-items: center; gap: .55rem; margin-bottom: .45rem; font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
+  #ai .ai-dato h3 { display: flex; align-items: center; gap: 8.8px; margin-bottom: 7.2px; font-size: 1.1em; font-weight: 700; line-height: 1.3; }
   #ai .ai-dato h3 .ai-barra { height: .9em; }
-  #ai .ai-dato p { font-size: .95rem; line-height: 1.55; color: var(--gris-75); }
+  #ai .ai-dato p { font-size: .95em; line-height: 1.55; color: var(--gris-75); }
 
   /* Enlaces en fila */
   #ai .ai-filas { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #ai .ai-fila {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem;
-    height: 100%; padding: 1rem 1rem 1rem 1.2rem; transition: transform .3s var(--curva);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1em;
+    height: 100%; padding: 1em 1em 1em 1.2em; transition: transform .3s var(--curva);
   }
-  #ai .ai-fila__nombre { display: block; font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
-  #ai .ai-fila__texto { display: block; margin-top: .15rem; font-size: .92rem; line-height: 1.4; color: var(--gris-75); }
+  #ai .ai-fila__nombre { display: block; font-size: 1.05em; font-weight: 700; line-height: 1.3; }
+  #ai .ai-fila__texto { display: block; margin-top: 2.4px; font-size: .92em; line-height: 1.4; color: var(--gris-75); }
   @media (hover: hover) {
     #ai .ai-fila:hover { transform: translateX(4px); }
     #ai .ai-fila:hover .ai-fila__nombre { text-decoration: underline; text-decoration-color: var(--rojo); text-underline-offset: .2em; }
@@ -108,12 +108,12 @@
 
   /* Tarjetas con foto */
   #ai .ai-tarjetas { display: grid; gap: clamp(16px, 2vw, 24px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  #ai .ai-tarjeta { display: grid; grid-template-rows: auto 1fr; height: 100%; padding: .6rem; transition: transform .3s var(--curva); }
+  #ai .ai-tarjeta { display: grid; grid-template-rows: auto 1fr; height: 100%; padding: .6em; transition: transform .3s var(--curva); }
   #ai .ai-tarjeta img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--gris-20); }
-  #ai .ai-tarjeta__cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; gap: .3rem 1rem; padding: .9rem .4rem .35rem .5rem; }
+  #ai .ai-tarjeta__cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; gap: .3em 1em; padding: .9em .4em .35em .5em; }
   #ai .ai-tarjeta__cuerpo > :not(.ai-flecha) { grid-column: 1; }
-  #ai .ai-tarjeta__nombre { font-size: 1.15rem; font-weight: 700; line-height: 1.25; }
-  #ai .ai-tarjeta__texto { font-size: .92rem; line-height: 1.45; color: var(--gris-75); }
+  #ai .ai-tarjeta__nombre { font-size: 1.15em; font-weight: 700; line-height: 1.25; }
+  #ai .ai-tarjeta__texto { font-size: .92em; line-height: 1.45; color: var(--gris-75); }
   #ai .ai-tarjeta .ai-flecha { grid-column: 2; grid-row: 1 / -1; align-self: end; }
   @media (hover: hover) {
     #ai .ai-tarjeta:hover { transform: translateY(-4px); }

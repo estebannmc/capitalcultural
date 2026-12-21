@@ -28,20 +28,20 @@
     background: var(--rojo); transform: skewX(var(--inclinacion));
   }
   #an .an-titulo {
-    display: flex; align-items: baseline; gap: 0 .6rem;
+    display: flex; align-items: baseline; gap: 0 9.6px;
     margin-bottom: clamp(14px, 2vw, 20px);
-    font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
+    font-size: clamp(1.4em, 2.6vw, 1.9em); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
   }
   #an .an-titulo .an-barra { align-self: center; margin-right: .2em; }
 
   #an .an-grilla { display: grid; gap: clamp(40px, 6vw, 72px); }
   #an .an-texto {
-    display: grid; gap: 1rem; max-width: 760px; margin-inline: auto;
-    font-size: 1.05rem; text-align: justify; text-align-last: left;
+    display: grid; gap: 16px; max-width: 760px; margin-inline: auto;
+    font-size: 1.05em; text-align: justify; text-align-last: left;
     -webkit-hyphens: auto; hyphens: auto;
   }
-  #an .an-lead { font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 600; line-height: 1.45; }
-  #an .an-accesos { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1rem; }
+  #an .an-lead { font-size: clamp(17.6px, 1.8vw, 20.8px); font-weight: 600; line-height: 1.45; }
+  #an .an-accesos { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 16px; }
 
   #an .an-vidrio {
     border-radius: 8px;
@@ -59,19 +59,19 @@
     gap: clamp(24px, 4vw, 48px); align-items: center;
     padding: clamp(18px, 3vw, 32px);
   }
-  #an .an-datos { display: grid; gap: 1rem; }
-  #an .an-datos dt { font-size: .78rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--gris-75); }
-  #an .an-datos dd { font-size: 1.05rem; }
+  #an .an-datos { display: grid; gap: 1em; }
+  #an .an-datos dt { font-size: .78em; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--gris-75); }
+  #an .an-datos dd { font-size: 1.05em; }
   #an .an-foto { overflow: hidden; border-radius: 6px; background: var(--gris-20); }
   #an .an-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 
   #an .an-tarjetas { display: grid; gap: clamp(12px, 1.6vw, 18px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #an .an-tarjeta { padding: clamp(18px, 2.4vw, 26px); }
-  #an .an-tarjeta .an-titulo { font-size: 1.25rem; margin-bottom: .6rem; }
+  #an .an-tarjeta .an-titulo { font-size: 1.25em; margin-bottom: 9.6px; }
   #an .an-tarjeta p { line-height: 1.5; }
 
   #an .an-autoridades { max-width: 760px; }
-  #an .an-autoridades dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .5rem 1.5rem; }
+  #an .an-autoridades dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .5em 1.5em; }
   #an .an-autoridades dt { color: var(--gris-75); }
   #an .an-autoridades dd { font-weight: 600; }
 
@@ -81,7 +81,7 @@
   }
   @media (max-width: 560px) {
     #an .an-autoridades dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    #an .an-autoridades dd + dt { margin-top: .75rem; }
+    #an .an-autoridades dd + dt { margin-top: .75em; }
   }
 
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

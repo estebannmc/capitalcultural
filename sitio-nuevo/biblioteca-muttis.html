@@ -28,20 +28,20 @@
     background: var(--rojo); transform: skewX(var(--inclinacion));
   }
   #bm .bm-titulo {
-    display: flex; align-items: baseline; gap: 0 .6rem;
+    display: flex; align-items: baseline; gap: 0 9.6px;
     margin-bottom: clamp(14px, 2vw, 20px);
-    font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
+    font-size: clamp(1.4em, 2.6vw, 1.9em); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
   }
   #bm .bm-titulo .bm-barra { align-self: center; margin-right: .2em; }
 
   #bm .bm-grilla { display: grid; gap: clamp(40px, 6vw, 72px); }
   #bm .bm-texto {
-    display: grid; gap: 1rem; max-width: 760px; margin-inline: auto;
-    font-size: 1.05rem; text-align: justify; text-align-last: left;
+    display: grid; gap: 16px; max-width: 760px; margin-inline: auto;
+    font-size: 1.05em; text-align: justify; text-align-last: left;
     -webkit-hyphens: auto; hyphens: auto;
   }
-  #bm .bm-lead { font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 600; line-height: 1.45; }
-  #bm .bm-accion { display: flex; justify-content: center; margin-top: 1rem; }
+  #bm .bm-lead { font-size: clamp(17.6px, 1.8vw, 20.8px); font-weight: 600; line-height: 1.45; }
+  #bm .bm-accion { display: flex; justify-content: center; margin-top: 16px; }
 
   #bm .bm-vidrio {
     border-radius: 8px;
@@ -59,20 +59,20 @@
     gap: clamp(24px, 4vw, 48px); align-items: center;
     padding: clamp(18px, 3vw, 32px);
   }
-  #bm .bm-datos { display: grid; gap: 1rem; }
-  #bm .bm-datos dt { font-size: .78rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--gris-75); }
-  #bm .bm-datos dd { font-size: 1.05rem; }
+  #bm .bm-datos { display: grid; gap: 1em; }
+  #bm .bm-datos dt { font-size: .78em; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--gris-75); }
+  #bm .bm-datos dd { font-size: 1.05em; }
   #bm .bm-foto { overflow: hidden; border-radius: 6px; background: var(--gris-20); }
   #bm .bm-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 
   #bm .bm-tarjetas { display: grid; gap: clamp(12px, 1.6vw, 18px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #bm .bm-tarjeta { padding: clamp(18px, 2.4vw, 26px); }
-  #bm .bm-tarjeta .bm-titulo { font-size: 1.25rem; }
-  #bm .bm-lista { display: grid; gap: .5rem; line-height: 1.45; }
+  #bm .bm-tarjeta .bm-titulo { font-size: 1.25em; }
+  #bm .bm-lista { display: grid; gap: .5em; line-height: 1.45; }
 
-  #bm .bm-historia { display: grid; gap: 1rem; max-width: 760px; }
+  #bm .bm-historia { display: grid; gap: 1em; max-width: 760px; }
   #bm .bm-historia .bm-titulo { margin-bottom: 0; }
-  #bm .bm-historia p { font-size: 1.05rem; text-align: justify; text-align-last: left; -webkit-hyphens: auto; hyphens: auto; }
+  #bm .bm-historia p { font-size: 1.05em; text-align: justify; text-align-last: left; -webkit-hyphens: auto; hyphens: auto; }
 
   @media (max-width: 860px) {
     #bm .bm-visita, #bm .bm-tarjetas { grid-template-columns: minmax(0, 1fr); }
