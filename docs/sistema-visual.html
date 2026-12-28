@@ -27,6 +27,7 @@
 
   --azul-01:#002751;
   --celeste:#57b8e9;
+  --zocalo:#00aaff;
   --rojo:#e63312;
   --blanco:#ffffff; --gris-20:#dadad9; --gris-75:#606060; --negro:#1d1d1b;
 
@@ -98,15 +99,16 @@ a:hover{text-decoration-thickness:3px}
 .blob.b4{bottom:-44vmax;right:-40vmax;background:radial-gradient(closest-side,var(--amb-celeste),transparent);animation:driftA 44s ease-in-out infinite alternate-reverse}
 .ambient::after{content:"";position:absolute;inset:0;opacity:.055;mix-blend-mode:overlay;background-image:var(--noise)}
 /* ---------- Barras de esquina ----------
-   El remate de marca: cada barra arranca gruesa en la base, se corta, y
-   sigue fina hacia arriba. Celestes en distintas intensidades, un par en
-   Azul 01, y las últimas en rojo de Cultura. Va anclado abajo a la
-   derecha: es una pieza compuesta, no una textura que se repite. */
-.barras{position:fixed;right:-18px;bottom:-26px;z-index:-1;pointer-events:none;
-  width:min(34vw,340px);height:auto;opacity:.3}
-@media (max-width:760px){.barras{width:min(56vw,240px);opacity:.24}}
+   El zócalo oficial de la Municipalidad, en su versión sin logo: doce
+   barras celestes, ocho escalonadas que suben desde la base y cuatro
+   hilos largos que llegan hasta arriba. La geometría sale tal cual del
+   archivo de marca; el viewBox sólo recorta el lienzo de 1080x1920 al
+   área de las barras. Va anclado abajo a la derecha. */
+.barras{position:fixed;right:0;bottom:0;z-index:-1;pointer-events:none;
+  height:min(90vh,860px);width:auto;opacity:.3}
+@media (max-width:760px){.barras{height:min(70vh,560px);opacity:.24}}
 .defs{position:absolute;width:0;height:0;overflow:hidden}
-.barras-demo{display:block;width:100%;max-width:340px;margin-inline:auto}
+.barras-demo{display:block;height:420px;width:auto;max-width:100%;margin-inline:auto}
 @keyframes driftA{to{transform:translate3d(15vw,11vh,0) scale(1.08)}}
 @keyframes driftB{to{transform:translate3d(-13vw,15vh,0) scale(.94)}}
 
@@ -159,7 +161,7 @@ a:hover{text-decoration-thickness:3px}
 /* Alineadas al mismo margen que el contenido, no sangradas al borde. */
 .luz__barras{position:absolute;
   right:var(--luz-pad);bottom:var(--luz-pad);
-  height:clamp(112px,16vw,178px);width:auto;
+  height:clamp(260px,34vw,400px);width:auto;
   z-index:0;pointer-events:none;
   /* sobre el Azul 01 los celestes bajos se apagan; el realce los devuelve
      sin tocar la pieza, que es la misma que la de la esquina */
@@ -517,17 +519,21 @@ section{margin-top:56px;scroll-margin-top:24px}
 </div>
 <svg class="defs" aria-hidden="true"><defs>
   <g id="sf-barras">
-    <polygon points="16.0,440.0 32.0,440.0 72.2,290.0 57.9,336.0 49.8,366.0 28.9,392.0" fill="var(--celeste)"/>
-    <polygon points="50.0,440.0 66.0,440.0 116.5,251.4 102.2,297.4 87.1,353.7 66.2,379.7" fill="var(--celeste)"/>
-    <polygon points="84.0,440.0 100.0,440.0 160.9,212.9 146.5,258.9 124.4,341.3 103.5,367.3" fill="var(--celeste)"/>
-    <polygon points="118.0,440.0 134.0,440.0 205.2,174.3 190.9,220.3 161.8,329.0 140.8,355.0" fill="var(--celeste)"/>
-    <polygon points="152.0,440.0 168.0,440.0 249.5,135.7 235.2,181.7 199.1,316.6 178.1,342.6" fill="var(--celeste)"/>
-    <polygon points="186.0,440.0 202.0,440.0 293.9,97.1 279.5,143.1 236.4,304.3 215.4,330.3" fill="var(--celeste)"/>
-    <polygon points="220.0,440.0 236.0,440.0 338.2,58.6 323.9,104.6 273.7,291.9 252.7,317.9" fill="var(--celeste)"/>
-    <polygon points="254.0,440.0 270.0,440.0 382.5,20.0 368.2,66.0 311.0,279.6 290.0,305.6" fill="var(--rojo)"/>
+    <polygon points="999.68 1637.81 922.66 1923.33 963.75 1923.33 1079.59 1495.73 1079.59 1444.43 999.68 1637.81" fill="var(--zocalo)"/>
+    <polygon points="910.03 1677.77 843.78 1923.33 882.15 1923.33 1018.16 1421.21 910.03 1677.77" fill="var(--zocalo)"/>
+    <polygon points="820.38 1717.72 764.91 1923.33 800.54 1923.33 916.39 1495.64 820.38 1717.72" fill="var(--zocalo)"/>
+    <polygon points="730.73 1757.68 686.04 1923.33 718.93 1923.33 814.62 1570.07 730.73 1757.68" fill="var(--zocalo)"/>
+    <polygon points="641.08 1797.64 607.16 1923.33 637.33 1923.33 712.85 1644.51 641.08 1797.64" fill="var(--zocalo)"/>
+    <polygon points="551.42 1837.59 528.29 1923.33 555.72 1923.33 611.08 1718.94 551.42 1837.59" fill="var(--zocalo)"/>
+    <polygon points="461.77 1877.55 449.41 1923.33 474.11 1923.33 509.31 1793.37 461.77 1877.55" fill="var(--zocalo)"/>
+    <polygon points="372.12 1917.34 370.54 1923.16 392.5 1923.16 407.54 1867.62 372.12 1917.34" fill="var(--zocalo)"/>
+    <polygon points="878.51 1923.33 883.68 1923.33 1080.76 1189.47 1080.76 1170.21 878.51 1923.33" fill="var(--zocalo)"/>
+    <polygon points="797.97 1923.33 801.49 1923.33 1079.92 887 1079.92 873.88 797.97 1923.33" fill="var(--zocalo)"/>
+    <polygon points="717.76 1923.33 719.64 1923.33 1079.81 583.62 1079.81 576.64 717.76 1923.33" fill="var(--zocalo)"/>
+    <polygon points="637.33 1923.33 637.55 1923.33 1080.22 280.52 1080.22 279.67 637.33 1923.33" fill="var(--zocalo)"/>
   </g>
 </defs></svg>
-<svg class="barras" viewBox="0 0 395 440" aria-hidden="true"><use href="#sf-barras"/></svg>
+<svg class="barras" viewBox="370 279 711 1645" aria-hidden="true"><use href="#sf-barras"/></svg>
 
 <div class="page">
 
@@ -659,7 +665,7 @@ section{margin-top:56px;scroll-margin-top:24px}
       </svg>
     </div>
     <div class="trama-uses glass">
-      <div class="use"><h3><i class="bar bar--celeste"></i>El remate de esquina</h3><p class="indent"><b>Ocho barras</b> a 15° ancladas abajo a la derecha — siete celestes y una roja, todas del mismo ancho de base, la misma opacidad y el <b>mismo paso</b>. Sólo cambia el alto, que crece parejo hacia la derecha. Cada una es gruesa en la base, se afina a <b>casi un hilo</b> tras la diagonal, y cierra en punta.</p></div>
+      <div class="use"><h3><i class="bar bar--celeste"></i>El zócalo de esquina</h3><p class="indent">Es el <b>zócalo oficial</b> de la Municipalidad, en su versión sin logo: <b>doce barras celestes</b> ancladas abajo a la derecha. Ocho suben escalonadas desde la base, más altas cuanto más a la derecha, y cuatro <b>hilos largos</b> cruzan hacia arriba. Se usa tal cual viene del archivo de marca, sin redibujarlo.</p></div>
       <div class="use"><h3><i class="bar bar--celeste"></i>El redondeo del lockup</h3><p class="indent">El bloque redondea <b>sólo sus dos esquinas extremas opuestas</b> — arriba-izquierda y abajo-derecha. Las que caen sobre la diagonal van en punta. En la marca completa el redondeo salta a los extremos del conjunto: la esquina del bloque SF y la del panel del escudo.</p></div>
       <div class="use"><h3><i class="bar bar--celeste"></i>La barra, pegada al título</h3><p class="indent">Siempre delante del título y del cuerpo del título — medida en <code>em</code>, así toma el tamaño sola. Nunca como filete del bloque entero.</p></div>
       <div class="use"><h3><i class="bar bar--celeste"></i>La luz del footer</h3><p class="indent">Listones a 105° cortando un foco celeste sobre Azul 01. Es la lámina del Brandbook reconstruida en CSS, sin imagen.</p></div>
@@ -668,16 +674,14 @@ section{margin-top:56px;scroll-margin-top:24px}
   </div>
   <div class="grid trama-spec" style="margin-top:16px">
     <div class="glass pad" style="display:grid;place-items:center">
-      <svg class="barras-demo" viewBox="0 0 395 440" role="img" aria-label="El remate de barras: ocho barras a 15 grados uniformemente distribuidas, gruesas en la base y afinadas a casi un hilo, con los finales subiendo hacia el borde derecho, siete celestes y la última en rojo"><use href="#sf-barras"/></svg>
+      <svg class="barras-demo" viewBox="370 279 711 1645" role="img" aria-label="El zócalo de barras: doce barras celestes ancladas abajo a la derecha, ocho escalonadas desde la base y cuatro hilos largos que suben hasta arriba"><use href="#sf-barras"/></svg>
     </div>
     <div class="glass pad card">
-      <h3><i class="bar bar--azul"></i>Una sola línea que se afina</h3>
-      <p style="margin-bottom:12px">La versión anterior de esta página usaba <code>repeating-linear-gradient</code> a 105° cubriendo todo el fondo. Se leía como papel tapiz: la línea siempre igual, siempre al mismo paso, sin jerarquía. El remate real de la marca no es eso.</p>
-      <p style="margin-bottom:12px">Cada barra es <b>un solo polígono</b>, no dos piezas con un espacio en el medio. El <b>borde derecho es continuo</b> de la base al tope; el izquierdo sube por el tramo grueso y ahí <b>se inclina</b> hasta fundirse con el borde del tramo fino. Esa diagonal es el escalón: no un corte recto, sino el merge entre los dos anchos.</p>
-      <p style="margin-bottom:12px">Dos parámetros la gobiernan. El <b>largo</b> de la diagonal: larga, la barra se lee como una hoja que se afila; corta, como una línea gruesa que se afina de golpe — que es lo que pide la marca. Y <b>dónde arranca</b>: a un tercio del alto, no a la mitad. Puesta al medio el tramo grueso manda demasiado y la pieza se apelmaza abajo.</p>
-      <p style="margin-bottom:12px">Arriba <b>cierra en punta</b>. El hilo corre paralelo y sólo converge en los últimos 46 de los 440: si converge desde el escalón, las barras se leen como briznas de pasto en vez de líneas.</p>
-      <p style="margin-bottom:12px">La <b>distribución es uniforme</b> y eso no es sólo estética. Mismo paso, mismo ancho de base y misma inclinación hacen que la separación entre barras se mantenga en 18 <b>a cualquier altura</b>: si los anchos variaran, las barras se abrirían o se juntarían hacia arriba. Lo único que cambia es el alto, que crece parejo de 150 a 420, así que los finales <b>suben en línea recta hacia el borde derecho</b>.</p>
-      <p>Ocho polígonos, anclados a la esquina inferior derecha al 30% de opacidad: una primera prueba al 50% y más grandes cruzaba el texto a media página, que es justo el problema que tenía la trama repetida.</p>
+      <h3><i class="bar bar--azul"></i>El archivo oficial, sin redibujar</h3>
+      <p style="margin-bottom:12px">Antes esta página usaba un remate de ocho barras reconstruido a mano. Lo reemplaza el <b>zócalo oficial</b> de la Municipalidad, que llega como archivo de marca en dos variantes: con el logo SF y el escudo, y sin logo. En el sitio va la <b>versión sin logo</b>, porque la marca ya está en el encabezado y en el footer.</p>
+      <p style="margin-bottom:12px">Son <b>doce polígonos celestes</b> sobre un lienzo de 1080x1920. Ocho barras suben escalonadas desde la base y cuatro hilos largos llegan hasta el borde superior. El <code>viewBox</code> recorta el lienzo al área de las barras, <code>370 279 711 1645</code>, sin tocar un solo vértice.</p>
+      <p style="margin-bottom:12px">El color es el del archivo, <code>#00aaff</code>, guardado como <code>--zocalo</code>. Es más brillante que el Celeste de la paleta, así que no se usa para texto ni para fondos de bloque: es sólo el color del zócalo.</p>
+      <p>Va anclado a la esquina inferior derecha al 30% de opacidad, con el alto limitado para que los hilos acompañen la página sin cruzar el texto con fuerza.</p>
     </div>
   </div>
 
@@ -1008,11 +1012,11 @@ section{margin-top:56px;scroll-margin-top:24px}
 </section>
 
 <footer class="foot luz">
-  <svg class="luz__barras" viewBox="0 0 395 440" aria-hidden="true" focusable="false"><use href="#sf-barras"/></svg>
+  <svg class="luz__barras" viewBox="370 279 711 1645" aria-hidden="true" focusable="false"><use href="#sf-barras"/></svg>
   <div class="foot__card glass glass--luz">
     <div class="foot__spec">
     <h3><i class="bar"></i>La lámina, en CSS</h3>
-    <p>Es <b>el mismo remate de ocho barras</b> que está en la esquina de la página, reusado con <code>&lt;use&gt;</code>: más chico y alineado al mismo margen que este bloque. Acá las barras <b>son la luz</b> sobre el Azul 01, no sombras que cortan un resplandor. <b>Sin imagen</b> — pesa cero y se re-tiñe con los mismos tokens. Y el bloque se apoya encima con <code>.glass--luz</code>, así que el vidrio esmerila la luz y las barras que pasan por detrás.</p>
+    <p>Es <b>el mismo zócalo de barras</b> que está en la esquina de la página, reusado con <code>&lt;use&gt;</code>: más chico y alineado al mismo margen que este bloque. Acá las barras <b>son la luz</b> sobre el Azul 01, no sombras que cortan un resplandor. <b>Sin imagen</b> — pesa cero y se re-tiñe con los mismos tokens. Y el bloque se apoya encima con <code>.glass--luz</code>, así que el vidrio esmerila la luz y las barras que pasan por detrás.</p>
     </div>
     <div class="foot__bottom">
     <div class="marca">

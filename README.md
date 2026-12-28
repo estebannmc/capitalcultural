@@ -22,7 +22,7 @@ Decisiones tomadas:
 
 - **Paleta cerrada**: Azul 01 `#002751`, celeste `#57b8e9`, la submarca Cultura en rojo `#e63312` o naranja `#fca100` y los neutros. El verde institucional se abandonó por decisión política: Verde 01, Verde 02, Azul 02 y amarillo quedan fuera y no se declaran como tokens.
 - **Tema claro únicamente.** El Brandbook no contempla modo oscuro.
-- **Todo lo de marca se inclina 15° a la derecha**: el lockup, el remate de barras, el marcador de los títulos, el barrido de los botones y el degradé celeste → azul.
+- **Todo lo de marca se inclina 15° a la derecha**: el lockup, el marcador de los títulos, el barrido de los botones y el degradé celeste → azul.
 - **Accesibilidad AA como piso**, no como aspiración: es un sitio de gobierno y le aplica la Ley 26.653 y la ODA 1.0 de ONTI. Los contrastes están medidos, no estimados.
 
 ## Contenido del repositorio
@@ -31,7 +31,7 @@ Decisiones tomadas:
 |---|---|
 | `docs/plan-glassmorph.md` | El plan completo: 8 fases, 28–36 días hábiles, riesgos y decisiones |
 | `docs/design-tokens.css` | Tokens de marca y material GlassMorph, listos para encolar en el child theme |
-| `docs/barras.svg` | El remate de ocho barras, partial para el child theme |
+| `docs/barras.svg` | El zócalo oficial de barras, versión sin logo, partial para el child theme |
 | `docs/sistema-visual.html` | El sistema visual completo, navegable. Abrilo en cualquier navegador |
 | `docs/sistema-visual.pdf` | Lo mismo en PDF, 10 páginas A4, para compartir o imprimir |
 | `marca/logoFooter.svg` | La marca completa para fondo oscuro: bloque SF calado + escudo. Es el asset oficial, sin tocar |
@@ -117,7 +117,7 @@ cd plugins/cc-forms && docker run --rm -v "$PWD":/app -w /app php:8.1-cli php te
 
 - **La página vieja de José “Pepe” Serra** (`/marcas-de-la-memoria/jose-pepe-serra/`, página 20751) sigue publicada, pero ya nada la enlaza. Para no dejar una URL huérfana, pasala a borrador y redirigila a `/huellas-de-mi-ciudad/marcas-de-la-memoria/#jose-pepe-serra`. Yoast SEO gratis no hace redirecciones: hace falta Yoast Premium o un plugin como *Redirection*.
 - **Las 13 fichas de baldosas usan la plantilla de ancho completo de Redux**; las de Patrimonio, *Elementor ancho completo* (`elementor_header_footer`) con una sección de ancho por defecto. Con la de Redux la ficha se ensancha y cambia la proporción entre texto y foto. Antes de pegar el código, cambiarla en lote: *Páginas → tildar las 13 → Acciones en lote → Editar → Plantilla*.
-- **Siete baldosas no tienen foto** en el sitio (Trata, Unidades básicas, Sindicalistas, Orígenes, Sociabilidad lésbica, Desocupadas y Guardianas). En el listado llevan el remate de barras sobre azul, chico y en la esquina inferior derecha; en la ficha van sólo con texto, a una columna.
+- **Siete baldosas no tienen foto** en el sitio (Trata, Unidades básicas, Sindicalistas, Orígenes, Sociabilidad lésbica, Desocupadas y Guardianas). En el listado llevan el zócalo de barras sobre azul, en la esquina inferior derecha; en la ficha van sólo con texto, a una columna.
 - **Se corrigieron erratas** del texto publicado: *resstringia*, *pais*, *entre e las calles*, *serian*, *Paulo Freyre*, *éranos* y el guion de *“Basta” - La huelga*. El botón viejo decía *Pepe Sierra*: el nombre es Serra.
 
 ### Biblioteca Muttis: lo que queda a mano
@@ -352,7 +352,7 @@ Meta descripciones:
 
 Este repositorio contiene **la documentación de diseño y el plan**, no el child theme. El tema arranca en la Fase 3 del plan.
 
-Para ver el sistema visual con los componentes funcionando —vidrio, botones con sus estados, el remate de barras, la lámina del footer— abrí `docs/sistema-visual.html`.
+Para ver el sistema visual con los componentes funcionando —vidrio, botones con sus estados, el zócalo de barras, la lámina del footer— abrí `docs/sistema-visual.html`.
 
 El PDF se genera capturando cada página con el render real del navegador, no dejando que Chromium pagine solo. Eso conserva el `backdrop-filter`, los degradés y el grano, y permite cortar las páginas donde no parten ninguna tarjeta ni dejan un título huérfano al pie. **La contra: el texto es imagen, no es seleccionable ni buscable.** Para leer y copiar, el HTML.
 
@@ -374,7 +374,7 @@ publicado.
 
 | Pantalla | Qué resuelve |
 |---|---|
-| `01 · Sistema` | Paleta, tipografía, botones con sus estados, el remate de barras y el material de vidrio |
+| `01 · Sistema` | Paleta, tipografía, botones con sus estados, el zócalo de barras y el material de vidrio |
 | `02 · Inicio` | Muestra destacada, propuestas vigentes, los 17 destinos agrupados y las publicaciones en PDF |
 | `03 · Ficha de espacio cultural` | La plantilla de `/museos-y-salas/<slug>/`: datos prácticos, muestras y galería |
 | `04 · Museos y Salas` | El hub con los 10 espacios municipales |

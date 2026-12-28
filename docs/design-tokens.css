@@ -21,6 +21,7 @@
      no se usa. */
   --sf-azul-01:   #002751;  /* PANTONE 540  · dominante */
   --sf-celeste:   #57b8e9;  /* acento · superficie */
+  --sf-zocalo:    #00aaff;  /* sólo el zócalo de barras */
   --sf-rojo:      #e63312;  /* tópico CULTURA (04.1, nivel 01/A) */
   --sf-naranja:   #fca100;  /* tópico CULTURA, alternativa al rojo */
 
@@ -143,56 +144,32 @@
 }
 
 /* =====================================================================
-   El remate de barras
-   NO es una textura que se repite. Un repeating-linear-gradient a 105deg
-   cubriendo el fondo se lee como papel tapiz: la línea siempre igual,
-   siempre al mismo paso, sin jerarquía. El remate de marca es una pieza
-   COMPUESTA: ocho barras, siete celestes y la última en el tópico de Cultura.
+   El zócalo de barras
+   Es el zócalo oficial de la Municipalidad en su versión sin logo, el
+   mismo archivo de marca que usan las piezas gráficas. Reemplaza al
+   remate de ocho barras que se había reconstruido a mano.
 
-   DISTRIBUCIÓN UNIFORME, y no sólo por estética: mismo paso (34), mismo
-   ancho de base (16), misma inclinación y misma opacidad hacen que la
-   separación se mantenga en 18 A CUALQUIER ALTURA. Si los anchos
-   variaran, las barras se abrirían o se juntarían hacia arriba. Lo único
-   que cambia es el ALTO, que crece parejo de 150 a 420, y por eso los
-   finales suben en línea recta hacia el borde derecho.
+   Son doce polígonos celestes sobre un lienzo de 1080x1920: ocho barras
+   que suben escalonadas desde la base, más altas cuanto más a la derecha,
+   y cuatro hilos largos que llegan al borde superior. La geometría va sin
+   redibujar; el viewBox de docs/barras.svg (370 279 711 1645) sólo
+   recorta el lienzo al área de las barras.
 
-   Cada barra es UN SOLO POLÍGONO de seis vértices, no dos piezas con un
-   espacio entre medio:
-     · el borde DERECHO corre continuo de la base hasta el vértice;
-     · el IZQUIERDO sube por el tramo grueso hasta hc1 y ahí SE INCLINA
-       hasta hc2, donde se funde con el borde del tramo fino. Esa
-       diagonal es el escalón: no un corte recto, sino el merge entre los
-       dos anchos, y es lo que deja el fino alineado a la derecha de la
-       misma línea;
-     · arriba CIERRA EN PUNTA, no en corte plano.
+   El color es el del archivo, #00aaff, en --sf-zocalo. Es más brillante
+   que --sf-celeste y sólo se usa para el zócalo, nunca para texto.
 
-   Tres cosas que son fáciles de arruinar, con su porqué:
-     · LARGO DE LA DIAGONAL — larga, la barra se lee como una hoja que se
-       afila; corta, como una línea gruesa que se afina de golpe, que es
-       lo que pide la marca. Quedó en unos 30 de los 440 del alto.
-     · DÓNDE ARRANCA — a un tercio del alto, no a la mitad. Al medio el
-       tramo grueso manda demasiado y la pieza se apelmaza abajo.
-     · LARGO DE LA PUNTA — el hilo corre PARALELO y sólo converge en los
-       últimos 46. Si converge desde el escalón, las ocho barras se leen
-       como briznas de pasto en vez de líneas.
-     · ANCHO DEL HILO — 2 sobre una base de 16: casi un hilo. Más grueso
-       y el escalón deja de leerse como un cambio de registro.
-
-   La geometría está en docs/barras.svg (8 polígonos, viewBox
-   0 0 395 440). Va como partial del child theme, inyectada por el hook
-   astra_body_top; los fill usan var(--sf-celeste) y var(--topico), así
-   que se re-tiñe con los mismos tokens. Acá va sólo su ubicación: al 30%
-   y anclada a la esquina, porque más grande o más opaca cruza el texto a
-   media página — que es justo el problema que tenía la trama.
+   Va como partial del child theme, inyectada por el hook astra_body_top,
+   anclada a la esquina inferior derecha al 30%. El alto está limitado
+   para que los hilos acompañen la página sin cruzar el texto con fuerza.
    ===================================================================== */
 .sf-barras {
-  position: fixed; right: -18px; bottom: -26px;
+  position: fixed; right: 0; bottom: 0;
   z-index: -1; pointer-events: none;
-  width: min(34vw, 340px); height: auto;
+  height: min(90vh, 860px); width: auto;
   opacity: .3;
 }
 @media (max-width: 760px) {
-  .sf-barras { width: min(56vw, 240px); opacity: .24; }
+  .sf-barras { height: min(70vh, 560px); opacity: .24; }
 }
 
 /* La barra del logo como marcador. Va SIEMPRE pegada al título y del
@@ -218,7 +195,7 @@
    1· el foco celeste sobre la base Azul 01. Su centro va FUERA del lienzo
       (74% 118%): adentro se le ve el círculo, y encima las barras
       quedarían celeste sobre celeste y desaparecen.
-   2· EL MISMO remate de ocho barras que va en la esquina de la página,
+   2· EL MISMO zócalo de barras que va en la esquina de la página,
       reusado con <use href="#sf-barras">. No hay un segundo juego de
       barras: una sola pieza para toda la identidad. Acá son la luz sobre
       el Azul 01, más chicas y alineadas al mismo margen que el
@@ -243,7 +220,7 @@
 .sf-luz__barras {
   position: absolute;
   right: var(--luz-pad); bottom: var(--luz-pad);
-  height: clamp(112px, 16vw, 178px); width: auto;
+  height: clamp(260px, 34vw, 400px); width: auto;
   z-index: 0; pointer-events: none;
   filter: brightness(1.25) saturate(1.1);
 }
