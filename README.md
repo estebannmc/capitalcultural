@@ -22,7 +22,7 @@ Decisiones tomadas:
 
 - **Paleta cerrada**: Azul 01 `#002751`, celeste `#57b8e9`, la submarca Cultura en rojo `#e63312` o naranja `#fca100` y los neutros. El verde institucional se abandonó por decisión política: Verde 01, Verde 02, Azul 02 y amarillo quedan fuera y no se declaran como tokens.
 - **Tema claro únicamente.** El Brandbook no contempla modo oscuro.
-- **Todo lo de marca se inclina 20° a la derecha**, como el zócalo oficial: el lockup, el marcador de los títulos, el barrido de los botones y el degradé celeste → azul.
+- **Todo lo de marca se inclina 20° a la derecha**, como el zócalo oficial: el marcador de los títulos, el barrido de los botones y el degradé celeste → azul. El logo SF es la excepción y queda a 15°, como en el archivo oficial.
 - **Accesibilidad AA como piso**, no como aspiración: es un sitio de gobierno y le aplica la Ley 26.653 y la ODA 1.0 de ONTI. Los contrastes están medidos, no estimados.
 
 ## Contenido del repositorio

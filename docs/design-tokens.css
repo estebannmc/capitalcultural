@@ -34,11 +34,11 @@
   /* Cultura puede ir en rojo o en naranja: se cambia acá, en un solo lugar */
   --topico: var(--sf-rojo);
 
-  /* Degradé de transición: celeste → azul institucional. Corre a 105deg,
+  /* Degradé de transición: celeste → azul institucional. Corre a 110deg,
      la misma diagonal que la trama, para que lean como un solo gesto.
      Es fondo y grafismo. Si lleva texto: sólo blanco y sólo sobre el
      tramo azul — el extremo celeste no da contraste (blanco/celeste = 2.23). */
-  --sf-degrade: linear-gradient(105deg,
+  --sf-degrade: linear-gradient(110deg,
     #57b8e9 0%, #2f86c0 38%, #10508a 72%, #002751 100%);
 
   /* ---------- Roles semánticos ----------
@@ -72,16 +72,21 @@
   --font-texto: "Encode Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* ---------- Geometría de marca (02.6) ----------
-     Todo lo de marca se inclina 15° HACIA LA DERECHA: subiendo, la línea
-     se corre a la derecha ("/"). En transform eso es skewX(-15deg); en un
-     gradiente lineal, 105deg — la perpendicular. 90deg daría vertical, y
-     75deg la versión espejada, que invierte la lectura de "movimiento
-     hacia adelante" del Brandbook.
+     Todo lo de marca se inclina 20° HACIA LA DERECHA, como el zócalo
+     oficial: subiendo, la línea se corre a la derecha ("/"). En transform
+     eso es skewX(-20deg); en un gradiente lineal, 110deg, la
+     perpendicular. 90deg daría vertical, y 70deg la versión espejada, que
+     invierte la lectura de "movimiento hacia adelante" del Brandbook.
+
+     La excepción es el logo: el paralelogramo SF y su barra miden 15°
+     en el archivo oficial, así que la construcción CSS del lockup usa
+     --logo-angulo y no la trama.
 
      Las barras y la lámina ya no usan gradientes repetidos, así que el
-     único consumidor del ángulo es skewX. El degradé lleva sus 105deg
+     único consumidor del ángulo es skewX. El degradé lleva sus 110deg
      escritos en --sf-degrade. */
-  --trama-angulo: 15deg;   /* skewX / transform */
+  --trama-angulo: 20deg;   /* skewX / transform */
+  --logo-angulo: 15deg;    /* sólo el lockup SF */
 
   --r-xl: 32px;
   --r-lg: 26px;
@@ -240,7 +245,7 @@
 .sf-sweep { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
 .sf-sweep::before {
   content: ""; position: absolute; top: 0; left: -70%; width: 42%; height: 100%;
-  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .30), transparent);
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, .30), transparent);
   transform: skewX(calc(-1 * var(--trama-angulo)));
   animation: sf-sweep 7.5s var(--ease-out) infinite;
 }
@@ -383,7 +388,7 @@
    Radio 10px: más cerrado que los 24px de los paneles, porque un botón
    es un objeto y un panel es una superficie. Alto mínimo 44px (objetivo
    táctil). La barra del logo entra como marcador y el barrido de hover
-   corre a 15°.
+   corre a 20°.
 
    Contrastes medidos — esto manda sobre cualquier preferencia:
      blanco  / azul-01   14.90  AAA
@@ -419,7 +424,7 @@
 .sf-btn::after {
   content: ""; position: absolute; top: 0; left: -75%; width: 38%; height: 100%;
   pointer-events: none;
-  background: linear-gradient(105deg, transparent, rgba(255,255,255,.3), transparent);
+  background: linear-gradient(110deg, transparent, rgba(255,255,255,.3), transparent);
   transform: skewX(calc(-1 * var(--trama-angulo)));
   transition: left .6s var(--ease-out);
 }
@@ -519,14 +524,14 @@
   background: var(--sf-azul-01); color: var(--sf-blanco);
   font: 800 calc(var(--lk-h) * .525)/1 var(--font-marca);
   letter-spacing: .02em; padding: 0 calc(var(--lk-h) * .4);
-  transform: skewX(calc(-1 * var(--trama-angulo)));
+  transform: skewX(calc(-1 * var(--logo-angulo)));
   border-radius: calc(var(--lk-h) * .13) 0 calc(var(--lk-h) * .13) 0;
 }
-.sf-lockup__sf > span { transform: skewX(var(--trama-angulo)); }
+.sf-lockup__sf > span { transform: skewX(var(--logo-angulo)); }
 /* la barra del tópico: sin redondeo, es un corte limpio */
 .sf-lockup__bar {
   width: calc(var(--lk-h) * .1); background: var(--topico);
-  transform: skewX(calc(-1 * var(--trama-angulo)));
+  transform: skewX(calc(-1 * var(--logo-angulo)));
   margin-inline: calc(var(--lk-h) * .13);
 }
 .sf-lockup__word {
