@@ -1,7 +1,8 @@
 """Genera la ficha de cada espacio de Museos y Salas: un widget HTML entero por página.
 
 Uso: python sitio-nuevo/espacios/generar.py  (escribe <slug>.html en esta carpeta)
-Los textos, horarios y contactos viven en ESPACIOS; la plantilla es la misma para los diez.
+Acá viven el texto de presentación y los datos del JSON-LD. Horarios, dirección, contacto y mapa salen del plugin de
+Programación con [cc_espacio_visita], en un widget Shortcode debajo de este (el script lo indica para cada página).
 """
 import html
 import json
@@ -164,23 +165,6 @@ ESPACIOS = [
 PLANTILLA = open(os.path.join(AQUI, 'plantilla.html'), encoding='utf-8').read()
 
 
-def datos_visita(e):
-    filas = [f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in e['horarios']]
-    filas.append('<div><dt>Entrada</dt><dd>Libre y gratuita.</dd></div>')
-    if e.get('direccion'):
-        filas.append(f'<div><dt>Dirección</dt><dd>{e["direccion"]}</dd></div>')
-    if e.get('correo') or e.get('whatsapp') or e.get('telefono'):
-        medios = []
-        if e.get('whatsapp'):
-            medios.append(f'<a href="https://wa.me/{e["whatsapp"]}" target="_blank" rel="noopener">WhatsApp {e["telefono_txt"]}</a>')
-        if e.get('telefono'):
-            medios.append(f'<a href="tel:{e["telefono"]}">{e["telefono_txt"]}</a>')
-        if e.get('correo'):
-            medios.append(f'<a href="mailto:{e["correo"]}">{e["correo"]}</a>')
-        filas.append(f'<div><dt>Visitas educativas en grupo</dt><dd>{e["grupos"]}<br>{" · ".join(medios)}</dd></div>')
-    return '\n          '.join(filas)
-
-
 # Edificios que contienen a más de un espacio: van como containedInPlace.
 EDIFICIOS = {
     'belgrano': {'@type': 'CivicStructure', 'name': 'Estación Belgrano', 'address': 'Bv. Gálvez 1150, Santa Fe'},
@@ -216,43 +200,34 @@ def json_ld(e):
     return json.dumps(d, ensure_ascii=False, indent=2)
 
 
-def mapa(e):
-    if not e.get('direccion'):
-        return ''
-    nombre = html.escape(e['nombre'], quote=True)
-    osm = f'https://www.openstreetmap.org/?mlat={e["lat"]}&amp;mlon={e["lng"]}#map=18/{e["lat"]}/{e["lng"]}'
-    llegar = f'https://www.openstreetmap.org/directions?to={e["lat"]}%2C{e["lng"]}'
-    return (f'      <div class="me-mapa">\n'
-            f'        <div class="me-mapa__lienzo" data-me-mapa data-lat="{e["lat"]}" data-lng="{e["lng"]}" data-nombre="{nombre}" role="region" aria-label="Mapa de ubicación de {nombre}"></div>\n'
-            f'        <p class="me-mapa__enlaces">\n'
-            f'          <a href="{osm}" target="_blank" rel="noopener">Ver en OpenStreetMap</a>\n'
-            f'          <a href="{llegar}" target="_blank" rel="noopener">Cómo llegar</a>\n'
-            f'        </p>\n'
-            f'      </div>\n')
+# Slug del espacio en el plugin de Programación (taxonomía cc_espacio), cuando no coincide con el de la página.
+TERMINO = {
+    'manzana-jesuitica': 'museo-inmaculada', 'museo-de-la-constitucion-nacional': 'museo-de-la-constitucion',
+    'cesarlopezclaro': 'cesar-lopez-claro', 'mmav': 'sor-josefa', 'ariel-ramirez': 'sala-ariel-ramirez',
+}
+
+
+def shortcode_visita(e):
+    sc = f'[cc_espacio_visita espacio="{TERMINO.get(e["slug"], e["slug"])}"'
+    if e['propuestas']:
+        sc += f' titulo_propuestas="{e["propuestas"]}"'
+    return sc + ']'
 
 
 for e in ESPACIOS:
     reemplazos = {
         '{{LEAD}}': e['lead'],
         '{{CUERPO}}': '\n      '.join(f'<p>{p}</p>' for p in e['cuerpo']),
-        '{{VISITA_TITULO}}': 'Visitá ' + e['corto'],
-        '{{DATOS}}': datos_visita(e),
-        '{{MAPA}}': mapa(e),
-        '{{VISITA_CLASE}}': '' if e.get('direccion') else ' me-visita--solo',
-        '{{PROPUESTAS_BLOQUE}}': '' if not e['propuestas'] else (
-            '\n\n    <section class="me-propuestas" aria-labelledby="me-propuestas-titulo">\n'
-            f'      <h2 class="me-titulo" id="me-propuestas-titulo"><i class="me-barra"></i>{e["propuestas"]}</h2>\n'
-            '    </section>'),
-        # Con propuestas, el shortcode cierra la sección; sin ellas, los 50 px van en la última sección de la página.
         '{{PIE}}': ('  .elementor-section:has(#me) { padding-bottom: 50px; }' if e['propuestas'] else
                     '  .elementor:has(#me) > .elementor-section:has(#me) + .elementor-section { margin-top: clamp(40px, 6vw, 72px); }\n'
                     '  .elementor:has(#me) > .elementor-section:last-child { padding-bottom: 50px; margin-bottom: 0; }\n'
                     '  .elementor:has(#me) > .elementor-section:last-child .elementor-widget-wrap { padding-bottom: 0; }'),
         '{{JSONLD}}': json_ld(e),
     }
-    salida = PLANTILLA
+    salida = (f'<!-- Debajo de este widget HTML va un widget Shortcode con:\n     {shortcode_visita(e)}\n'
+              '     Los horarios, la dirección y el contacto se editan en Programación Cultural > Espacios culturales. -->\n') + PLANTILLA
     for k, v in reemplazos.items():
         salida = salida.replace(k, v)
     assert '{{' not in salida, e['slug']
     open(os.path.join(AQUI, f'{e["slug"]}.html'), 'w', encoding='utf-8', newline='\n').write(salida)
-    print(e['slug'], len(salida))
+    print(f'{e["slug"]:36} {shortcode_visita(e)}')

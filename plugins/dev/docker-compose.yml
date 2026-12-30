@@ -27,7 +27,8 @@ services:
       WORDPRESS_CONFIG_EXTRA: "define('WP_ENVIRONMENT_TYPE', 'local');"
     volumes:
       - wp:/var/www/html
-      - ../cc-forms:/var/www/html/wp-content/plugins/cc-forms
+      - ./viejo/cc-forms:/var/www/html/wp-content/plugins/cc-forms   # El plugin de formularios 0.2.0, para probar el paso al nuevo.
+      - ../capital-cultural-programacion:/var/www/html/wp-content/plugins/capital-cultural-programacion
       - ./temas/completo/themes/astra:/var/www/html/wp-content/themes/astra
       - ./mailpit.php:/var/www/html/wp-content/mu-plugins/mailpit.php
 
@@ -44,8 +45,10 @@ services:
       WORDPRESS_TABLE_PREFIX: cc_
     volumes:
       - wp:/var/www/html
-      - ../cc-forms:/var/www/html/wp-content/plugins/cc-forms
+      - ./viejo/cc-forms:/var/www/html/wp-content/plugins/cc-forms   # El plugin de formularios 0.2.0, para probar el paso al nuevo.
+      - ../capital-cultural-programacion:/var/www/html/wp-content/plugins/capital-cultural-programacion
       - ./temas/completo/themes/astra:/var/www/html/wp-content/themes/astra
+      - ./mailpit.php:/var/www/html/wp-content/mu-plugins/mailpit.php
 
   mailpit:
     image: axllent/mailpit:latest
