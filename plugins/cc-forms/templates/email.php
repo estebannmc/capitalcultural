@@ -34,7 +34,7 @@ $white = 'color:#ffffff; text-decoration:none;';
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed; max-width:600px; font-family:'Encode Sans', Arial, Helvetica, sans-serif; color:#002751;">
 
 	<tr><td style="padding:4px 4px 20px;">
-		<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( CCF_URL . 'assets/email/logo-sf-cultura.png' ); ?>" width="171" height="34" alt="SF Cultura · Capital Cultural" style="display:block; border:0;"></a>
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( CCF_URL . 'assets/email/logo-sf-cultura.png' ); ?>" width="171" height="34" alt="SF Cultura · Cultura Ciudad" style="display:block; border:0;"></a>
 	</td></tr>
 
 	<tr><td style="background:#ffffff; border-radius:8px;">
@@ -113,7 +113,7 @@ $white = 'color:#ffffff; text-decoration:none;';
 				</table>
 			</td></tr>
 			<tr><td class="px" style="padding:12px 40px 26px;">
-				<p style="margin:0; padding-top:16px; border-top:1px solid #33506f; font-size:13px; line-height:1.5; color:#c9d4e3; text-align:center;">© <?php echo esc_html( gmdate( 'Y' ) ); ?> Capital Cultural — Municipalidad de Santa Fe<br>Recibiste este correo por un formulario de Capital Cultural.</p>
+				<p style="margin:0; padding-top:16px; border-top:1px solid #33506f; font-size:13px; line-height:1.5; color:#c9d4e3; text-align:center;">© <?php echo esc_html( gmdate( 'Y' ) ); ?> Cultura Ciudad — Municipalidad de Santa Fe<br>Recibiste este correo por un formulario de Cultura Ciudad.</p>
 			</td></tr>
 		</table>
 	</td></tr>

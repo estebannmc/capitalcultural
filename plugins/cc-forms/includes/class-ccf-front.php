@@ -51,7 +51,7 @@ final class CCF_Front {
 		$wp_query->is_404 = false;
 
 		add_filter( 'template_include', fn() => CCF_DIR . 'templates/form-page.php', 99 );
-		add_filter( 'pre_get_document_title', fn() => $form->title . ' – Capital Cultural', 99 );
+		add_filter( 'pre_get_document_title', fn() => $form->title . ' – Cultura Ciudad', 99 );
 		add_filter( 'wpseo_frontend_presenters', '__return_empty_array' ); // Yoast no conoce esta página: los metadatos van abajo.
 		add_filter( 'body_class', fn( $c ) => array_merge( $c, [ 'ccf-page' ] ) );
 		add_filter( 'astra_page_layout', fn() => 'no-sidebar' );
@@ -76,7 +76,7 @@ final class CCF_Front {
 		}
 		printf( "<meta name=\"description\" content=\"%s\">\n", esc_attr( $desc ) );
 		printf( "<link rel=\"canonical\" href=\"%s\">\n", esc_url( $url ) );
-		printf( "<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:locale\" content=\"es_AR\">\n<meta property=\"og:site_name\" content=\"Capital Cultural\">\n" );
+		printf( "<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:locale\" content=\"es_AR\">\n<meta property=\"og:site_name\" content=\"Cultura Ciudad\">\n" );
 		printf( "<meta property=\"og:title\" content=\"%s\">\n<meta property=\"og:description\" content=\"%s\">\n<meta property=\"og:url\" content=\"%s\">\n", esc_attr( $f->title ), esc_attr( $desc ), esc_url( $url ) );
 		if ( $image ) {
 			printf( "<meta property=\"og:image\" content=\"%s\">\n<meta property=\"og:image:alt\" content=\"%s\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n", esc_url( $image ), esc_attr( $f->settings['header_alt'] ) );
