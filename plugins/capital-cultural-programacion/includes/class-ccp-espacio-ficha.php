@@ -485,7 +485,7 @@ final class CCP_Espacio_Ficha {
 	 * Registra el CSS y el JS del bloque, que se cargan solo si la página lo usa.
 	 */
 	public function register_frontend(): void {
-		wp_register_style( 'ccp-espacio', CCP_PLUGIN_URL . 'assets/css/espacio.css', array(), CCP_VERSION );
+		wp_register_style( 'ccp-espacio', CCP_PLUGIN_URL . 'assets/css/espacio.css', array(), (string) filemtime( CCP_PLUGIN_DIR . 'assets/css/espacio.css' ) ); // La fecha como versión: Cloudflare guarda el archivo una semana.
 		wp_register_script( 'ccp-espacio', CCP_PLUGIN_URL . 'assets/js/espacio.js', array(), CCP_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
 
