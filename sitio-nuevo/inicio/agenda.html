@@ -1,0 +1,247 @@
+<style>
+
+  .cci.cci-carrusel .cci-escenario { position: relative; }
+  .cci.cci-carrusel .cci-fila {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-top: -8px; padding: 8px 0 22px;
+  }
+  .cci.cci-carrusel .cci-fila::-webkit-scrollbar { display: none; }
+  .cci.cci-carrusel .cci-fila > li { flex: 0 0 calc((100% - 3 * 14px) / 4); scroll-snap-align: start; }
+  .cci .cci-nav {
+    position: absolute; top: var(--cci-nav-top, 30%); z-index: 1; transform: translateY(-50%);
+    display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+    background: #fff; color: var(--azul); box-shadow: 0 6px 18px -6px rgba(0, 39, 81, .45); cursor: pointer;
+  }
+  .cci .cci-nav svg, .cci .cci-pausa svg { width: 20px; height: 20px; }
+  .cci .cci-ant { left: -10px; }
+  .cci .cci-sig { right: -10px; }
+  .cci .cci-controles { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 4px; }
+  .cci .cci-pausa {
+    display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px;
+    background: transparent; box-shadow: inset 0 0 0 1.5px var(--azul); color: var(--azul); cursor: pointer;
+  }
+  .cci .cci-puntos { display: flex; gap: 6px; }
+  .cci .cci-punto { width: 8px; height: 8px; border-radius: 4px; background: var(--gris-20); cursor: pointer; transition: width .3s var(--curva), background-color .3s; }
+  .cci .cci-punto.es-actual { width: 26px; background: var(--rojo); }
+  @media (hover: hover) {
+    .cci .cci-nav:hover, .cci .cci-pausa:hover { background: var(--azul); color: #fff; }
+  }
+  @media (max-width: 1024px) {
+    .cci.cci-carrusel .cci-fila > li { flex-basis: calc((100% - 2 * 14px) / 3); }
+  }
+
+  .cci .cci-agenda-cuerpo { display: flex; gap: 14px; }
+  .cci .cci-agenda-cuerpo > * { flex: 1 1 0; min-width: 0; }
+  .cci .cci-agenda-cuerpo > .cci-fija { display: grid; flex: 0 0 calc((100% - 3 * 14px) / 4); }
+  .cci .cci-agenda-cuerpo > .cci-fija[hidden] { display: none; }
+  .cci.cci-carrusel .cci-fija { padding-bottom: 22px; }
+  @media (min-width: 641px) {
+    .cci.cci-con-destacado .cci-fila { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cci.cci-carrusel.cci-con-destacado .cci-fila > li { flex-basis: calc((100% - 2 * 14px) / 3); }
+  }
+  @media (min-width: 641px) and (max-width: 1024px) {
+    .cci .cci-agenda-cuerpo > .cci-fija { flex-basis: calc((100% - 2 * 14px) / 3); }
+    .cci.cci-con-destacado .cci-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cci.cci-carrusel.cci-con-destacado .cci-fila > li { flex-basis: calc((100% - 14px) / 2); }
+  }
+  @media (max-width: 640px) {
+    .cci .cci-agenda-cuerpo { flex-direction: column; }
+    .cci .cci-agenda-cuerpo > *, .cci .cci-agenda-cuerpo > .cci-fija { flex: none; }
+    .cci.cci-carrusel .cci-fija { padding-bottom: 0; }
+  }
+  @media (max-width: 640px) {
+    .cci.cci-carrusel .cci-fila { gap: 16px; margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
+    .cci.cci-carrusel .cci-fila > li { flex-basis: 76%; }
+    .cci .cci-nav { display: none; }
+  }
+</style>
+
+<section class="cci" id="agenda" aria-labelledby="cci-agenda-t">
+  <div class="cci-cabeza">
+    <h2 class="cci-titulo" id="cci-agenda-t"><span class="cci-barra" aria-hidden="true"></span>Agenda</h2>
+    <a class="cci-mas" href="https://agenda.santafeciudad.gov.ar/" target="_blank" rel="noopener">Ver agenda completa<svg class="cci-ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="screen-reader-text">(se abre en otro sitio)</span></a>
+  </div>
+  <div class="cci-agenda-cuerpo">
+    <ul class="cci-fija" data-cci="destacado" aria-label="Destacado" hidden></ul>
+    <ul class="cci-fila" data-cci="agenda" aria-busy="true"><li class="cci-aviso">Cargando la agenda…</li></ul>
+  </div>
+</section>
+
+<script>
+(function () {
+  var AGENDA = 'https://agenda.santafeciudad.gov.ar/';
+  var TZ = 'America/Argentina/Buenos_Aires';
+  var MAX = 12;
+  var agenda = document.querySelector('[data-cci="agenda"]');
+  var destacado = document.querySelector('[data-cci="destacado"]');
+  if (!agenda || !destacado) return;
+
+  var parte = function (ts, opts) { return new Intl.DateTimeFormat('es-AR', Object.assign({ timeZone: TZ }, opts)).format(ts * 1000).replace('.', ''); };
+  var dia = function (ts) { return parte(ts, { year: 'numeric', month: '2-digit', day: '2-digit' }); };
+  var anioActual = parte(Date.now() / 1000, { year: 'numeric' });
+  var fecha = function (ts) {
+    var s = parte(ts, { day: 'numeric', month: 'short' });
+    var y = parte(ts, { year: 'numeric' });
+    return y === anioActual ? s : s + ' ' + y;
+  };
+  var mayus = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+  var fin = function (e) { return e.end - 1; };
+  var cuando = function (e) {
+    if (dia(e.start) !== dia(fin(e))) return fecha(e.start) + ' al ' + fecha(fin(e));
+    var d = mayus(parte(e.start, { weekday: 'short' })) + ' ' + fecha(e.start);
+    return e.allDay ? d : d + ' · ' + parte(e.start, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + ' h';
+  };
+  var norm = function (s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\W+/g, ' ').trim(); };
+  var esMuestra = function (e) { return norm(e.kicker) === 'muestra'; };
+  var esGratis = function (e) { return /\b(gratis|gratuit[oa]|entrada libre)\b/.test(norm((e.categories || []).join(' ') + ' ' + e.kicker + ' ' + e.title)); };
+  var esc = function (s) { var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; };
+
+  var tarjeta = function (e, linea, extra) {
+    var marcas = (e.kicker ? '<span class="cci-marca">' + esc(e.kicker) + '</span>' : '') +
+      (esGratis(e) ? '<span class="cci-marca cci-marca--gratis">Gratis</span>' : '');
+    return '<li><a class="cci-card" href="' + esc(e.cc_url || e.url) + '"' + (e.cc_url ? '' : ' target="_blank" rel="noopener"') + '>' +
+      '<span class="cci-media">' + (e.image ? '<img src="' + esc(e.image) + '" alt="' + esc(e.title) + '" loading="lazy" decoding="async">' : '') +
+      (marcas ? '<span class="cci-marcas">' + marcas + '</span>' : '') + '</span>' +
+      '<span class="cci-cuerpo"><h3 class="cci-nombre">' + esc(e.title) + '</h3>' +
+      '<span class="cci-cuando">' + esc(linea) + '</span>' +
+      (e.venue ? '<span class="cci-donde">' + esc(e.venue) + '</span>' : '') + (extra || '') +
+      '</span>' + (e.cc_url ? '' : '<span class="screen-reader-text">(se abre en la agenda)</span>') + '</a></li>';
+  };
+  var aviso = function (ul, texto) {
+    ul.innerHTML = '<li class="cci-aviso">' + texto + ' <a href="' + AGENDA + '" target="_blank" rel="noopener">Mirá la agenda completa</a>.</li>';
+  };
+  var hash = location.hash.slice(1), yAncla = null;
+  var irAlAncla = function () {
+    var ancla = hash && document.getElementById(hash);
+    if (!ancla || (yAncla !== null && Math.abs(window.scrollY - yAncla) > 2)) return;
+    var html = document.documentElement, antes = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    ancla.scrollIntoView();
+    html.style.scrollBehavior = antes;
+    yAncla = window.scrollY;
+  };
+  window.addEventListener('load', irAlAncla);
+  var listo = function () { agenda.removeAttribute('aria-busy'); irAlAncla(); };
+
+  fetch('/capitalcultural/wp-admin/admin-ajax.php?action=cca_eventos', { credentials: 'same-origin' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      var ahora = data.now || Date.now() / 1000;
+      var eventos = (data.events || [])
+        .filter(function (e) { return e.end > ahora && ('inicio' in e ? e.inicio : (e.categories || []).indexOf('Cultura') !== -1); })
+        .sort(function (a, b) { return a.start - b.start; });
+
+      var grupos = [], porClave = {};
+      eventos.forEach(function (e) {
+        var k = norm(e.title) + '|' + norm(e.venue);
+        if (porClave[k]) porClave[k].push(e); else grupos.push(porClave[k] = [e]);
+      });
+      var deGrupo = function (g) {
+        if (esMuestra(g[0])) return tarjeta(g[0], 'Hasta el ' + fecha(fin(g[0])));
+        var ultimo = Math.max.apply(null, g.map(fin));
+        var mas = g.length > 1 ? '<span class="cci-fechas">Más fechas hasta el ' + esc(fecha(ultimo)) + '</span>' : '';
+        return tarjeta(g[0], cuando(g[0]), mas);
+      };
+      var d = grupos.findIndex(function (g) { return g.some(function (e) { return e.destacado; }); });
+      if (d !== -1) {
+        destacado.innerHTML = deGrupo(grupos.splice(d, 1)[0]);
+        destacado.hidden = false;
+        agenda.closest('.cci').classList.add('cci-con-destacado');
+      }
+      agenda.innerHTML = grupos.slice(0, MAX).map(deGrupo).join('');
+      if (!grupos.length && d === -1) aviso(agenda, 'No hay actividades cargadas para los próximos días.');
+      carrusel(agenda, d !== -1 ? 3 : 4);
+      listo();
+    })
+    .catch(function () {
+      aviso(agenda, 'No pudimos cargar la agenda.');
+      listo();
+    });
+
+  function carrusel(ul, visibles) {
+    var items = ul.children;
+    if (items.length <= visibles) return;
+    var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var pausado = reducir, frenos = { mouse: false, foco: false, dedo: false };
+    var icono = function (d, relleno) {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + d + '" ' +
+        (relleno ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"') + '/></svg>';
+    };
+    var boton = function (clase, etiqueta, html) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = clase; b.innerHTML = html;
+      if (etiqueta) b.setAttribute('aria-label', etiqueta);
+      return b;
+    };
+    var escenario = document.createElement('div');
+    escenario.className = 'cci-escenario';
+    ul.parentNode.insertBefore(escenario, ul);
+    escenario.appendChild(ul);
+    var ant = boton('cci-nav cci-ant', 'Anteriores', icono('M15 6l-6 6 6 6'));
+    var sig = boton('cci-nav cci-sig', 'Siguientes', icono('M9 6l6 6-6 6'));
+    escenario.appendChild(ant);
+    escenario.appendChild(sig);
+    var controles = document.createElement('div');
+    controles.className = 'cci-controles';
+    var pausa = boton('cci-pausa');
+    var puntos = document.createElement('span');
+    puntos.className = 'cci-puntos';
+    puntos.setAttribute('aria-hidden', 'true');
+    controles.appendChild(pausa);
+    controles.appendChild(puntos);
+    var cuerpo = escenario.parentNode;
+    cuerpo.parentNode.insertBefore(controles, cuerpo.nextSibling);
+    ul.closest('.cci').classList.add('cci-carrusel');
+
+    var paso = function () { return items[1].getBoundingClientRect().left - items[0].getBoundingClientRect().left; };
+    var ultimo = function () { return Math.max(0, Math.round((ul.scrollWidth - ul.clientWidth) / paso())); };
+    var actual = function () { return Math.round(ul.scrollLeft / paso()); };
+    var ir = function (i) {
+      var u = ultimo();
+      ul.scrollTo({ left: (i > u ? 0 : i < 0 ? u : i) * paso(), behavior: reducir ? 'auto' : 'smooth' });
+    };
+    var marcar = function () {
+      var a = actual();
+      Array.prototype.forEach.call(puntos.children, function (p, i) { p.classList.toggle('es-actual', i === a); });
+    };
+    var medir = function () {
+      var u = ultimo();
+      if (puntos.children.length !== u + 1) {
+        puntos.innerHTML = new Array(u + 2).join('<span class="cci-punto"></span>');
+      }
+      var foto = ul.querySelector('.cci-media');
+      if (foto) escenario.style.setProperty('--cci-nav-top', (foto.getBoundingClientRect().top - escenario.getBoundingClientRect().top + foto.offsetHeight / 2) + 'px');
+      marcar();
+    };
+    var mostrarPausa = function () {
+      pausa.setAttribute('aria-label', pausado ? 'Reanudar el carrusel' : 'Pausar el carrusel');
+      pausa.setAttribute('aria-pressed', pausado ? 'true' : 'false');
+      pausa.innerHTML = pausado ? icono('M8 5.5v13l10.5-6.5z', true) : icono('M7 5h3.5v14H7zM13.5 5H17v14h-3.5z', true);
+    };
+
+    ant.addEventListener('click', function () { ir(actual() - 1); });
+    sig.addEventListener('click', function () { ir(actual() + 1); });
+    pausa.addEventListener('click', function () { pausado = !pausado; mostrarPausa(); });
+    puntos.addEventListener('click', function (e) {
+      var i = Array.prototype.indexOf.call(puntos.children, e.target);
+      if (i >= 0) ir(i);
+    });
+    var cuadro = 0;
+    ul.addEventListener('scroll', function () { cancelAnimationFrame(cuadro); cuadro = requestAnimationFrame(marcar); }, { passive: true });
+    escenario.addEventListener('mouseenter', function () { frenos.mouse = true; });
+    escenario.addEventListener('mouseleave', function () { frenos.mouse = false; });
+    escenario.addEventListener('focusin', function (e) { try { frenos.foco = e.target.matches(':focus-visible'); } catch (x) { frenos.foco = true; } });
+    escenario.addEventListener('focusout', function () { frenos.foco = false; });
+    ul.addEventListener('touchstart', function () { frenos.dedo = true; }, { passive: true });
+    ul.addEventListener('touchend', function () { setTimeout(function () { frenos.dedo = false; }, 3000); }, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(medir).observe(ul); else window.addEventListener('resize', medir);
+    window.addEventListener('load', medir);
+
+    mostrarPausa();
+    medir();
+    setInterval(function () {
+      if (!pausado && !frenos.mouse && !frenos.foco && !frenos.dedo && !document.hidden) ir(actual() + 1);
+    }, 5000);
+  }
+})();
+</script>

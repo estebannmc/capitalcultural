@@ -1,0 +1,621 @@
+<style>
+  .elementor-section:has(#tt),
+  .elementor-widget-wrap:has(> .elementor-widget-html #tt),
+  .elementor-widget-html:has(#tt) > .elementor-widget-container { padding: 0; margin: 0; }
+  .ast-container > .elementor:has(#tt) { flex: 1 1 100%; min-width: 0; }
+
+  #tt {
+    --azul: #002751;
+    --celeste: #57b8e9;
+    --gris-20: #dadad9;
+    --gris-75: #606060;
+    --rojo: #e63312;
+    --inclinacion: -15deg;
+    --curva: cubic-bezier(.16, 1, .3, 1);
+    color: var(--azul);
+    font: 400 16px/1.6 "Encode Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    max-width: 1120px; margin-inline: auto;
+    padding: clamp(16px, 2vw, 24px) clamp(16px, 4vw, 32px) 50px;
+  }
+  #tt *, #tt *::before, #tt *::after { box-sizing: border-box; }
+  #tt :is(h2, h3, h4, p, ul, ol, dl, dd, figure, figcaption) { margin: 0; padding: 0; }
+  #tt :is(ul, ol) { list-style: none; }
+  #tt img { display: block; max-width: 100%; height: auto; border-radius: 0; }
+  #tt :is(h2, h3, h4) { color: inherit; font-family: inherit; text-transform: none; }
+  #tt a:not(.cb-btn) { color: var(--azul); text-decoration: underline; text-decoration-color: var(--rojo); text-underline-offset: .2em; }
+  #tt a:focus-visible, #tt summary:focus-visible { outline: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--rojo); }
+
+  #tt .tt-grilla { display: grid; gap: clamp(40px, 6vw, 72px); }
+  #tt .tt-texto {
+    display: grid; align-content: start; gap: 16px;
+    font-size: 16.8px; text-align: justify; text-align-last: left;
+    -webkit-hyphens: auto; hyphens: auto;
+  }
+  #tt .tt-lead { font-size: clamp(17.6px, 1.8vw, 20.8px); font-weight: 600; line-height: 1.45; text-align: left; }
+
+  #tt .tt-barra {
+    display: inline-block; flex: none; width: .2em; height: .78em;
+    background: var(--rojo); transform: skewX(var(--inclinacion));
+  }
+  #tt .tt-titulo {
+    display: flex; align-items: baseline; gap: 0 9.6px;
+    margin-bottom: clamp(18px, 3vw, 28px);
+    font-size: clamp(22.4px, 2.6vw, 30.4px); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
+  }
+  #tt .tt-titulo .tt-barra { align-self: center; margin-right: .2em; }
+  #tt .tt-subtitulo { margin-bottom: 9.6px; font-size: 19.2px; font-weight: 700; line-height: 1.25; }
+
+  #tt .tt-vidrio {
+    border-radius: 8px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .56));
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+            backdrop-filter: blur(16px) saturate(160%);
+    box-shadow:
+      0 1px 1px rgba(0, 39, 81, .04),
+      0 14px 30px -16px rgba(0, 39, 81, .3),
+      inset 0 1px 0 rgba(255, 255, 255, .9);
+  }
+
+  /* Texto con foto al costado */
+  #tt .tt-dos { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  #tt .tt-foto img { width: 100%; border-radius: 8px; background: var(--gris-20); }
+  #tt .tt-foto figcaption { margin-top: 8px; font-size: 13.6px; line-height: 1.4; color: var(--gris-75); }
+
+  #tt .tt-lista { display: grid; gap: 5.6px; width: fit-content; max-width: 100%; margin-inline: auto; text-align: left; }
+  #tt .tt-lista li { position: relative; padding-left: 1.1em; }
+  #tt .tt-lista li::before { content: "\B7" / ""; position: absolute; left: .15em; top: -.09em; font-size: 1.6em; font-weight: 700; line-height: 1; }
+  #tt .tt-resumen { text-align: center; text-align-last: center; -webkit-hyphens: manual; hyphens: manual; }
+  #tt .tt-resumen .tt-lista { text-align-last: left; }
+
+  /* Obra destacada */
+  #tt .tt-destacada { overflow: hidden; }
+  #tt .tt-destacada > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #111; }
+  #tt .tt-destacada__cuerpo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 56px); padding: clamp(18px, 3vw, 32px); }
+  #tt .tt-ficha { display: grid; gap: 12px; }
+  #tt .tt-ficha dt { font-size: 13.6px; line-height: 1.4; color: var(--gris-75); }
+  #tt .tt-ficha dd { font-weight: 600; line-height: 1.45; }
+  #tt .tt-galeria.tt-galeria--junta { margin: 0; padding: 0 clamp(18px, 3vw, 32px) clamp(18px, 3vw, 32px); }
+  #tt .tt-galeria.tt-galeria--junta img { aspect-ratio: 3 / 2; }
+  #tt .tt-obras__destacada { grid-column: 1 / -1; scroll-margin-top: 110px; }
+  #tt .tt-destacada__titulo { font-size: clamp(22.4px, 2.6vw, 30.4px); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; text-align: left; }
+  #tt .tt-credito { margin-top: 8px; font-size: 13.6px; color: var(--gris-75); }
+
+  /* Repertorio */
+  #tt .tt-obras { display: grid; gap: clamp(12px, 1.6vw, 18px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #tt .tt-obra { display: grid; grid-template-rows: auto 1fr; overflow: hidden; height: 100%; }
+  #tt .tt-obra img, #tt .tt-obra__sinfoto { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--gris-20); }
+  #tt .tt-obra__sinfoto { position: relative; overflow: hidden; background: var(--azul); }
+  #tt .tt-obra__sinfoto::before, #tt .tt-obra__sinfoto::after {
+    content: ""; position: absolute; bottom: 18%; width: 9%; height: 46%;
+    background: var(--rojo); transform: skewX(var(--inclinacion));
+  }
+  #tt .tt-obra__sinfoto::before { right: 24%; }
+  #tt .tt-obra__sinfoto::after { right: 10%; background: var(--celeste); }
+  #tt .tt-obra__cuerpo { display: grid; align-content: start; gap: 8px; padding: 17.6px 20px 20.8px; }
+  #tt .tt-obra h3 { font-size: 19.2px; font-weight: 700; line-height: 1.2; }
+  #tt .tt-obra p { font-size: 15.5px; line-height: 1.55; }
+  #tt .tt-obra__autor { font-size: 13.6px; color: var(--gris-75); }
+
+  /* Festival Trotamundos */
+  #tt .tt-festival { scroll-margin-top: 110px; }
+  #tt .tt-edicion { display: grid; gap: 22.4px; text-align: left; padding: clamp(18px, 2.6vw, 28px); }
+  #tt .tt-edicion__antetitulo { font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--rojo); }
+  #tt .tt-datos { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 7.2px 22.4px; }
+  #tt .tt-datos dt { font-weight: 700; }
+  #tt .tt-programa { display: grid; gap: 14.4px; counter-reset: obra; }
+  #tt .tt-programa li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 1.6px 9.6px; counter-increment: obra; line-height: 1.45; }
+  #tt .tt-programa li::before {
+    content: counter(obra); grid-row: 1 / 3; display: grid; place-items: center; width: 32px; height: 32px;
+    border-radius: 6px; background: var(--azul); color: #fff; font-weight: 700; font-size: 15.2px;
+  }
+  #tt .tt-programa b { font-size: 16.8px; }
+  #tt .tt-programa span { font-size: 15.2px; color: var(--gris-75); }
+
+  /* Galería de la muestra */
+  #tt .tt-galeria { margin-top: clamp(28px, 4vw, 44px); }
+  #tt .tt-galeria ul { display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #tt .tt-galeria .tt-ancha { grid-column: span 2; }
+  #tt .tt-galeria figure { position: relative; height: 100%; overflow: hidden; border-radius: 8px; background: #111; }
+  #tt .tt-galeria img { width: 100%; height: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+  #tt .tt-galeria .tt-ancha img { aspect-ratio: 3 / 2; }
+  #tt .tt-galeria figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 12px 10px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, .72)); color: #fff; font-size: 13.6px; font-weight: 600; line-height: 1.3;
+  }
+
+  /* Preguntas */
+  #tt .tt-preguntas { display: grid; gap: 10px; max-width: 860px; }
+  #tt .tt-preguntas details { padding: 0 19.2px; }
+  #tt .tt-preguntas summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: 56px; padding: 12.8px 0; font-weight: 700; line-height: 1.3; cursor: pointer; list-style: none;
+  }
+  #tt .tt-preguntas summary::-webkit-details-marker { display: none; }
+  #tt .tt-preguntas summary::after {
+    content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px;
+    border-right: 2px solid var(--rojo); border-bottom: 2px solid var(--rojo);
+    transform: rotate(45deg); transition: transform .3s var(--curva);
+  }
+  #tt .tt-preguntas details[open] summary::after { transform: rotate(-135deg); }
+  #tt .tt-preguntas details p { padding-bottom: 17.6px; }
+
+  #tt .tt-enlaces { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  @media (max-width: 860px) {
+    #tt :is(.tt-dos, .tt-destacada__cuerpo) { grid-template-columns: minmax(0, 1fr); }
+    #tt .tt-dos .tt-foto { max-width: 480px; }
+    #tt .tt-obras, #tt .tt-enlaces { grid-template-columns: minmax(0, 1fr); }
+    #tt .tt-galeria ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #tt .tt-grilla { gap: 96px; }
+    #tt .tt-titulo { margin-bottom: 28px; }
+    #tt .tt-obras { gap: 36px; }
+    #tt .tt-dos { gap: 40px; }
+    #tt .tt-galeria { margin-top: 48px; }
+    #tt .tt-edicion { margin-top: 20px; gap: 36px; }
+    #tt .tt-destacada__cuerpo { gap: 40px; padding-block: 28px 32px; }
+    #tt .tt-obra__cuerpo { padding-block: 22px 28px; }
+    #tt .tt-preguntas, #tt .tt-enlaces { gap: 14px; }
+  }
+  @media (max-width: 480px) {
+    #tt .tt-datos { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    #tt .tt-datos dd + dt { margin-top: 8px; }
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    #tt .tt-vidrio { background: rgba(255, 255, 255, .95); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    #tt .tt-vidrio { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #tt *, #tt *::before, #tt *::after { transition: none !important; }
+  }
+</style>
+
+<div id="tt">
+  <div class="tt-grilla">
+    <div class="tt-texto tt-resumen">
+      <p>El Teatro de Títeres Municipal es el <strong>elenco titiritero en actividad más antiguo</strong> de la ciudad de Santa&nbsp;Fe.</p>
+      <p><strong>Desde 1975</strong> crea obras de títeres para todos los públicos, y especialmente para niñas y niños, y las lleva a casi todos los barrios y espacios culturales de la ciudad. Su repertorio se nutre de autores clásicos y santafesinos, entre muchos otros. Además organiza <strong>espacios de formación, ciclos de funciones a lo largo del año y el Festival de Títeres Trotamundos</strong>.</p>
+      <p>Por el elenco ya pasaron <strong>tres generaciones de trabajadores municipales</strong>, y también tres generaciones de espectadores que crecieron viendo sus obras. Esa continuidad ubica a Santa Fe en el grupo reducido de ciudades argentinas que tienen un <strong>elenco estable de títeres</strong>, junto a:</p>
+      <ul class="tt-lista">
+        <li>Elenco Estable del Teatro San Martín (Ciudad de Buenos Aires)</li>
+        <li>Elenco Estable del Teatro Real (Córdoba)</li>
+        <li>Teatro Estable de Títeres y Marionetas del Ente Cultural (Tucumán)</li>
+        <li>Elenco Estable de Titiriteros del Centro Cultural (San Lorenzo)</li>
+      </ul>
+    </div>
+
+    <section aria-labelledby="tt-repertorio-titulo">
+      <h2 class="tt-titulo" id="tt-repertorio-titulo"><i class="tt-barra"></i>Repertorio del elenco de títeres</h2>
+      <ul class="tt-obras">
+        <li class="tt-obras__destacada" id="sinfonia-para-valentina">
+          <article class="tt-destacada tt-vidrio">
+        <img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/sinfonia-para-valentina-personajes-1024x683.jpg" srcset="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/sinfonia-para-valentina-personajes-768x512.jpg 768w, https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/sinfonia-para-valentina-personajes-1024x683.jpg 1024w, https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/sinfonia-para-valentina-personajes.jpg 1600w" sizes="(max-width: 1120px) 100vw, 1056px" alt="Valentina en bicicleta junto a un gigante de plumas de colores, un pájaro y un buzo, con la Banda Sinfónica detrás" width="1600" height="1067" loading="lazy">
+        <div class="tt-destacada__cuerpo">
+          <div class="tt-texto">
+            <p class="tt-edicion__antetitulo">Obra destacada · 50 años del elenco</p>
+            <h3 class="tt-destacada__titulo">Sinfonía para Valentina y tres miedos</h3>
+            <p class="tt-lead">Una obra única que reúne a dos elencos históricos de la cultura santafesina: el Teatro de Títeres Municipal y la <a href="/capitalcultural/elencoyorganismos/bandasinfonica/">Banda Sinfónica Municipal</a>.</p>
+            <p>Narra la historia de una niña y sus miedos, y las formas que encuentra para crecer, convivir y jugar con ellos. Es un espectáculo para todo público, pensado especialmente para las infancias.</p>
+            <p>La propuesta cuenta a través del sonido y las imágenes, y potencia los lenguajes poéticos de cada elenco para activar todos los sentidos. Además de un destacado trabajo plástico y sonoro, tiene <strong>títeres de gran tamaño</strong>, poco habituales en este tipo de presentaciones.</p>
+            <p>Se presentó el jueves 21 de agosto de 2025 en la sala mayor del Teatro Municipal 1º de Mayo, en el marco de los festejos por los 50 años del elenco.</p>
+          </div>
+          <div>
+            <h4 class="tt-subtitulo">Ficha técnica</h4>
+            <dl class="tt-ficha">
+              <div><dt>Dramaturgia, dirección, interpretación y realización de títeres</dt><dd>Teatro de Títeres Municipal: Manuel Venturini, Gretel Zapata, Camilo Cespedes, Juan Venturini y Cecilia Piccioni</dd></div>
+              <div><dt>Diseño de vestuarios</dt><dd>Luli de Frutos y Eve Medina</dd></div>
+              <div><dt>Realización de vestuarios</dt><dd>Luli de Frutos, Eve Medina, Carmina Moreno y Teatro de Títeres Municipal</dd></div>
+              <div><dt>Asistencia de dirección y arreglos musicales</dt><dd>Juan Candioti</dd></div>
+              <div><dt>Arreglos e interpretación</dt><dd>Banda Sinfónica Municipal</dd></div>
+            </dl>
+          </div>
+        </div>
+      <div class="tt-galeria tt-galeria--junta">
+        <ul>
+          <li><figure><img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/sinfonia-para-valentina-abrazo-768x512.jpg" alt="El gigante de plumas de colores abraza a Valentina delante de la Banda Sinfónica Municipal" width="768" height="512" loading="lazy"></figure></li>
+          <li><figure><img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/sinfonia-para-valentina-buzo-768x512.jpg" alt="Valentina y el buzo sostienen juntos una llave" width="768" height="512" loading="lazy"></figure></li>
+          <li><figure><img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/sinfonia-para-valentina-pajaro-768x512.jpg" alt="Valentina acerca la mano al pico de un pájaro enorme" width="768" height="512" loading="lazy"></figure></li>
+          <li><figure><img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/sinfonia-para-valentina-luna-768x512.jpg" alt="Valentina mira una luna iluminada que sale de un baúl" width="768" height="512" loading="lazy"></figure></li>
+        </ul>
+        <p class="tt-credito">Fotos: Marcela Pucci.</p>
+      </div>
+      </article>
+        </li>
+        <li>
+          <article class="tt-obra tt-vidrio">
+            <img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/08/Al-Pan-Pan-31-768x512.jpg" alt="Títeres de guante de la obra: la vecina, el diablo y el panadero" width="768" height="512" loading="lazy">
+            <div class="tt-obra__cuerpo">
+              <h3>Al pan pan y vino el diablo</h3>
+              <p class="tt-obra__autor">Sobre la obra de Javier Villafañe</p>
+              <p>Un panadero amasa pan para todos sus vecinos. El diablo burlón, con todo tipo de artilugios, intentará quedarse con su producción. El elenco recrea esta mítica historia de Villafañe.</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="tt-obra tt-vidrio">
+            <img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/titeres-de-castillos-y-fantasmas-768x512.jpg" alt="Dos títeres frente a frente: uno de capa azul y pelo rojo, otro de vestido rosa y pelo negro enrulado" width="768" height="512" loading="lazy">
+            <div class="tt-obra__cuerpo">
+              <h3>De castillos y fantasmas</h3>
+              <p>De castillos y fantasmas, de brujas y princesas, de reyes y caballeros con plumita en el sombrero. Cuando un hechizo interrumpe el silencio del pueblo, el rey intentará poner las cosas en orden. En esta historia nada es lo que parece: nadie sabe quién será el héroe o la heroína cuando la aventura termine.</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="tt-obra tt-vidrio">
+            <img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/11/titeres-el-pais-de-los-colores-pipirigallo-768x512.jpg" alt="El Pipirigallo, un gallo de colores, junto a La Pelo" width="768" height="512" loading="lazy">
+            <div class="tt-obra__cuerpo">
+              <h3>El país de los colores</h3>
+              <p>Una obra pensada para la participación activa de chicas y chicos, que deben ayudar a «La Pelo», una pelota que de tanto jugar perdió sus colores. Después de jugar con su amigo el Pipirigallo, un gallo bastante malhumorado, La Pelo tiene que encontrar al Duende de los colores, guiada por el Caracolito. Con títeres de varilla y de guante, habla de la amistad, el juego, la poesía y el color.</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="tt-obra tt-vidrio">
+            <img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/titeres-revuelo-en-el-monte-768x512.jpg" alt="Títeres de un zorro y un sapo asomados al retablo" width="768" height="512" loading="lazy">
+            <div class="tt-obra__cuerpo">
+              <h3>Revuelo en el monte</h3>
+              <p class="tt-obra__autor">Sobre relatos populares de tradición oral</p>
+              <p>Una clásica puesta del elenco basada en relatos que retomaron Horacio Quiroga, Javier Villafañe y Gustavo Roldán. Un sapito quiere aprender a volar, y los bichos de la zona —una ñanduza, un zorro y un tatú mulita, entre otros— intentan ayudarlo o impedírselo. <a href="/capitalcultural/teatrodetiteres/revueloenelmonte/">Ver la obra completa en video</a>.</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="tt-obra tt-vidrio">
+            <img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/titeres-un-bicho-raro-768x512.jpg" alt="Dos títeres extraterrestres de trajes plateados, uno de piel rosada y otro celeste con tres ojos" width="768" height="512" loading="lazy">
+            <div class="tt-obra__cuerpo">
+              <h3>Un bicho raro</h3>
+              <p>Florencia, una niña, decide explorar a fondo su pequeño mundo: la vereda de su casa. Allí encuentra algo fuera de lo común, y un par de seres extraños se presentan ante ella para reclamar la devolución de ese objeto, antes de llevar adelante su maléfico plan.</p>
+              <p>La obra propone una reflexión sobre el uso de las nuevas tecnologías y las maravillas de la vida cotidiana que se pierden por estar tan pendientes del mundo virtual. A partir de su experiencia en patios de escuelas, parques y plazas, el elenco eligió títeres más grandes, con la técnica de «bocones».</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="tt-obra tt-vidrio">
+            <img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/titeres-el-gato-y-los-ratones-768x512.jpg" alt="Títere de un ratón con jardinero de jean, cara a cara con un gato de camisa a cuadros" width="768" height="512" loading="lazy">
+            <div class="tt-obra__cuerpo">
+              <h3>El gato y los ratones</h3>
+              <p class="tt-obra__autor">Basada en el espectáculo escrito por Roberto Espina</p>
+              <p>Una obra creada por los titiriteros santafesinos, que conjuga humor y suspenso.</p>
+              <p>«Un gato a quien le gusta mucho el queso y también los pescados. Dos ratones, con mucha hambre, que buscan aquí y allá qué comer. Hasta que encuentran un tesoro de quesos escondidos, pero ¿de quién son esos quesos? ¿Se podrán comer? ¿Y quién canta esos blues al amanecer?»</p>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <section id="muestra-50-anios" aria-labelledby="tt-muestra-titulo">
+      <h2 class="tt-titulo" id="tt-muestra-titulo"><i class="tt-barra"></i>La muestra por los 50 años del Teatro de Títeres</h2>
+      <div class="tt-texto">
+        <p class="tt-lead">«Medio siglo contado con las manos. Teatro de Títeres Municipal 1975–2025» reconstruyó la historia del elenco desde sus inicios.</p>
+        <p>Se inauguró el 12 de junio de 2025 en la Sala Franze del <a href="/capitalcultural/museos-y-salas/museo-del-teatro/">Museo del Teatro Municipal</a>, con curaduría de los Equipos de Museos Municipales y texto curatorial de Nidia Maidana. Reunió títeres, escenografías, fotos, notas periodísticas y programas de obras que van de <i>Pipeta vendedor de cubanitos</i> (1975) a <i>Al pan pan y vino el diablo</i> (2024). <a href="/capitalcultural/?cc_propuesta=medio-siglo-contado-con-las-manos">Leer más sobre la muestra</a>.</p>
+      </div>
+      <div class="tt-galeria">
+        <h3 class="tt-subtitulo">Títeres de la muestra</h3>
+        <ul>
+          <li class="tt-ancha"><figure><img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/muestra-titeres-el-abuelo-768x512.jpg" alt="Títere del abuelo, un anciano de barba blanca, sobre un pedestal en la sala de la muestra" width="768" height="512" loading="lazy"><figcaption>El abuelo de Pedro y el lobo</figcaption></figure></li>
+          <li class="tt-ancha"><figure><img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/muestra-titeres-marionetas-768x512.jpg" alt="Dos marionetas de hilo, una mujer de vestido rojo y un hombre de chaqueta, ante un fondo verde" width="768" height="512" loading="lazy"><figcaption>Marionetas del elenco municipal</figcaption></figure></li>
+          <li><figure><img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/muestra-titeres-amor-con-plumas-768x1385.jpg" alt="Titiriteros manejan títeres de pájaros de colores" width="768" height="1385" loading="lazy"><figcaption>Amor con plumas</figcaption></figure></li>
+          <li><figure><img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/muestra-titeres-el-retablillo-de-don-cristobal-768x1152.jpg" alt="Títeres de guante sobre fondo negro" width="768" height="1152" loading="lazy"><figcaption>El retablillo de Don Cristóbal</figcaption></figure></li>
+          <li><figure><img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/muestra-titeres-inodoro-pereyra-768x1255.jpg" alt="Un titiritero maneja al títere de Inodoro Pereyra" width="768" height="1255" loading="lazy"><figcaption>Inodoro Pereyra</figcaption></figure></li>
+          <li><figure><img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/muestra-titeres-luisa-fernanda-768x1152.jpg" alt="Marioneta de vestido rojo manejada por un titiritero" width="768" height="1152" loading="lazy"><figcaption>Luisa Fernanda</figcaption></figure></li>
+          <li><figure><img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/muestra-titeres-pedro-y-el-lobo-cazador-y-lobo.jpg" alt="Dos titiriteros en penumbra manejan los títeres del cazador y el lobo" width="768" height="1152" loading="lazy"><figcaption>Pedro y el lobo: el cazador y el lobo</figcaption></figure></li>
+          <li><figure><img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/muestra-titeres-pedro-y-el-lobo-lobo.jpg" alt="Titiritero con la gran cabeza del lobo, de colmillos blancos y boca roja" width="768" height="1152" loading="lazy"><figcaption>Pedro y el lobo: el lobo</figcaption></figure></li>
+          <li><figure><img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/muestra-titeres-pedro-y-el-lobo-gato.jpg" alt="Titiritero con la gran cabeza del gato, azul y verde, de ojos amarillos" width="768" height="1152" loading="lazy"><figcaption>Pedro y el lobo: el gato</figcaption></figure></li>
+          <li><figure><img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/muestra-titeres-pedro-y-el-lobo-abuelo-y-gato.jpg" alt="Un titiritero maneja los títeres del abuelo de barba blanca y del gato violeta" width="768" height="1152" loading="lazy"><figcaption>Pedro y el lobo: el abuelo y el gato</figcaption></figure></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tt-festival" id="festival-trotamundos" aria-labelledby="tt-festival-titulo">
+      <h2 class="tt-titulo" id="tt-festival-titulo"><i class="tt-barra"></i>Festival de Títeres Trotamundos</h2>
+      <div class="tt-dos">
+        <div class="tt-texto">
+          <p class="tt-lead">Trotamundos es el festival de títeres de la ciudad de Santa Fe: reúne elencos de distintas provincias, con entrada libre y gratuita, para celebrar el Día Mundial del Títere.</p>
+          <p>Nació para promover, difundir y poner en valor el arte titiritero como una manifestación cultural ancestral y a la vez actual, capaz de dialogar con públicos de todas las edades y contextos sociales. A través del juego, la metáfora y la animación de objetos, el teatro de títeres aborda temas sociales, emocionales, históricos y culturales de manera accesible y sensible. Por eso el festival se piensa como un punto de encuentro entre artistas, comunidades y territorios.</p>
+          <p>Después de ocho ediciones y dos años sin realizarse, volvió en 2026 a pedido del público santafesino y de la comunidad titiritera.</p>
+
+          <div class="tt-edicion tt-vidrio">
+            <div>
+              <p class="tt-edicion__antetitulo">Novena edición · 2026</p>
+              <h3 class="tt-subtitulo">Trotamundos 2026 en el Mercado Progreso</h3>
+              <dl class="tt-datos">
+                <dt>Fecha</dt><dd>Sábado 21 de marzo de 2026, a las 18 horas</dd>
+                <dt>Lugar</dt><dd><a href="/capitalcultural/mercadoprogreso/">Mercado Progreso</a>, Balcarce 1635</dd>
+                <dt>Entrada</dt><dd>Libre y gratuita</dd>
+              </dl>
+            </div>
+            <div>
+              <h3 class="tt-subtitulo">Programación</h3>
+              <p style="margin-bottom: 14.4px;">Cuatro obras elegidas por convocatoria abierta, en el marco del Día Mundial del Títere que impulsa la Unión Internacional de la Marioneta (UNIMA).</p>
+              <ol class="tt-programa">
+                <li><b>Cóctel</b><span>Manu Mansilla (Buenos Aires). Historias que combinan títeres y teatro de objetos.</span></li>
+                <li><b>Teatrín viajero, zapateo y sarandeo</b><span>Chincho Poroto Teatro de Títeres (Catamarca). El espíritu del teatro popular y ambulante.</span></li>
+                <li><b>Lxs Dxs Demonixs</b><span>Títeres por la Memoria (Paraná, Entre Ríos). La memoria colectiva en un relato poético.</span></li>
+                <li><b>De castillos y fantasmas</b><span>Teatro de Títeres Municipal (Santa Fe). Reyes, brujas y fantasmas en una aventura sin héroe a la vista.</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <figure class="tt-foto">
+          <img src="https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/03/TM_mf-1-768x960.jpg" alt="Afiche de la novena edición del Festival de Títeres Trotamundos: sábado 21 de marzo a las 18 horas en el Mercado Progreso, Balcarce 1635, entrada libre y gratuita" width="768" height="960" loading="lazy">
+        </figure>
+      </div>
+
+    </section>
+
+    <section aria-labelledby="tt-preguntas-titulo">
+      <h2 class="tt-titulo" id="tt-preguntas-titulo"><i class="tt-barra"></i>Preguntas frecuentes sobre el Teatro de Títeres</h2>
+      <div class="tt-preguntas">
+        <details class="tt-vidrio">
+          <summary>¿Cuándo se hace el Festival Trotamundos?</summary>
+          <p>En marzo, para celebrar el Día Mundial del Títere, que es el 21 de ese mes. La novena edición fue el sábado 21 de marzo de 2026 en el Mercado Progreso.</p>
+        </details>
+        <details class="tt-vidrio">
+          <summary>¿Las funciones de títeres son gratuitas?</summary>
+          <p>El Festival Trotamundos es con entrada libre y gratuita. Las funciones del elenco en vacaciones de invierno, en la Sala Marechal del Teatro Municipal, también fueron gratuitas, hasta agotar la capacidad de la sala.</p>
+        </details>
+        <details class="tt-vidrio">
+          <summary>¿Para qué edades son las obras?</summary>
+          <p>Para todos los públicos, y especialmente para niñas, niños y familias. Algunas, como <i>El país de los colores</i>, están pensadas para que el público participe.</p>
+        </details>
+        <details class="tt-vidrio">
+          <summary>¿Desde cuándo existe el elenco?</summary>
+          <p>Desde 1975. Es el elenco titiritero en actividad más antiguo de la ciudad de Santa Fe y uno de los pocos elencos estables de títeres del país.</p>
+        </details>
+        <details class="tt-vidrio">
+          <summary>¿Quiénes crearon el Teatro de Títeres Municipal?</summary>
+          <p>Nació en mayo de 1975 como Teatro Estable de Muñecos de la Municipalidad de Santa Fe. Matías Rodríguez (1956-2004) impulsó la creación del grupo con apenas diecinueve años, junto a Carlos Falco, Gonzalo Palta, Nancy Del Nescier y Nora Carelli. Su trayectoria solo se interrumpió durante la dictadura militar, entre 1979 y 1983.</p>
+        </details>
+        <details class="tt-vidrio">
+          <summary>¿Dónde se anuncian las funciones de títeres?</summary>
+          <p>En la <a href="/capitalcultural/#agenda">agenda de Cultura Ciudad</a>. El elenco actúa en teatros, escuelas, parques y plazas de la ciudad.</p>
+        </details>
+      </div>
+    </section>
+
+    <section aria-labelledby="tt-videos-titulo">
+      <h2 class="tt-titulo" id="tt-videos-titulo"><i class="tt-barra"></i>Obras para ver en video</h2>
+      <ul class="tt-enlaces">
+        <li><a class="cb-btn" href="/capitalcultural/teatrodetiteres/revueloenelmonte/"><span>Revuelo en el monte</span></a></li>
+        <li><a class="cb-btn" href="/capitalcultural/teatrodetiteres/vamosdespiertaelconjuro/"><span>¡Vamos, despierta! El conjuro</span></a></li>
+        <li><a class="cb-btn" href="/capitalcultural/teatrodetiteres/vamosdespiertalosfantasmasdelmunicipal/"><span>¡Vamos, despierta! Los fantasmas del Municipal</span></a></li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TheaterGroup",
+      "@id": "https://www.santafeciudad.gov.ar/capitalcultural/teatrodetiteres/#elenco",
+      "name": "Teatro de Títeres Municipal de Santa Fe",
+      "alternateName": [
+        "Elenco de Títeres Municipal",
+        "Elenco de Títeres del Teatro Municipal",
+        "Teatro Estable de Muñecos de la Municipalidad de Santa Fe"
+      ],
+      "description": "Elenco titiritero en actividad más antiguo de la ciudad de Santa Fe, con obras para todos los públicos y especialmente para infancias.",
+      "url": "https://www.santafeciudad.gov.ar/capitalcultural/teatrodetiteres/",
+      "image": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/11/titeres-el-pais-de-los-colores-personaje.jpg",
+      "foundingDate": "1975-05",
+      "areaServed": {
+        "@type": "City",
+        "name": "Santa Fe de la Vera Cruz"
+      },
+      "parentOrganization": {
+        "@type": "GovernmentOrganization",
+        "name": "Municipalidad de la Ciudad de Santa Fe",
+        "url": "https://santafeciudad.gov.ar/"
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "Matías Rodríguez"
+      }
+    },
+    {
+      "@type": "Festival",
+      "@id": "https://www.santafeciudad.gov.ar/capitalcultural/teatrodetiteres/#festival-trotamundos",
+      "name": "Festival de Títeres Trotamundos 2026",
+      "description": "Novena edición del festival de títeres de Santa Fe, por el Día Mundial del Títere, con cuatro obras de Buenos Aires, Catamarca, Entre Ríos y Santa Fe.",
+      "url": "https://www.santafeciudad.gov.ar/capitalcultural/teatrodetiteres/#festival-trotamundos",
+      "image": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/03/TM_mf-1.jpg",
+      "startDate": "2026-03-21T18:00:00-03:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "isAccessibleForFree": true,
+      "inLanguage": "es-AR",
+      "location": {
+        "@type": "EventVenue",
+        "name": "Mercado Progreso",
+        "url": "https://www.santafeciudad.gov.ar/capitalcultural/mercadoprogreso/",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Balcarce 1635",
+          "addressLocality": "Santa Fe",
+          "addressRegion": "Santa Fe",
+          "addressCountry": "AR"
+        }
+      },
+      "organizer": {
+        "@id": "https://www.santafeciudad.gov.ar/capitalcultural/teatrodetiteres/#elenco"
+      },
+      "performer": [
+        {
+          "@type": "Person",
+          "name": "Manu Mansilla"
+        },
+        {
+          "@type": "TheaterGroup",
+          "name": "Chincho Poroto Teatro de Títeres"
+        },
+        {
+          "@type": "TheaterGroup",
+          "name": "Títeres por la Memoria"
+        },
+        {
+          "@id": "https://www.santafeciudad.gov.ar/capitalcultural/teatrodetiteres/#elenco"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuándo se hace el Festival Trotamundos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En marzo, para celebrar el Día Mundial del Títere, que es el 21 de ese mes. La novena edición fue el sábado 21 de marzo de 2026 en el Mercado Progreso."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Las funciones de títeres son gratuitas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El Festival Trotamundos es con entrada libre y gratuita. Las funciones del elenco en vacaciones de invierno, en la Sala Marechal del Teatro Municipal, también fueron gratuitas, hasta agotar la capacidad de la sala."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Para qué edades son las obras?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para todos los públicos, y especialmente para niñas, niños y familias. Algunas, como El país de los colores, están pensadas para que el público participe."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Desde cuándo existe el elenco?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Desde 1975. Es el elenco titiritero en actividad más antiguo de la ciudad de Santa Fe y uno de los pocos elencos estables de títeres del país."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Quiénes crearon el Teatro de Títeres Municipal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nació en mayo de 1975 como Teatro Estable de Muñecos de la Municipalidad de Santa Fe. Matías Rodríguez (1956-2004) impulsó la creación del grupo con apenas diecinueve años, junto a Carlos Falco, Gonzalo Palta, Nancy Del Nescier y Nora Carelli. Su trayectoria solo se interrumpió durante la dictadura militar, entre 1979 y 1983."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde se anuncian las funciones de títeres?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En la agenda de Cultura Ciudad. El elenco actúa en teatros, escuelas, parques y plazas de la ciudad."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.santafeciudad.gov.ar/capitalcultural/teatrodetiteres/#repertorio",
+      "name": "Repertorio del Teatro de Títeres Municipal de Santa Fe",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Play",
+            "name": "Sinfonía para Valentina y tres miedos",
+            "image": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/sinfonia-para-valentina-personajes.jpg",
+            "producer": {
+              "@id": "https://www.santafeciudad.gov.ar/capitalcultural/teatrodetiteres/#elenco"
+            },
+            "inLanguage": "es-AR",
+            "url": "https://www.santafeciudad.gov.ar/capitalcultural/teatrodetiteres/#sinfonia-para-valentina"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Play",
+            "name": "Al pan pan y vino el diablo",
+            "image": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/08/Al-Pan-Pan-31.jpg",
+            "producer": {
+              "@id": "https://www.santafeciudad.gov.ar/capitalcultural/teatrodetiteres/#elenco"
+            },
+            "inLanguage": "es-AR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Play",
+            "name": "De castillos y fantasmas",
+            "image": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/titeres-de-castillos-y-fantasmas.jpg",
+            "producer": {
+              "@id": "https://www.santafeciudad.gov.ar/capitalcultural/teatrodetiteres/#elenco"
+            },
+            "inLanguage": "es-AR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Play",
+            "name": "El país de los colores",
+            "image": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/11/titeres-el-pais-de-los-colores-pipirigallo.jpg",
+            "producer": {
+              "@id": "https://www.santafeciudad.gov.ar/capitalcultural/teatrodetiteres/#elenco"
+            },
+            "inLanguage": "es-AR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Play",
+            "name": "Revuelo en el monte",
+            "image": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/titeres-revuelo-en-el-monte.jpg",
+            "producer": {
+              "@id": "https://www.santafeciudad.gov.ar/capitalcultural/teatrodetiteres/#elenco"
+            },
+            "inLanguage": "es-AR",
+            "url": "https://www.santafeciudad.gov.ar/capitalcultural/teatrodetiteres/revueloenelmonte/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Play",
+            "name": "Un bicho raro",
+            "image": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/titeres-un-bicho-raro.jpg",
+            "producer": {
+              "@id": "https://www.santafeciudad.gov.ar/capitalcultural/teatrodetiteres/#elenco"
+            },
+            "inLanguage": "es-AR"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Play",
+            "name": "El gato y los ratones",
+            "image": "https://www.santafeciudad.gov.ar/capitalcultural/wp-content/uploads/2026/12/titeres-el-gato-y-los-ratones.jpg",
+            "producer": {
+              "@id": "https://www.santafeciudad.gov.ar/capitalcultural/teatrodetiteres/#elenco"
+            },
+            "inLanguage": "es-AR"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
