@@ -38,9 +38,9 @@
 .ccf-banner-pic, .ccf-banner { display: block; width: 100%; height: auto; border-radius: 8px; }
 
 .ccf-barra { display: inline-block; flex: none; width: .2em; height: .78em; background: var(--ccf-rojo); transform: skewX(-15deg); }
-.ccf-titulo { display: flex; align-items: baseline; gap: 0 .6rem; max-width: 760px; width: 100%; margin: 12px auto 0; color: inherit; font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+.ccf-titulo { display: flex; align-items: baseline; gap: 0 9.6px; max-width: 760px; width: 100%; margin: 12px auto 0; color: inherit; font-size: clamp(25.6px, 3vw, 36.8px); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
 .ccf-titulo .ccf-barra { align-self: center; margin-right: .2em; }
-.ccf-descripcion { max-width: 760px; width: 100%; margin: 0 auto; font-size: 1.1rem; }
+.ccf-descripcion { max-width: 760px; width: 100%; margin: 0 auto; font-size: 17.6px; }
 .ccf-descripcion p + p { margin-top: .8em; }
 
 .ccf-tarjeta, .ccf-listo {
@@ -51,7 +51,7 @@
 	box-shadow: 0 1px 1px rgba(0, 39, 81, .04), 0 14px 30px -16px rgba(0, 39, 81, .3), inset 0 1px 0 rgba(255, 255, 255, .9);
 	display: grid; gap: 26px;
 }
-.ccf-cerrado p { font-size: 1.1rem; font-weight: 600; }
+.ccf-cerrado p { font-size: 17.6px; font-weight: 600; }
 
 .ccf-progreso { display: grid; gap: 12px; }
 .ccf-paso-txt { display: flex; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; font-size: 15px; }
@@ -64,7 +64,7 @@
 .ccf-etapas .ccf-actual { color: var(--ccf-azul); font-weight: 700; }
 
 .ccf-etapa { display: grid; gap: 22px; }
-.ccf-etapa-titulo { color: inherit; font-size: clamp(1.35rem, 2.4vw, 1.6rem); font-weight: 700; line-height: 1.2; }
+.ccf-etapa-titulo { color: inherit; font-size: clamp(21.6px, 2.4vw, 25.6px); font-weight: 700; line-height: 1.2; }
 .ccf-etapa-titulo:focus { outline: 0; }
 .ccf-etapa-desc { margin-top: -12px; color: #3d4a5c; }
 .ccf-campos { display: grid; gap: 22px; }
@@ -135,11 +135,11 @@
 
 .ccf-listo { justify-items: center; text-align: center; gap: 16px; }
 .ccf-listo:focus { outline: 0; }
-.ccf-listo h2 { color: inherit; font-size: 1.6rem; font-weight: 800; line-height: 1.25; }
+.ccf-listo h2 { color: inherit; font-size: 25.6px; font-weight: 800; line-height: 1.25; }
 .ccf-tilde { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: rgba(87, 184, 233, .22); }
 .ccf-registro { width: 100%; padding: 14px; border-radius: 8px; background: rgba(0, 39, 81, .05); display: grid; gap: 2px; }
 .ccf-registro span { font-size: 14px; color: var(--ccf-gris-75); }
-.ccf-registro strong { font-size: 1.5rem; font-weight: 800; letter-spacing: .02em; }
+.ccf-registro strong { font-size: 24px; font-weight: 800; letter-spacing: .02em; }
 
 @media (max-width: 700px) {
 	.ccf-etapas { gap: 6px; }
