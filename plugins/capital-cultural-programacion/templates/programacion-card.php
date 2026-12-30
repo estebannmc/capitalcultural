@@ -40,7 +40,7 @@ $thumbnail    = get_the_post_thumbnail(
 				<?php echo $thumbnail; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<?php else : ?>
 				<span class="ccp-card__placeholder" role="img" aria-label="<?php echo esc_attr( get_the_title( $post_id ) ); ?>">
-					<span><?php esc_html_e( 'Capital Cultural', 'capital-cultural-programacion' ); ?></span>
+					<span><?php esc_html_e( 'Cultura Ciudad', 'capital-cultural-programacion' ); ?></span>
 				</span>
 			<?php endif; ?>
 		</span>

@@ -79,7 +79,7 @@ $image        = get_the_post_thumbnail(
 				<?php echo $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<?php else : ?>
 				<div class="ccp-modal__placeholder" role="img" aria-label="<?php echo esc_attr( get_the_title( $post_id ) ); ?>">
-					<span><?php esc_html_e( 'Capital Cultural', 'capital-cultural-programacion' ); ?></span>
+					<span><?php esc_html_e( 'Cultura Ciudad', 'capital-cultural-programacion' ); ?></span>
 				</div>
 			<?php endif; ?>
 		</div>
